@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KR IT SOLUTIONS</title>
+
+    <!-- Font Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-image: url("images/doddle1.png");
+            background-repeat: repeat;
+            background-size: 480px auto;
+            background-attachment: fixed;
+            background-color: #faf7f2;
+            color: #1a110b;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 12px 24px;
+            box-shadow: 0 2px 8px rgba(26, 17, 11, 0.08);
+        }
+
+        .brand-logo {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #1a110b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-logo i {
+            color: #dfb15b;
+        }
+
+        .button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        .button a {
+            text-decoration: none;
+        }
+
+        .button button {
+            border: none;
+            background: transparent;
+            padding: 8px 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: #1a110b;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .button button:hover {
+            color: #dfb15b;
+        }
+
+        .cart-badge {
+            display: inline-block;
+            background-color: #dfb15b;
+            color: #1a110b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-left: 4px;
+        }
+
+        /* Hero Section with Typing Effect */
+        .hero-full-container {
+            position: relative;
+            min-height: 72vh;
+            background-image: url("images/bgcctv.jpg");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 60px 24px;
+        }
+
+        .hero-full-container::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(26, 17, 11, 0.85) 0%, rgba(26, 17, 11, 0.55) 100%);
+            z-index: 0;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            color: #ffffff;
+        }
+
+        .hero-inner h1 {
+            font-size: clamp(2rem, 4.5vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 0 0 16px 0;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-accent {
+            color: #dfb15b;
+        }
+
+        .typed-cursor {
+            display: inline-block;
+            color: #dfb15b;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .hero-sub {
+            max-width: 620px;
+            font-size: 1.05rem;
+            color: #f3ede4;
+            margin: 0 0 26px 0;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background-color: #dfb15b;
+            color: #1a110b;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .hero-cta:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Vision & Motto Section */
+        .vision-motto-section {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .about-block {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+        }
+
+        .about-block h2 {
+            color: #dfb15b;
+            font-weight: 700;
+            font-size: 1.35rem;
+            margin: 0 0 8px 0;
+        }
+
+        .about-block h3 {
+            color: #1a110b;
+            font-weight: 600;
+            font-size: 1.15rem;
+            margin: 0 0 10px 0;
+        }
+
+        .about-block p {
+            color: #4a423b;
+            margin: 0;
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .why-us h2 {
+            font-size: 2rem;
+            color: #1a110b;
+            margin: 0 0 8px 0;
+        }
+
+        .section-subtitle {
+            color: #5c534c;
+            margin: 0 0 36px 0;
+            font-size: 1rem;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            text-align: left;
+        }
+
+        .why-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .why-card:hover {
+            transform: translateY(-4px);
+            border-color: #dfb15b;
+        }
+
+        .why-icon {
+            font-size: 2rem;
+            color: #dfb15b;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .why-content h3 {
+            font-size: 1.1rem;
+            color: #1a110b;
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+
+        .why-content p {
+            font-size: 0.95rem;
+            color: #4a423b;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Camera Showcase */
+        .camera-showcase {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .camera-showcase h2 {
+            font-size: 2rem;
+            color: #1a110b;
+            margin: 0 0 30px 0;
+        }
+
+        .camera-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .camera-card-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .camera-card {
+            height: 100%;
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            text-align: left;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.06);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            flex-direction: column;
+            padding: 20px;
+            color: #1a110b;
+        }
+
+        .camera-card:hover {
+            transform: translateY(-5px);
+            border-color: #dfb15b;
+        }
+
+        .camera-box {
+            text-align: center;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .camera-box img {
+            max-width: 100%;
+            height: 170px;
+            object-fit: contain;
+        }
+
+        .camera-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            margin: 14px 0 8px 0;
+        }
+
+        .camera-card:hover h3 {
+            color: #dfb15b;
+        }
+
+        .card-bottom {
+            text-align: right;
+            margin-top: 10px;
+            color: #1a110b;
+        }
+
+        /* CCTV Guide */
+        .cctv-guide {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 32px 36px;
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+            color: #1a110b;
+            line-height: 1.7;
+        }
+
+        .cctv-guide h4 {
+            font-weight: 700;
+            color: #1a110b;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        .cctv-guide h4:first-child {
+            margin-top: 0;
+        }
+
+        .cctv-guide p,
+        .cctv-guide li {
+            font-size: 1rem;
+            color: #2b2623;
+        }
+
+        .cctv-guide ul,
+        .cctv-guide ol {
+            padding-left: 24px;
+            margin-bottom: 20px;
+        }
+
+        .cctv-guide li {
+            margin-bottom: 6px;
+        }
+
+        /* Footer */
+        .site-footer {
+            max-width: 1100px;
+            margin: 50px auto 30px;
+            padding: 0 20px;
+        }
+
+        .footer-col {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 24px 28px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+        }
+
+        .footer-col h3 {
+            color: #dfb15b;
+            margin: 0 0 14px 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .footer-col a {
+            display: inline-block;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1a110b;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            margin-right: 24px;
+            margin-bottom: 8px;
+        }
+
+        .footer-col a:hover {
+            color: #dfb15b;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .camera-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .vision-motto-section,
+            .why-grid,
+            .camera-grid {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .button {
+                margin-left: 0;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>KR IT SOLUTIONS</span>
+        </div>
+
+        <nav class="button" aria-label="Main Navigation">
+            <a href="homepage.html">
+                <button type="button"><i class="fa-solid fa-house"></i> Home</button>
+            </a>
+            <a href="products.html">
+                <button type="button">Products</button>
+            </a>
+            <a href="services.html">
+                <button type="button">Services</button>
+            </a>
+            <a href="cart.html">
+                <button type="button" class="cart-btn">
+                    <i class="fa-solid fa-cart-shopping"></i> Cart
+                    <span id="cart-count" class="cart-badge">0</span>
+                </button>
+            </a>
+        </nav>
+    </header>
+
+   
+    <section class="hero-full-container">
+        <div class="hero-inner">
+            <h1>
+                Welcome to KR IT SOLUTIONS,<br>
+                <span id="typed" class="hero-accent"></span><span class="typed-cursor">|</span>
+            </h1>
+            <p class="hero-sub">
+                Reliable CCTV surveillance, 4G solar cameras, and professional installation across Kalaburagi — 7+ years of experience and 1,000+ completed installations.
+            </p>
+            <a href="products.html" class="hero-cta">Explore Our Products</a>
+        </div>
+    </section>
+
+    <!-- Vision & Motto -->
+    <section class="vision-motto-section">
+        <div class="about-block">
+            <h2>OUR VISION</h2>
+            <h3>"To create a safer and smarter world"</h3>
+            <p>We are committed to providing reliable, high-quality, and advanced CCTV surveillance.</p>
+        </div>
+
+        <div class="about-block">
+            <h2>OUR MOTTO</h2>
+            <h3>“Your Safety, Our Vision.”</h3>
+            <p>We deliver dependable security systems tailored for homes, shops, and businesses.</p>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us">
+        <h2>Why Choose Us</h2>
+        <p class="section-subtitle">Your trusted partner for smart security and surveillance</p>
+
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <div class="why-content">
+                    <h3>Cutting-Edge Technology</h3>
+                    <p>Latest high-definition CCTV, solar cameras, and smart surveillance systems built for flawless property protection.</p>
+                </div>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fa-solid fa-shield"></i>
+                </div>
+                <div class="why-content">
+                    <h3>Quality Assurance</h3>
+                    <p>Rigorous product testing and genuine hardware ensuring reliable, long-lasting performance for homes and businesses.</p>
+                </div>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <div class="why-content">
+                    <h3>Leaders in Innovation</h3>
+                    <p>Advanced security setups featuring cloud integration, motion alerts, and crystal clear night vision monitoring.</p>
+                </div>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div class="why-content">
+                    <h3>Customer Support</h3>
+                    <p>Local in-house technical team in Kalaburagi ready to assist with prompt installation, maintenance, and troubleshooting.</p>
+                </div>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fa-solid fa-video"></i>
+                </div>
+                <div class="why-content">
+                    <h3>7+ Years & 1,000+ Installs</h3>
+                    <p>Proven track record across homes, showrooms, offices, and industrial premises with reliable after-sales support.</p>
+                </div>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div class="why-content">
+                    <h3>Tailored Security Solutions</h3>
+                    <p>Customized surveillance planning designed specifically for your building layout and exact security needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Camera Showcase -->
+    <section class="camera-showcase">
+        <h2>Cameras Available at Our Store</h2>
+
+        <div class="camera-grid">
+            <a href="products.html" class="camera-card-link">
+                <div class="camera-card">
+                    <div class="camera-box">
+                        <img src="images/3MP-solar.png" alt="3MP Solar Camera">
+                    </div>
+                    <h3>3MP SOLAR CAMERA</h3>
+                    <div class="card-bottom">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                </div>
+            </a>
+
+            <a href="products.html" class="camera-card-link">
+                <div class="camera-card">
+                    <div class="camera-box">
+                        <img src="images/2MP -smartrobot.png" alt="2MP Smart Robot Camera">
+                    </div>
+                    <h3>2MP SMART ROBOT</h3>
+                    <div class="card-bottom">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                </div>
+            </a>
+
+            <a href="products.html" class="camera-card-link">
+                <div class="camera-card">
+                    <div class="camera-box">
+                        <img src="images/2-MP-DUAL-LIGHT-HD-BULLET.png" alt="2MP Dual Light HD Bullet">
+                    </div>
+                    <h3>2MP DUAL LIGHT BULLET</h3>
+                    <div class="card-bottom">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                </div>
+            </a>
+
+            <a href="products.html" class="camera-card-link">
+                <div class="camera-card">
+                    <div class="camera-box">
+                        <img src="images/2-MP-DUAL-LIGHT-HD-Dome.png" alt="2MP Dual Light HD Dome">
+                    </div>
+                    <h3>2MP DUAL LIGHT DOME</h3>
+                    <div class="card-bottom">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- CCTV Guide -->
+    <section class="cctv-guide">
+        <h4>CHOOSING THE RIGHT CCTV CAMERA FOR YOUR NEEDS</h4>
+        <p>In the technologically advanced world we live in, navigating the surveillance realm and choosing the right CCTV camera for your needs can be daunting. To make it all easier for you, we have come up with a comprehensive guide that will help you understand the different CCTV cameras that we have in store for your diverse needs.</p>
+
+        <h4>Our range includes the following CCTV Cameras:</h4>
+        <ul>
+            <li>4G Dome Camera & WiFi Dome Camera – ideal for indoor use</li>
+            <li>4G Bullet Camera & WiFi Bullet Camera – ideal for outdoor surveillance</li>
+            <li>IP CCTV Camera & AHD CCTV Camera – ideal for indoor and outdoor use</li>
+            <li>4G Pan Tilt Camera & 4G PTZ Camera (Pan, Tilt, Zoom) – ideal for an outdoor wide field of view</li>
+            <li>NVRs, DVRs, IVRs and PoE Switches</li>
+            <li>WiFi Robot Pan Tilt Camera – ideal for indoor use</li>
+            <li>High Resolution CCTV Camera</li>
+            <li>Night Vision CCTV Camera</li>
+            <li>Long Range CCTV Camera</li>
+            <li>CCTV Camera with Mic & Speaker</li>
+        </ul>
+
+        <hr>
+
+        <h4>HOW TO INSTALL AND MAINTAIN YOUR CCTV CAMERA SYSTEM</h4>
+        <p>When it boils down to installing and maintaining your CCTV camera system, you need not worry much, as our KR IT SOLUTIONS team will always be there to help you. We provide excellent CCTV camera installation services for devices that require technical installation expertise. Here are some tips that will help you with CCTV camera installation with utmost ease:</p>
+        <ol>
+            <li>Before installing the camera, please assess your needs</li>
+            <li>Consider factors like wired and wireless nature and features of the cameras while choosing the right camera</li>
+            <li>Optimal camera placement will help ensure that the device is placed strategically</li>
+            <li>To obtain clear footage, install the cameras in well-lit areas</li>
+            <li>Test the system before finalizing installation</li>
+        </ol>
+
+        <p>A well-installed and maintained CCTV camera system is key to ensuring long-term reliability. Here are some tips that will help you maintain the CCTV camera system effectively:</p>
+        <ol>
+            <li>Regularly wipe the camera lenses with a soft, clean cloth for clear video clarity</li>
+            <li>Regularly check the camera’s field of view and ensure to get rid of any obstructions</li>
+            <li>Always keep the camera firmware and associated software updated</li>
+            <li>Routinely test the camera’s motion detectors, alert systems, alarms, etc.</li>
+            <li>Get the camera inspected and serviced annually</li>
+        </ol>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-col">
+            <h3>Company</h3>
+            <a href="about_us.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+            <a href="services.html">Services</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script>
+        // Built-in typing animation (no external library needed)
+        const phrases = [
+            "Smart CCTV Surveillance",
+            "4G & Solar Security Cameras",
+            "Expert Installation in Kalaburagi"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function runTypingEffect() {
+            const target = document.getElementById("typed");
+            if (!target) return;
+
+            const current = phrases[phraseIndex];
+            target.textContent = current.substring(0, charIndex);
+
+            if (!isDeleting && charIndex < current.length) {
+                charIndex++;
+                setTimeout(runTypingEffect, 75);
+            } else if (!isDeleting && charIndex === current.length) {
+                isDeleting = true;
+                setTimeout(runTypingEffect, 1500);
+            } else if (isDeleting && charIndex > 0) {
+                charIndex--;
+                setTimeout(runTypingEffect, 40);
+            } else {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                setTimeout(runTypingEffect, 300);
+            }
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
+            const badge = document.getElementById('cart-count');
+            if (badge) {
+                badge.innerText = cart.length;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            runTypingEffect();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

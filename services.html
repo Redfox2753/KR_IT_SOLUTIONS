@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Font Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<style>
+     * {
+        box-sizing:border-box;
+    }
+            body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #faf7f2;
+    background-image: url("images/doddle1.png");
+    background-repeat: repeat;
+    background-size:480px auto ;
+    background-attachment: fixed;
+    color: #1a110b;
+    margin: 0;
+    line-height: 1.7;
+}
+
+    .navbar {
+        display:flex;
+        justify-content: flex-start;
+        align-items: center;
+        background-color: #ffffff;
+        padding: 10px 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+       }
+        
+       .button{
+        display: flex;
+        gap: 15px;
+        margin-left: auto;
+       }
+
+       .button button {
+            border: none;
+            background: transparent;
+            padding: 8px 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1a110b;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .button button:hover {
+            color: #dfb15b;
+        }
+       
+</style>
+<body>
+      <div>
+      <header class="nav" style="position: sticky; top:0; background: white;
+       box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex;
+        align-items:center; padding: 10px 20px;">
+
+       <i class="fa-solid fa-shield-halved text-warning me-2"></i>KR IT SOLUTIONS
+
+    <div class="button">
+     <a href="index.html">   
+      <button type="button" ><i class="fa-solid fa-house"></i> Home</button>
+      </a>
+     <a href="products.html">
+      <button type="button"> products</button>
+    </a>
+     <a href="services.html">
+      <button type="button">Services</button>
+      </a>
+      <a href="cart.html">
+        <button type="button" class="cart-btn" onclick="adToCart">
+            <i class="fa-solid fa-cart-shopping"></i> Cart</button>
+      </a>
+      </div>
+        </div>    
+        </div>
+</div>
+
+</body>
+</html>
