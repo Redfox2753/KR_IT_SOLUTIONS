@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — KR IT SOLUTIONS</title>
+
+    <!-- Font Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-image: url("images/doddle1.png");
+            background-repeat: repeat;
+            background-size: 480px auto;
+            background-attachment: fixed;
+            background-color: #faf7f2;
+            color: #1a110b;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 12px 24px;
+            box-shadow: 0 2px 8px rgba(26, 17, 11, 0.08);
+        }
+
+        .brand-logo {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #1a110b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .brand-logo i {
+            color: #dfb15b;
+        }
+
+        .button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        .button a {
+            text-decoration: none;
+        }
+
+        .button button {
+            border: none;
+            background: transparent;
+            padding: 8px 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: #1a110b;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .button button:hover {
+            color: #dfb15b;
+        }
+
+        .cart-badge {
+            display: inline-block;
+            background-color: #dfb15b;
+            color: #1a110b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-left: 4px;
+        }
+
+        /* Page Container */
+        .contact-wrapper {
+            max-width: 1120px;
+            margin: 48px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            color: #1a110b;
+            margin: 0 0 8px 0;
+        }
+
+        .page-header h1 i {
+            color: #dfb15b;
+        }
+
+        .page-header p {
+            color: #5c534c;
+            font-size: 1rem;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* Two-Column Contact Layout */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        /* Left Info Column */
+        .info-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            border-color: #dfb15b;
+        }
+
+        .info-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #faf7f2;
+            border: 1px solid #e6dfd5;
+            color: #dfb15b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .info-body h3 {
+            margin: 0 0 4px 0;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1a110b;
+        }
+
+        .info-body p {
+            margin: 0;
+            font-size: 0.94rem;
+            color: #4a423b;
+        }
+
+        .info-body a {
+            color: #1a110b;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .info-body a:hover {
+            color: #dfb15b;
+        }
+
+        /* Right Form Card */
+        .form-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.06);
+        }
+
+        .form-card h2 {
+            margin: 0 0 6px 0;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #1a110b;
+        }
+
+        .form-card .form-sub {
+            margin: 0 0 24px 0;
+            font-size: 0.94rem;
+            color: #5c534c;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a110b;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: #1a110b;
+            background-color: #faf7f2;
+            border: 1px solid #dcd3c6;
+            border-radius: 10px;
+            padding: 11px 14px;
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            background-color: #ffffff;
+            border-color: #dfb15b;
+            box-shadow: 0 0 0 3px rgba(223, 177, 91, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 115px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #dfb15b;
+            color: #1a110b;
+            border: 1px solid #dfb15b;
+            border-radius: 10px;
+            padding: 13px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #1a110b;
+            border-color: #1a110b;
+            color: #dfb15b;
+            transform: translateY(-1px);
+        }
+
+        /* Status Banner */
+        .status-banner {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            background-color: #faf7f2;
+            border: 1px solid #dfb15b;
+            color: #1a110b;
+            font-size: 0.94rem;
+            font-weight: 500;
+        }
+
+        .status-banner i {
+            color: #dfb15b;
+            margin-right: 6px;
+        }
+
+        /* Map Section */
+        .map-card {
+            margin-top: 32px;
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+        }
+
+        .map-card h3 {
+            margin: 0 0 14px 0;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1a110b;
+        }
+
+        .map-card h3 i {
+            color: #dfb15b;
+            margin-right: 6px;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            border-radius: 12px;
+            display: block;
+        }
+
+        /* Footer */
+        .site-footer {
+            max-width: 1120px;
+            margin: 50px auto 30px;
+            padding: 0 20px;
+        }
+
+        .footer-col {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 24px 28px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+        }
+
+        .footer-col h3 {
+            color: #dfb15b;
+            margin: 0 0 14px 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .footer-col a {
+            display: inline-block;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1a110b;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            margin-right: 24px;
+            margin-bottom: 8px;
+        }
+
+        .footer-col a:hover {
+            color: #dfb15b;
+        }
+
+        /* Responsive */
+        @media (max-width: 860px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .button {
+                margin-left: 0;
+                flex-wrap: wrap;
+            }
+            .form-card {
+                padding: 22px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="homepage.html" class="brand-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>KR IT SOLUTIONS</span>
+        </a>
+
+        <nav class="button" aria-label="Main Navigation">
+            <a href="index.html">
+                <button type="button"><i class="fa-solid fa-house"></i> Home</button>
+            </a>
+            <a href="products.html">
+                <button type="button">Products</button>
+            </a>
+            <a href="services.html">
+                <button type="button">Services</button>
+            </a>
+            <a href="cart.html">
+                <button type="button" class="cart-btn">
+                    <i class="fa-solid fa-cart-shopping"></i> Cart
+                    <span id="cart-count" class="cart-badge">0</span>
+                </button>
+            </a>
+        </nav>
+    </header>
+
+    <main class="contact-wrapper">
+        <div class="page-header">
+            <h1><i class="fa-solid fa-headset me-2"></i> Contact Us</h1>
+            <p>Need a site survey, custom CCTV quotation, or technical support? Reach out to our Kalaburagi team and we will get back to you promptly.</p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Left Column: Business Details -->
+            <div class="info-stack">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="info-body">
+                        <h3>Office Address</h3>
+                        <p>KR IT SOLUTIONS<br>Prashant Nagar 'B', Kalaburagi,<br>Karnataka, India</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="info-body">
+                        <h3>Phone & WhatsApp</h3>
+                        <p>
+                            <a href="tel:+919876543210">+91 7019163991</a><br>
+                            <small>Direct sales & technical support</small>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="info-body">
+                        <h3>Email</h3>
+                        <p>
+                            <a href="mailto:connect@kritsolutions.in">connect@kritsolutions.in</a><br>
+                            <small>Quotations, AMC & hardware inquiries</small>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="info-body">
+                        <h3>Working Hours</h3>
+                        <p>Monday – Saturday: 9:30 AM – 7:30 PM<br>Sunday: By Appointment</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Inquiry Form -->
+            <div class="form-card">
+                <h2>Send Us an Inquiry</h2>
+                <p class="form-sub">Fill in your details below for product pricing, installation estimates, or service requests.</p>
+
+                <form id="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="full-name">Full Name *</label>
+                            <input type="text" id="full-name" name="fullName" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone / WhatsApp Number *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service-type">Inquiry Type *</label>
+                            <select id="service-type" name="serviceType" required>
+                                <option value="New CCTV Installation">New CCTV Installation</option>
+                                <option value="Product Quotation / Bulk Order">Product Quotation / Bulk Order</option>
+                                <option value="4G / Solar Camera Setup">4G / Solar Camera Setup</option>
+                                <option value="Repair & Maintenance (AMC)">Repair & Maintenance (AMC)</option>
+                                <option value="Mobile Remote Viewing Setup">Mobile Remote Viewing Setup</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message / Site Details *</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your property type (home, shop, office, warehouse), number of cameras needed, or any questions..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fa-solid fa-paper-plane"></i> Send Message
+                    </button>
+
+                    <div id="status-banner" class="status-banner" role="status">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span id="status-text">Thank you! Your inquiry has been recorded. Our team will contact you shortly.</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Embedded Map -->
+        <div class="map-card">
+            <h3><i class="fa-solid fa-map-location-dot"></i> Find Us in Prashant Nagar 'B', Kalaburagi</h3>
+            <iframe
+                class="map-frame"
+                title="KR IT SOLUTIONS Location — Prashant Nagar B, Kalaburagi"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Prashant+Nagar+Kalaburagi+Karnataka&output=embed">
+            </iframe>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-col">
+            <h3>Company</h3>
+            <a href="about_us.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+            <a href="services.html">Services</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script>
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
+            const badge = document.getElementById('cart-count');
+            if (badge) {
+                badge.innerText = cart.length;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartCount();
+
+            const form = document.getElementById('contact-form');
+            const banner = document.getElementById('status-banner');
+            const statusText = document.getElementById('status-text');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('full-name').value.trim();
+                const service = document.getElementById('service-type').value;
+
+                statusText.textContent = `Thank you, ${name}! Your inquiry for "${service}" has been received. Our Kalaburagi team will call you shortly.`;
+                banner.style.display = 'block';
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
