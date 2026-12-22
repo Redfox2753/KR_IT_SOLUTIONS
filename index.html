@@ -79,7 +79,7 @@
         }
 
         .button button:hover {
-            color: #dfb15b;
+            color: #8f6514;
         }
 
         .cart-badge {
@@ -102,7 +102,7 @@
             background-position: center;
             display: flex;
             align-items: center;
-            padding: 60px 24px;
+            padding: 60px 20px;
         }
 
         .hero-full-container::before {
@@ -116,7 +116,7 @@
         .hero-inner {
             position: relative;
             z-index: 1;
-            max-width: 1100px;
+            max-width: 1160px;
             width: 100%;
             margin: 0 auto;
             color: #ffffff;
@@ -128,6 +128,11 @@
             line-height: 1.2;
             margin: 0 0 16px 0;
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-typed-line {
+            display: block;
+            min-height: 1.2em;
         }
 
         .hero-accent {
@@ -170,7 +175,7 @@
 
         /* Vision & Motto Section */
         .vision-motto-section {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 50px auto;
             padding: 0 20px;
             display: grid;
@@ -188,7 +193,7 @@
         }
 
         .about-block h2 {
-            color: #dfb15b;
+            color: #8f6514;
             font-weight: 700;
             font-size: 1.35rem;
             margin: 0 0 8px 0;
@@ -337,7 +342,7 @@
         }
 
         .camera-card:hover h3 {
-            color: #dfb15b;
+            color: #8f6514;
         }
 
         .card-bottom {
@@ -347,9 +352,13 @@
         }
 
         /* CCTV Guide */
-        .cctv-guide {
-            max-width: 1100px;
+        .cctv-guide-section {
+            max-width: 1200px;
             margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .cctv-guide {
             padding: 32px 36px;
             background: #ffffff;
             border: 1px solid #e6dfd5;
@@ -389,7 +398,7 @@
 
         /* Footer */
         .site-footer {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 50px auto 30px;
             padding: 0 20px;
         }
@@ -403,7 +412,7 @@
         }
 
         .footer-col h3 {
-            color: #dfb15b;
+            color: #8f6514;
             margin: 0 0 14px 0;
             font-size: 1.1rem;
             font-weight: 700;
@@ -421,7 +430,7 @@
         }
 
         .footer-col a:hover {
-            color: #dfb15b;
+            color: #8f6514;
         }
 
         /* Responsive */
@@ -439,6 +448,12 @@
             .why-grid,
             .camera-grid {
                 grid-template-columns: 1fr;
+            }
+            .hero-typed-line {
+                min-height: 2.4em;
+            }
+            .cctv-guide {
+                padding: 24px 20px;
             }
             .navbar {
                 flex-wrap: wrap;
@@ -459,7 +474,7 @@
         </div>
 
         <nav class="button" aria-label="Main Navigation">
-            <a href="homepage.html">
+            <a href="index.html">
                 <button type="button"><i class="fa-solid fa-house"></i> Home</button>
             </a>
             <a href="products.html">
@@ -481,8 +496,8 @@
     <section class="hero-full-container">
         <div class="hero-inner">
             <h1>
-                Welcome to KR IT SOLUTIONS,<br>
-                <span id="typed" class="hero-accent"></span><span class="typed-cursor">|</span>
+                Welcome to KR IT SOLUTIONS,
+                <span class="hero-typed-line"><span id="typed" class="hero-accent"></span><span class="typed-cursor">|</span></span>
             </h1>
             <p class="hero-sub">
                 Reliable CCTV surveillance, 4G solar cameras, and professional installation across Kalaburagi — 7+ years of experience and 1,000+ completed installations.
@@ -630,7 +645,8 @@
     </section>
 
     <!-- CCTV Guide -->
-    <section class="cctv-guide">
+    <section class="cctv-guide-section">
+        <div class="cctv-guide">
         <h4>CHOOSING THE RIGHT CCTV CAMERA FOR YOUR NEEDS</h4>
         <p>In the technologically advanced world we live in, navigating the surveillance realm and choosing the right CCTV camera for your needs can be daunting. To make it all easier for you, we have come up with a comprehensive guide that will help you understand the different CCTV cameras that we have in store for your diverse needs.</p>
 
@@ -668,6 +684,7 @@
             <li>Routinely test the camera’s motion detectors, alert systems, alarms, etc.</li>
             <li>Get the camera inspected and serviced annually</li>
         </ol>
+        </div>
     </section>
 
     <!-- Footer -->
