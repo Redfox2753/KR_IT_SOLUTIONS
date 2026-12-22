@@ -737,9 +737,74 @@
             flex-shrink: 0;
         }
 
-        .advisor-submit:hover {
+        .advisor-submit:hover:not(:disabled) {
             background: #cfa045;
             transform: translateY(-1px);
+        }
+
+        .advisor-submit:disabled,
+        .advisor-chip:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .bot-label-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .bot-label-row .bot-label {
+            margin-bottom: 0;
+        }
+
+        .advisor-source {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            color: #5c534c;
+        }
+
+        .advisor-source.ai {
+            background: #1a110b;
+            border-color: #1a110b;
+            color: #dfb15b;
+        }
+
+        .thinking-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #5c534c;
+            font-size: 0.92rem;
+        }
+
+        .thinking-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: #8f6514;
+            animation: advisorPulse 1.1s infinite ease-in-out;
+        }
+
+        .thinking-dots span:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .thinking-dots span:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes advisorPulse {
+            0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+            40% { opacity: 1; transform: scale(1); }
         }
 
         .advisor-footnote {
@@ -906,7 +971,7 @@
                     </form>
 
                     <p class="advisor-footnote">
-                        Instant recommendations matched directly to our product catalog. For exact pricing, cabling estimates, or an on-site survey in Kalaburagi, use the WhatsApp or Quote button in your result.
+                        Powered by Gemini AI (with instant catalog matching fallback). For exact pricing, cabling estimates, or an on-site survey in Kalaburagi, use the WhatsApp or Quote button in your result.
                     </p>
                 </div>
             </div>
@@ -1292,17 +1357,42 @@
             thread.appendChild(row);
         }
 
-        function appendBotRecommendation(thread, userText, rec) {
+        function appendThinkingBubble(thread) {
+            const row = document.createElement('div');
+            row.className = 'msg-row bot';
+            const bubble = document.createElement('div');
+            bubble.className = 'msg-bubble';
+            const dots = document.createElement('div');
+            dots.className = 'thinking-dots';
+            dots.innerHTML = '<span></span><span></span><span></span> <em>Checking our catalog &amp; preparing advice...</em>';
+            bubble.appendChild(dots);
+            row.appendChild(bubble);
+            thread.appendChild(row);
+            thread.scrollTop = thread.scrollHeight;
+            return row;
+        }
+
+        function appendBotRecommendation(thread, userText, rec, source) {
             const row = document.createElement('div');
             row.className = 'msg-row bot';
             const bubble = document.createElement('div');
             bubble.className = 'msg-bubble';
 
+            const labelRow = document.createElement('div');
+            labelRow.className = 'bot-label-row';
+
             const label = document.createElement('div');
             label.className = 'bot-label';
             label.innerHTML = '<i class="fa-solid fa-shield-halved"></i> ';
             label.appendChild(document.createTextNode('Recommended Service: ' + rec.service));
-            bubble.appendChild(label);
+
+            const badge = document.createElement('span');
+            badge.className = source === 'ai' ? 'advisor-source ai' : 'advisor-source';
+            badge.textContent = source === 'ai' ? 'Gemini AI' : 'Instant Match';
+
+            labelRow.appendChild(label);
+            labelRow.appendChild(badge);
+            bubble.appendChild(labelRow);
 
             const sum = document.createElement('div');
             sum.textContent = rec.summary;
@@ -1375,19 +1465,73 @@
             thread.scrollTop = thread.scrollHeight;
         }
 
+        async function askAdvisorApi(message, history) {
+            if (window.location.protocol === 'file:') return null;
+            try {
+                const res = await fetch('/api/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, history })
+                });
+                if (!res.ok) return null;
+                const data = await res.json();
+                if (!data || typeof data.reply !== 'string') return null;
+                const products = Array.isArray(data.productKeys)
+                    ? data.productKeys.map((k) => CATALOG[k]).filter(Boolean).slice(0, 5)
+                    : [];
+                const notes = Array.isArray(data.tips)
+                    ? data.tips.filter((t) => typeof t === 'string' && t.trim()).slice(0, 4)
+                    : [];
+                const service = typeof data.service === 'string' && data.service.trim()
+                    ? data.service.trim()
+                    : 'Site Survey & Custom Planning';
+                return { summary: data.reply.trim(), service, products, notes };
+            } catch {
+                return null;
+            }
+        }
+
         function initAdvisor() {
             const form = document.getElementById('advisor-form');
             const input = document.getElementById('advisor-input');
             const thread = document.getElementById('advisor-thread');
+            const submitBtn = form ? form.querySelector('.advisor-submit') : null;
+            const chips = document.querySelectorAll('.advisor-chip');
             if (!form || !input || !thread) return;
 
-            const handlePrompt = (text) => {
+            const history = [];
+            let busy = false;
+
+            const setBusy = (state) => {
+                busy = state;
+                if (submitBtn) submitBtn.disabled = state;
+                chips.forEach((chip) => { chip.disabled = state; });
+            };
+
+            const handlePrompt = async (text) => {
                 const clean = text.trim();
-                if (!clean) return;
+                if (!clean || busy) return;
+
+                setBusy(true);
                 appendUserMessage(thread, clean);
-                const rec = analyzeRequirement(clean);
-                appendBotRecommendation(thread, clean, rec);
                 input.value = '';
+                const thinkingRow = appendThinkingBubble(thread);
+
+                const aiRec = await askAdvisorApi(clean, history.slice(-4));
+                thinkingRow.remove();
+
+                if (aiRec) {
+                    appendBotRecommendation(thread, clean, aiRec, 'ai');
+                    history.push({ role: 'user', text: clean });
+                    history.push({ role: 'model', text: aiRec.summary });
+                } else {
+                    const localRec = analyzeRequirement(clean);
+                    appendBotRecommendation(thread, clean, localRec, 'local');
+                    history.push({ role: 'user', text: clean });
+                    history.push({ role: 'model', text: localRec.summary });
+                }
+
+                setBusy(false);
             };
 
             form.addEventListener('submit', (e) => {
@@ -1395,7 +1539,7 @@
                 handlePrompt(input.value);
             });
 
-            document.querySelectorAll('.advisor-chip').forEach((chip) => {
+            chips.forEach((chip) => {
                 chip.addEventListener('click', () => {
                     const prompt = chip.getAttribute('data-prompt') || chip.textContent;
                     handlePrompt(prompt);
