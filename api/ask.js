@@ -119,7 +119,7 @@ module.exports = async function handler(req, res) {
     }
     contents.push({ role: 'user', parts: [{ text: message }] });
 
-    const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
+    const model = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
     try {
@@ -133,8 +133,8 @@ module.exports = async function handler(req, res) {
                 system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
                 contents,
                 generationConfig: {
-                    temperature: 0.4,
-                    maxOutputTokens: 500,
+                    maxOutputTokens: 2048,
+                    thinkingConfig: { thinkingLevel: 'minimal' },
                     responseMimeType: 'application/json',
                     responseSchema: {
                         type: 'OBJECT',
@@ -154,20 +154,31 @@ module.exports = async function handler(req, res) {
                     }
                 }
             }),
-            signal: AbortSignal.timeout(12000)
+            signal: AbortSignal.timeout(15000)
         });
 
         if (!response.ok) {
-            return res.status(502).json({ error: 'Upstream AI request failed.', fallback: true });
+            return res.status(502).json({
+                error: 'Upstream AI request failed.',
+                upstreamStatus: response.status,
+                fallback: true
+            });
         }
 
         const data = await response.json();
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const rawPart = parts.find((p) => typeof p?.text === 'string' && !p.thought);
+        const rawText = rawPart ? rawPart.text.trim() : '';
         if (!rawText) {
-            return res.status(502).json({ error: 'Empty AI response.', fallback: true });
+            return res.status(502).json({
+                error: 'Empty AI response.',
+                finishReason: data?.candidates?.[0]?.finishReason || 'UNKNOWN',
+                fallback: true
+            });
         }
 
-        const parsed = JSON.parse(rawText);
+        const jsonText = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+        const parsed = JSON.parse(jsonText);
         const reply = typeof parsed.reply === 'string' && parsed.reply.trim()
             ? parsed.reply.trim().slice(0, 1200)
             : '';
