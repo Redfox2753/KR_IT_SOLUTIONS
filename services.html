@@ -466,6 +466,288 @@
             color: #8f6514;
         }
 
+        /* CCTV Requirement Advisor */
+        .advisor-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            box-shadow: 0 8px 28px rgba(26, 17, 11, 0.08);
+            overflow: hidden;
+        }
+
+        .advisor-top {
+            background: #1a110b;
+            color: #ffffff;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .advisor-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(223, 177, 91, 0.16);
+            border: 1px solid rgba(223, 177, 91, 0.45);
+            color: #dfb15b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .advisor-title-group h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .advisor-title-group p {
+            margin: 2px 0 0;
+            font-size: 0.9rem;
+            color: #f3ede4;
+        }
+
+        .advisor-body {
+            padding: 24px;
+        }
+
+        .advisor-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .advisor-chip {
+            border: 1px solid #e6dfd5;
+            background: #faf7f2;
+            color: #1a110b;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 7px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .advisor-chip:hover {
+            border-color: #8f6514;
+            color: #8f6514;
+            background: #ffffff;
+        }
+
+        .advisor-thread {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 460px;
+            overflow-y: auto;
+            padding: 4px 2px 16px;
+        }
+
+        .msg-row {
+            display: flex;
+        }
+
+        .msg-row.user {
+            justify-content: flex-end;
+        }
+
+        .msg-bubble {
+            max-width: 82%;
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .msg-row.user .msg-bubble {
+            background: #1a110b;
+            color: #ffffff;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg-row.bot .msg-bubble {
+            background: #faf7f2;
+            border: 1px solid #e6dfd5;
+            color: #1a110b;
+            border-bottom-left-radius: 4px;
+            width: 100%;
+            max-width: 92%;
+        }
+
+        .bot-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #8f6514;
+            margin-bottom: 6px;
+        }
+
+        .rec-heading {
+            font-weight: 700;
+            color: #1a110b;
+            margin: 12px 0 6px;
+            font-size: 0.92rem;
+        }
+
+        .rec-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+            margin: 8px 0 10px;
+        }
+
+        .rec-product {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 10px;
+            padding: 11px 13px;
+            text-decoration: none;
+            color: #1a110b;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .rec-product:hover {
+            border-color: #8f6514;
+            transform: translateY(-2px);
+        }
+
+        .rec-product strong {
+            font-size: 0.88rem;
+            color: #1a110b;
+        }
+
+        .rec-product span {
+            font-size: 0.8rem;
+            color: #5c534c;
+        }
+
+        .rec-product em {
+            font-style: normal;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #8f6514;
+            margin-top: 2px;
+        }
+
+        .rec-notes {
+            margin: 6px 0 0;
+            padding-left: 18px;
+            font-size: 0.9rem;
+            color: #2b2623;
+        }
+
+        .rec-notes li {
+            margin-bottom: 4px;
+        }
+
+        .rec-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .rec-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .rec-btn.whatsapp {
+            background: #1a110b;
+            color: #ffffff;
+        }
+
+        .rec-btn.whatsapp:hover {
+            background: #2f2117;
+        }
+
+        .rec-btn.quote {
+            background: #ffffff;
+            color: #8f6514;
+            border: 1px solid #8f6514;
+        }
+
+        .rec-btn.quote:hover {
+            background: #8f6514;
+            color: #ffffff;
+        }
+
+        .advisor-form {
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #e6dfd5;
+            padding-top: 16px;
+        }
+
+        .advisor-input {
+            flex: 1;
+            min-width: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: #1a110b;
+            background: #faf7f2;
+            border: 1.5px solid #e6dfd5;
+            border-radius: 10px;
+            padding: 12px 14px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .advisor-input:focus {
+            outline: none;
+            border-color: #8f6514;
+            background: #ffffff;
+        }
+
+        .advisor-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #dfb15b;
+            color: #1a110b;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .advisor-submit:hover {
+            background: #cfa045;
+            transform: translateY(-1px);
+        }
+
+        .advisor-footnote {
+            margin: 10px 0 0;
+            font-size: 0.8rem;
+            color: #5c534c;
+        }
+
         /* Responsive */
         @media (max-width: 960px) {
             .services-grid {
@@ -511,6 +793,22 @@
             .section-wrap {
                 margin: 44px auto;
             }
+            .advisor-top {
+                padding: 16px 18px;
+            }
+            .advisor-body {
+                padding: 16px;
+            }
+            .msg-bubble,
+            .msg-row.bot .msg-bubble {
+                max-width: 100%;
+            }
+            .advisor-form {
+                flex-direction: column;
+            }
+            .advisor-submit {
+                width: 100%;
+            }
             .services-grid,
             .process-grid,
             .sectors-grid {
@@ -548,12 +846,68 @@
                     our in-house team brings 7+ years of experience and 1,000+ completed installations to your property.
                 </p>
                 <div class="hero-actions">
-                    <a href="contactus.html" class="btn-primary">
+                    <a href="#advisor" class="btn-primary">
+                        <i class="fa-solid fa-comments"></i> Ask CCTV Advisor
+                    </a>
+                    <a href="contactus.html" class="btn-outline-light">
                         <i class="fa-solid fa-clipboard-list"></i> Request a Free Quote
                     </a>
                     <a href="products.html" class="btn-outline-light">
                         <i class="fa-solid fa-video"></i> Browse Cameras
                     </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive CCTV Requirement Advisor -->
+        <section id="advisor" class="section-wrap">
+            <div class="advisor-card">
+                <div class="advisor-top">
+                    <div class="advisor-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="advisor-title-group">
+                        <h2>CCTV Requirement Advisor</h2>
+                        <p>Describe your property or CCTV problem and get an instant camera, NVR, and service recommendation from our catalog.</p>
+                    </div>
+                </div>
+
+                <div class="advisor-body">
+                    <div class="advisor-chips" aria-label="Example requirements">
+                        <button type="button" class="advisor-chip" data-prompt="I need 4 cameras for my home with night vision and mobile view">4 home cameras + night vision</button>
+                        <button type="button" class="advisor-chip" data-prompt="Outdoor solar camera for a farm with no WiFi or power">Farm camera (no WiFi/power)</button>
+                        <button type="button" class="advisor-chip" data-prompt="Indoor shop camera with mic, speaker and mobile viewing">Indoor shop + mobile view</button>
+                        <button type="button" class="advisor-chip" data-prompt="Warehouse with 20 cameras and long range zoom PTZ">Warehouse (20 cams + PTZ)</button>
+                        <button type="button" class="advisor-chip" data-prompt="My CCTV camera is offline and needs repair or AMC service">Offline camera / AMC repair</button>
+                    </div>
+
+                    <div id="advisor-thread" class="advisor-thread" aria-live="polite">
+                        <div class="msg-row bot">
+                            <div class="msg-bubble">
+                                <div class="bot-label"><i class="fa-solid fa-shield-halved"></i> KR IT Solutions Advisor</div>
+                                <div>Hi! Tell me what you want to monitor — for example, your <strong>property type</strong> (home, shop, office, farm, warehouse), roughly <strong>how many cameras</strong> you need, whether it's <strong>indoor/outdoor</strong>, and if you have <strong>WiFi or power</strong> at the spot.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="advisor-form" class="advisor-form">
+                        <input
+                            id="advisor-input"
+                            class="advisor-input"
+                            type="text"
+                            maxlength="300"
+                            placeholder="e.g., 4 outdoor cameras for a shop with color night vision..."
+                            aria-label="Enter your CCTV requirement"
+                            required
+                        >
+                        <button type="submit" class="advisor-submit">
+                            <i class="fa-solid fa-paper-plane"></i> Get Recommendation
+                        </button>
+                    </form>
+
+                    <p class="advisor-footnote">
+                        Instant recommendations matched directly to our product catalog. For exact pricing, cabling estimates, or an on-site survey in Kalaburagi, use the WhatsApp or Quote button in your result.
+                    </p>
                 </div>
             </div>
         </section>
@@ -743,7 +1097,311 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', updateCartCount);
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartCount();
+            initAdvisor();
+        });
+
+        const CATALOG = {
+            solar3mp: { name: '3MP SOLAR CAMERA', desc: 'Wire-free solar powered camera for outdoor sites without constant power', url: 'details/3mp_solar.html' },
+            bullet4g: { name: '3MP 4G BULLET', desc: 'SIM-based 4G outdoor bullet camera for areas without broadband/WiFi', url: 'details/3MP-4G-BULLET.html' },
+            robot2mp: { name: '2MP Smart Robot Camera', desc: 'Indoor pan-tilt WiFi camera with smart mobile viewing', url: 'details/2MP%20-smartrobot.html' },
+            dualBullet2mp: { name: '2MP DUAL LIGHT HD BULLET', desc: 'Reliable outdoor bullet with dual-light night vision', url: 'details/2-MP-DUAL-LIGHT-HD-BULLET.html' },
+            dualDome2mp: { name: '2MP DUAL LIGHT HD Dome', desc: 'Compact indoor/covered dome with dual-light night vision', url: 'details/2-MP-DUAL-LIGHT-HD_DOME.html' },
+            bullet5mp: { name: '5MP HD RESOLUTION BULLET', desc: 'Sharper 5MP detail for entrances, driveways & storefronts', url: 'details/5-bullet.html' },
+            warmBullet5mp: { name: '5MP WARM METAL BULLET CAMERA', desc: 'Weatherproof metal body with warm color night vision', url: 'details/warm-b.html' },
+            warmDome5mp: { name: '5MP WARM METAL DOME CAMERA', desc: 'Metal dome with warm light clarity for shops & entrances', url: 'details/warm-d.html' },
+            smartDualBullet5mp: { name: '5MP SMART DUAL METAL BULLET CAMERA', desc: 'Rugged metal dual-light outdoor bullet for 24/7 watch', url: 'details/smart.html' },
+            ai5mp: { name: '5MP SMART AI CAMERA', desc: 'Smart AI alerts to reduce false motion notifications', url: 'details/ai.html' },
+            aiIp5mp: { name: '5MP SMART AI IP CAMERA', desc: 'Network IP camera with intelligent AI detection', url: 'details/smart-v.html' },
+            cmosAi5mp: { name: '5MP CMOS SENSOR AI CAMERA', desc: 'Enhanced sensor clarity with AI detection features', url: 'details/b-cmos.html' },
+            guardian: { name: 'GUARDIAN SHIELD BULLET', desc: 'High-protection outdoor bullet for sensitive entry points', url: 'details/guardian.html' },
+            industrial5mp: { name: '5MP INDUSTRIAL BULLET CAMERA', desc: 'Heavy-duty bullet suited for warehouses, factories & yards', url: 'details/industrial.html' },
+            verifocal5mp: { name: '5MP VERIFOCAL', desc: 'Adjustable focal length for gates, corridors & wide zones', url: 'details/verifocal.html' },
+            ptz36x: { name: '5MP 36x ZOOM PTZ', desc: 'Long-range pan-tilt-zoom coverage for wide outdoor areas', url: 'details/ptz.html' },
+            ptz40x: { name: '5MP 40x ZOOM WDR NETWORK PTZ', desc: 'Extreme 40x zoom + WDR for glare & long-distance tracking', url: 'details/40x.html' },
+            nvr16: { name: '16ch SMART NVR', desc: 'Supports up to 16 IP cameras for homes, shops & small offices', url: 'details/16-nvr.html' },
+            nvr64: { name: 'CORE GUARD 64ch AI NVR', desc: 'AI-ready recording hub for 17–64 cameras & larger campuses', url: 'details/64-nvr.html' },
+            nvr128: { name: '128CH 8SATA AI NVR', desc: 'Enterprise 128-channel, 8-SATA recorder for massive sites', url: 'details/128-nvr.html' }
+        };
+
+        function analyzeRequirement(raw) {
+            const q = raw.toLowerCase();
+            const has = (re) => re.test(q);
+
+            const isRepair = has(/\b(repair|fix|broken|offline|not working|blur|blurry|dirty|clean|amc|maintenance|service|troubleshoot|issue|problem|dead|no signal|restart|relocat|shift|hdd|hard ?disk|recording not)\b/);
+            const isNoWifi = has(/\b(no wifi|without wifi|no internet|no broadband|no network|sim|4g|remote site|no electricity|no power|without power|off[- ]?grid|solar|farm|agriculture|agri|plot|field|open land|construction)\b/);
+            const isIndoor = has(/\b(indoor|inside|room|living|hall|kitchen|bedroom|baby|pet|elder|parent|nanny|counter|cashier|billing|desk|reception)\b/);
+            const isOutdoor = has(/\b(outdoor|outside|gate|entrance|terrace|roof|street|road|parking|boundary|perimeter|compound|yard|garden|balcony)\b/);
+            const isHome = has(/\b(home|house|villa|flat|apartment|bungalow|pg|hostel|residential)\b/);
+            const isShop = has(/\b(shop|store|showroom|retail|grocery|mart|jewel|medical|pharmacy|salon|cafe|restaurant|hotel|bakery)\b/);
+            const isOffice = has(/\b(office|clinic|hospital|school|college|bank|commercial|studio|institute|coaching|multi[- ]?floor)\b/);
+            const isWarehouse = has(/\b(warehouse|godown|factory|industrial|plant|site|campus|large area|big area|yard|shed|mill)\b/);
+            const isZoomPtz = has(/\b(ptz|zoom|long[- ]?range|distance|360|wide area|pan|tilt|rotate|tracking|varifocal|verifocal|adjustable)\b/);
+            const isNight = has(/\b(night|dark|low[- ]?light|color night|colour night|warm light|dual light|clear night|24\/7|24x7)\b/);
+            const isAi = has(/\b(ai|human|person|vehicle|smart alert|intruder|line crossing|face|sensor|metal|waterproof|heavy duty|guardian)\b/);
+            const isAudio = has(/\b(mic|microphone|speaker|audio|voice|sound|two[- ]?way|talk|listen|robot)\b/);
+            const isMobile = has(/\b(mobile|phone|app|remote|live view|online view|anywhere|alert|notification|cloud)\b/);
+            const isPrice = has(/\b(price|cost|rate|budget|quote|quotation|estimate|how much|cheap|affordable|package|charges|fee)\b/);
+
+            // Parse camera count when present
+            let camCount = null;
+            const countMatch = q.match(/\b(\d{1,3})\s*(?:x\s*)?(?:cam|camera|cameras|cctv|cctvs|ch|channel|channels|nos?)\b/i);
+            if (countMatch) {
+                camCount = parseInt(countMatch[1], 10);
+            } else {
+                const wordMatch = q.match(/\b(one|two|three|four|five|six|eight|ten|twelve|sixteen|twenty|thirty)\s*(?:cam|camera|cameras|cctv)\b/i);
+                const wordMap = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, eight: 8, ten: 10, twelve: 12, sixteen: 16, twenty: 20, thirty: 30 };
+                if (wordMatch) camCount = wordMap[wordMatch[1].toLowerCase()];
+            }
+
+            const products = [];
+            const seen = new Set();
+            const addProduct = (key) => {
+                if (!seen.has(key) && CATALOG[key]) {
+                    seen.add(key);
+                    products.push(CATALOG[key]);
+                }
+            };
+
+            const notes = [];
+            let summary = '';
+            let service = 'New CCTV Installation';
+
+            if (isRepair) {
+                service = 'Repair & Maintenance (AMC)';
+                summary = 'Sounds like an existing CCTV system issue — our local Kalaburagi technicians handle troubleshooting, repairs, and Annual Maintenance (AMC).';
+                notes.push('Check power adapter, BNC/RJ45 connectors, and NVR/DVR status LEDs first so you can share quick symptoms.');
+                notes.push('We cover offline camera fixes, lens cleaning, obstruction checks, firmware updates, and wiring replacement.');
+                if (isMobile) notes.push('We can also re-link your NVR/DVR to your smartphone app for live remote viewing.');
+                if (has(/\b(upgrade|replace|new)\b/)) {
+                    addProduct('dualBullet2mp');
+                    addProduct('warmBullet5mp');
+                }
+                return { summary, service, products, notes };
+            }
+
+            const matchedAnything = isNoWifi || isIndoor || isOutdoor || isHome || isShop || isOffice || isWarehouse || isZoomPtz || isNight || isAi || isAudio || isMobile || isPrice || camCount !== null;
+
+            if (!matchedAnything) {
+                return {
+                    summary: 'To give you the most accurate CCTV recommendation, please share a couple more details (for example: "4 outdoor cameras for a shop with night vision" or "farm camera with no WiFi").',
+                    service: 'Site Survey & Custom Planning',
+                    products: [],
+                    notes: [
+                        'Where are the cameras going? (home, shop, office, warehouse, or farm)',
+                        'Indoor, outdoor, or both — and roughly how many cameras?',
+                        'Is WiFi and regular power available at the installation spot?'
+                    ]
+                };
+            }
+
+            if (isNoWifi) {
+                service = '4G & Solar Camera Setup';
+                addProduct('solar3mp');
+                addProduct('bullet4g');
+                if (isZoomPtz || isWarehouse) addProduct('ptz36x');
+                notes.push('Use a 4G SIM card and solar setup so cameras stay online even without broadband or continuous power.');
+            } else if (isWarehouse) {
+                service = 'New CCTV Installation & Site Survey';
+                addProduct('industrial5mp');
+                addProduct(has(/\b(40x|extreme|wdr)\b/) ? 'ptz40x' : 'ptz36x');
+                addProduct('verifocal5mp');
+                notes.push('Combine rugged industrial bullets at entry/loading bays with a PTZ camera for wide yard coverage.');
+            } else {
+                if (isIndoor || isAudio) {
+                    addProduct('robot2mp');
+                    addProduct(isNight || isShop || isOffice ? 'warmDome5mp' : 'dualDome2mp');
+                }
+                if (isOutdoor || isNight || isHome) {
+                    addProduct(isNight || isHome ? 'warmBullet5mp' : 'dualBullet2mp');
+                    if (isNight && !isHome) addProduct('smartDualBullet5mp');
+                }
+                if (isZoomPtz) {
+                    addProduct('ptz36x');
+                    addProduct('verifocal5mp');
+                }
+                if (isAi) {
+                    addProduct('aiIp5mp');
+                    addProduct('ai5mp');
+                }
+                if (isShop || isOffice) {
+                    if (!seen.has('warmDome5mp') && !seen.has('dualDome2mp')) addProduct('warmDome5mp');
+                    if (!seen.has('bullet5mp') && !seen.has('warmBullet5mp')) addProduct('bullet5mp');
+                }
+                if (products.length === 0) {
+                    addProduct('dualBullet2mp');
+                    addProduct('dualDome2mp');
+                }
+            }
+
+            // Recommend matching NVR by camera count or multi-camera property
+            if (camCount !== null) {
+                if (camCount > 64) {
+                    addProduct('nvr128');
+                    notes.push(`For ${camCount} cameras, plan an enterprise NVR (128-channel) with structured PoE switch networking and multi-HDD storage.`);
+                } else if (camCount > 16) {
+                    addProduct('nvr64');
+                    notes.push(`For ${camCount} cameras, a 64-channel AI NVR gives you full coverage with extra room to expand later.`);
+                } else if (camCount >= 2 && !isNoWifi) {
+                    addProduct('nvr16');
+                    notes.push(`For ${camCount} cameras, a 16-channel Smart NVR covers your setup cleanly and leaves spare channels for future upgrades.`);
+                } else if (camCount === 1 && isNoWifi) {
+                    notes.push('A single 4G/solar camera works standalone with onboard/mobile monitoring — no NVR needed.');
+                }
+            } else if ((isHome || isShop || isOffice || isWarehouse) && !isNoWifi) {
+                addProduct(isWarehouse ? 'nvr64' : 'nvr16');
+            }
+
+            // Build contextual summary
+            const contextParts = [];
+            if (camCount) contextParts.push(`${camCount}-camera`);
+            if (isWarehouse) contextParts.push('warehouse/industrial');
+            else if (isNoWifi) contextParts.push('off-grid / 4G & solar');
+            else if (isHome) contextParts.push('home');
+            else if (isShop) contextParts.push('shop/showroom');
+            else if (isOffice) contextParts.push('office/commercial');
+            else if (isOutdoor && isIndoor) contextParts.push('indoor + outdoor');
+            else if (isOutdoor) contextParts.push('outdoor');
+            else if (isIndoor) contextParts.push('indoor');
+
+            summary = contextParts.length
+                ? `Here is a recommended KR IT SOLUTIONS setup for your ${contextParts.join(' ')} requirement:`
+                : 'Based on your requirement, here are the best matching options from our store:';
+
+            if (isAudio) notes.push('Ask our team to confirm built-in mic/speaker options for two-way audio on the exact model you pick.');
+            if (isNight) notes.push('Dual-light and warm-light models provide clearer night footage — install under proper angles to avoid glare.');
+            if (isMobile) notes.push('Includes Mobile Remote Viewing Setup so you can check live feeds and motion alerts on your phone.');
+            if (isPrice) {
+                service = 'Site Survey & Custom Quotation';
+                notes.push('Exact pricing depends on camera model, cable length, hard disk storage, and mounting height. Tap below for a quick custom quote.');
+            } else {
+                notes.push('For neat cabling and zero blind spots, we recommend a quick on-site assessment in Kalaburagi before finalizing placement.');
+            }
+
+            return { summary, service, products: products.slice(0, 5), notes: notes.slice(0, 4) };
+        }
+
+        function appendUserMessage(thread, text) {
+            const row = document.createElement('div');
+            row.className = 'msg-row user';
+            const bubble = document.createElement('div');
+            bubble.className = 'msg-bubble';
+            bubble.textContent = text;
+            row.appendChild(bubble);
+            thread.appendChild(row);
+        }
+
+        function appendBotRecommendation(thread, userText, rec) {
+            const row = document.createElement('div');
+            row.className = 'msg-row bot';
+            const bubble = document.createElement('div');
+            bubble.className = 'msg-bubble';
+
+            const label = document.createElement('div');
+            label.className = 'bot-label';
+            label.innerHTML = '<i class="fa-solid fa-shield-halved"></i> ';
+            label.appendChild(document.createTextNode('Recommended Service: ' + rec.service));
+            bubble.appendChild(label);
+
+            const sum = document.createElement('div');
+            sum.textContent = rec.summary;
+            bubble.appendChild(sum);
+
+            if (rec.products.length > 0) {
+                const ph = document.createElement('div');
+                ph.className = 'rec-heading';
+                ph.textContent = 'Suggested Products from Our Store';
+                bubble.appendChild(ph);
+
+                const grid = document.createElement('div');
+                grid.className = 'rec-products';
+                rec.products.forEach((p) => {
+                    const card = document.createElement('a');
+                    card.className = 'rec-product';
+                    card.href = p.url;
+                    const title = document.createElement('strong');
+                    title.textContent = p.name;
+                    const desc = document.createElement('span');
+                    desc.textContent = p.desc;
+                    const cta = document.createElement('em');
+                    cta.textContent = 'View details →';
+                    card.appendChild(title);
+                    card.appendChild(desc);
+                    card.appendChild(cta);
+                    grid.appendChild(card);
+                });
+                bubble.appendChild(grid);
+            }
+
+            if (rec.notes.length > 0) {
+                const nh = document.createElement('div');
+                nh.className = 'rec-heading';
+                nh.textContent = rec.products.length > 0 ? 'Setup Tips & Notes' : 'Helpful Details to Share';
+                bubble.appendChild(nh);
+
+                const ul = document.createElement('ul');
+                ul.className = 'rec-notes';
+                rec.notes.forEach((note) => {
+                    const li = document.createElement('li');
+                    li.textContent = note;
+                    ul.appendChild(li);
+                });
+                bubble.appendChild(ul);
+            }
+
+            const actions = document.createElement('div');
+            actions.className = 'rec-actions';
+
+            const waLink = document.createElement('a');
+            waLink.className = 'rec-btn whatsapp';
+            waLink.target = '_blank';
+            waLink.rel = 'noopener noreferrer';
+            const waMsg = `Hi KR IT SOLUTIONS, I need CCTV advice for: "${userText}" (Recommended service: ${rec.service})`;
+            waLink.href = `https://wa.me/917019163991?text=${encodeURIComponent(waMsg)}`;
+            waLink.innerHTML = '<i class="fa-brands fa-whatsapp"></i> Send on WhatsApp';
+
+            const quoteLink = document.createElement('a');
+            quoteLink.className = 'rec-btn quote';
+            quoteLink.href = 'contactus.html';
+            quoteLink.innerHTML = '<i class="fa-solid fa-clipboard-list"></i> Request Free Quote';
+
+            actions.appendChild(waLink);
+            actions.appendChild(quoteLink);
+            bubble.appendChild(actions);
+
+            row.appendChild(bubble);
+            thread.appendChild(row);
+            thread.scrollTop = thread.scrollHeight;
+        }
+
+        function initAdvisor() {
+            const form = document.getElementById('advisor-form');
+            const input = document.getElementById('advisor-input');
+            const thread = document.getElementById('advisor-thread');
+            if (!form || !input || !thread) return;
+
+            const handlePrompt = (text) => {
+                const clean = text.trim();
+                if (!clean) return;
+                appendUserMessage(thread, clean);
+                const rec = analyzeRequirement(clean);
+                appendBotRecommendation(thread, clean, rec);
+                input.value = '';
+            };
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                handlePrompt(input.value);
+            });
+
+            document.querySelectorAll('.advisor-chip').forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    const prompt = chip.getAttribute('data-prompt') || chip.textContent;
+                    handlePrompt(prompt);
+                });
+            });
+        }
     </script>
 </body>
 </html>
