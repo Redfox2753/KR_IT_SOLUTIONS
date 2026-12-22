@@ -3,84 +3,747 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Services | KR IT SOLUTIONS</title>
+    <meta name="description" content="CCTV installation, 4G and solar camera setup, NVR/DVR networking, AMC maintenance, mobile remote viewing, and site surveys in Kalaburagi by KR IT SOLUTIONS.">
+
     <!-- Font Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<style>
-     * {
-        box-sizing:border-box;
-    }
-            body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #faf7f2;
-    background-image: url("images/doddle1.png");
-    background-repeat: repeat;
-    background-size:480px auto ;
-    background-attachment: fixed;
-    color: #1a110b;
-    margin: 0;
-    line-height: 1.7;
-}
 
-    .navbar {
-        display:flex;
-        justify-content: flex-start;
-        align-items: center;
-        background-color: #ffffff;
-        padding: 10px 20px;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-       }
-        
-       .button{
-        display: flex;
-        gap: 15px;
-        margin-left: auto;
-       }
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-       .button button {
-            border: none;
-            background: transparent;
-            padding: 8px 14px;
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
             font-family: 'Poppins', sans-serif;
+            background-image: url("images/doddle1.png");
+            background-repeat: repeat;
+            background-size: 480px auto;
+            background-attachment: fixed;
+            background-color: #faf7f2;
+            color: #1a110b;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 12px 24px;
+            box-shadow: 0 2px 8px rgba(26, 17, 11, 0.08);
+        }
+
+        .brand-logo {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #1a110b;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-logo i {
+            color: #dfb15b;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.96rem;
+            font-weight: 500;
+            color: #1a110b;
+            text-decoration: none;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #8f6514;
+            background-color: #faf7f2;
+        }
+
+        .nav-link.active {
+            color: #8f6514;
+            font-weight: 600;
+            background-color: #faf7f2;
+        }
+
+        .cart-badge {
+            display: inline-block;
+            background-color: #dfb15b;
+            color: #1a110b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            margin-left: 2px;
+        }
+
+        /* Hero Banner */
+        .services-hero {
+            position: relative;
+            background-image: url("images/bgcctv.jpg");
+            background-size: cover;
+            background-position: center;
+            padding: 72px 20px;
+            color: #ffffff;
+        }
+
+        .services-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(95deg, rgba(26, 17, 11, 0.9) 0%, rgba(26, 17, 11, 0.68) 100%);
+            z-index: 0;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .hero-kicker {
+            display: inline-block;
+            color: #dfb15b;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .hero-inner h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 0 0 14px 0;
+        }
+
+        .hero-inner p {
+            max-width: 650px;
+            font-size: 1.05rem;
+            color: #f3ede4;
+            margin: 0 0 26px 0;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #dfb15b;
+            color: #1a110b;
+            font-weight: 600;
+            font-size: 0.98rem;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-light {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: transparent;
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            font-weight: 600;
+            font-size: 0.98rem;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-outline-light:hover {
+            background-color: #ffffff;
+            color: #1a110b;
+            border-color: #ffffff;
+        }
+
+        /* Shared Section Container */
+        .section-wrap {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 36px;
+        }
+
+        .section-kicker {
+            display: inline-block;
+            color: #8f6514;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.6rem, 3vw, 2.1rem);
+            color: #1a110b;
+            margin: 0 0 8px 0;
+            line-height: 1.25;
+        }
+
+        .section-header p {
+            color: #5c534c;
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: #dfb15b;
+        }
+
+        .service-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: #faf7f2;
+            border: 1px solid #e6dfd5;
+            color: #8f6514;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1a110b;
+            margin: 0 0 8px 0;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: #4a423b;
+            margin: 0 0 14px 0;
+        }
+
+        .service-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            font-size: 0.92rem;
+            color: #2b2623;
+        }
+
+        .service-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .service-list i {
+            color: #8f6514;
+            margin-top: 5px;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .service-link {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #8f6514;
+            font-weight: 600;
+            font-size: 0.94rem;
+            text-decoration: none;
+            transition: gap 0.2s ease, color 0.2s ease;
+        }
+
+        .service-link:hover {
+            gap: 10px;
+            color: #1a110b;
+        }
+
+        /* Process Steps */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .process-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 24px 20px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: #1a110b;
+            color: #dfb15b;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .process-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1a110b;
+            margin: 0 0 6px 0;
+        }
+
+        .process-card p {
+            font-size: 0.92rem;
+            color: #4a423b;
+            margin: 0;
+        }
+
+        /* Who We Serve */
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .sector-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 22px 20px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+        }
+
+        .sector-card i {
+            font-size: 1.6rem;
+            color: #8f6514;
+            margin-bottom: 10px;
+        }
+
+        .sector-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a110b;
+            margin: 0 0 4px 0;
+        }
+
+        .sector-card p {
+            font-size: 0.9rem;
+            color: #5c534c;
+            margin: 0;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: #1a110b;
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 40px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            box-shadow: 0 10px 28px rgba(26, 17, 11, 0.14);
+        }
+
+        .cta-copy h2 {
+            font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+            margin: 0 0 8px 0;
+            color: #ffffff;
+        }
+
+        .cta-copy p {
+            margin: 0;
+            color: #f3ede4;
+            max-width: 580px;
+            font-size: 0.98rem;
+        }
+
+        .cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        .site-footer {
+            max-width: 1200px;
+            margin: 50px auto 30px;
+            padding: 0 20px;
+        }
+
+        .footer-col {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 24px 28px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+        }
+
+        .footer-col h3 {
+            color: #8f6514;
+            margin: 0 0 14px 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .footer-col a {
+            display: inline-block;
             font-size: 1rem;
             font-weight: 500;
             color: #1a110b;
-            cursor: pointer;
+            text-decoration: none;
             transition: color 0.2s ease;
+            margin-right: 24px;
+            margin-bottom: 8px;
         }
 
-        .button button:hover {
-            color: #dfb15b;
+        .footer-col a:hover {
+            color: #8f6514;
         }
-       
-</style>
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .process-grid,
+            .sectors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .cta-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 10px 12px;
+            }
+            .nav-links {
+                margin-left: 0;
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 2px;
+            }
+            .nav-link {
+                padding: 6px 8px;
+                font-size: 0.85rem;
+                gap: 4px;
+                white-space: nowrap;
+            }
+            .cart-badge {
+                font-size: 0.72rem;
+                padding: 1px 6px;
+            }
+            .services-hero {
+                padding: 52px 20px;
+            }
+            .section-wrap {
+                margin: 44px auto;
+            }
+            .services-grid,
+            .process-grid,
+            .sectors-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
 <body>
-      <div>
-      <header class="nav" style="position: sticky; top:0; background: white;
-       box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex;
-        align-items:center; padding: 10px 20px;">
+    <header class="navbar">
+        <a href="index.html" class="brand-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>KR IT SOLUTIONS</span>
+        </a>
 
-       <i class="fa-solid fa-shield-halved text-warning me-2"></i>KR IT SOLUTIONS
+        <nav class="nav-links" aria-label="Main Navigation">
+            <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="services.html" class="nav-link active" aria-current="page">Services</a>
+            <a href="cart.html" class="nav-link">
+                <i class="fa-solid fa-cart-shopping"></i> Cart
+                <span id="cart-count" class="cart-badge">0</span>
+            </a>
+        </nav>
+    </header>
 
-    <div class="button">
-     <a href="index.html">   
-      <button type="button" ><i class="fa-solid fa-house"></i> Home</button>
-      </a>
-     <a href="products.html">
-      <button type="button"> products</button>
-    </a>
-     <a href="services.html">
-      <button type="button">Services</button>
-      </a>
-      <a href="cart.html">
-        <button type="button" class="cart-btn" onclick="adToCart">
-            <i class="fa-solid fa-cart-shopping"></i> Cart</button>
-      </a>
-      </div>
-        </div>    
+    <main>
+        <!-- Hero -->
+        <section class="services-hero">
+            <div class="hero-inner">
+                <span class="hero-kicker">End-to-End Security Services</span>
+                <h1>Professional CCTV Installation &amp; Support in Kalaburagi</h1>
+                <p>
+                    From site planning and clean cabling to mobile remote viewing and annual maintenance,
+                    our in-house team brings 7+ years of experience and 1,000+ completed installations to your property.
+                </p>
+                <div class="hero-actions">
+                    <a href="contactus.html" class="btn-primary">
+                        <i class="fa-solid fa-clipboard-list"></i> Request a Free Quote
+                    </a>
+                    <a href="products.html" class="btn-outline-light">
+                        <i class="fa-solid fa-video"></i> Browse Cameras
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Services -->
+        <section class="section-wrap">
+            <div class="section-header">
+                <span class="section-kicker">What We Do</span>
+                <h2>Security &amp; Surveillance Services</h2>
+                <p>Dependable installation, configuration, and after-sales support under one roof.</p>
+            </div>
+
+            <div class="services-grid">
+                <article class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-video"></i></div>
+                    <h3>New CCTV Installation</h3>
+                    <p>Complete indoor and outdoor camera setup with neat cabling and optimal coverage angles.</p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i><span>IP, HD &amp; AHD dome and bullet cameras</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Strategic mounting for day &amp; night clarity</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Full testing before handover</span></li>
+                    </ul>
+                    <a href="contactus.html" class="service-link">Book installation <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-solar-panel"></i></div>
+                    <h3>4G &amp; Solar Camera Setup</h3>
+                    <p>Wire-free surveillance built for locations without broadband or constant power.</p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i><span>Solar-powered cameras for outdoor perimeters</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>4G PTZ &amp; wide-area pan-tilt coverage</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>WiFi smart robot cameras for indoor use</span></li>
+                    </ul>
+                    <a href="contactus.html" class="service-link">Enquire about 4G/solar <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-server"></i></div>
+                    <h3>NVR, DVR &amp; PoE Networking</h3>
+                    <p>Reliable recording hardware and structured network setups for continuous monitoring.</p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i><span>NVR, DVR &amp; IVR system installation</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>PoE switch configuration &amp; cabling</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Storage &amp; recording schedule setup</span></li>
+                    </ul>
+                    <a href="contactus.html" class="service-link">Plan your setup <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <h3>Mobile Remote Viewing Setup</h3>
+                    <p>Check live feeds and playback right from your phone wherever you are.</p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i><span>Smartphone &amp; desktop live-view pairing</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Motion detection &amp; instant alert tuning</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Cloud integration walkthrough</span></li>
+                    </ul>
+                    <a href="contactus.html" class="service-link">Get remote access <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <h3>Repair &amp; Maintenance (AMC)</h3>
+                    <p>Keep existing cameras sharp, online, and dependable all year round.</p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i><span>Offline camera &amp; wiring troubleshooting</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Lens cleaning &amp; field-of-view inspection</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Firmware updates &amp; annual servicing</span></li>
+                    </ul>
+                    <a href="contactus.html" class="service-link">Schedule maintenance <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h3>Site Survey &amp; Custom Planning</h3>
+                    <p>Practical advice tailored to your property layout before you buy a single camera.</p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i><span>On-site blind-spot &amp; lighting assessment</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Right-sized camera &amp; recorder suggestions</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Clear quotations for single or bulk orders</span></li>
+                    </ul>
+                    <a href="contactus.html" class="service-link">Request a site survey <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="section-wrap">
+            <div class="section-header">
+                <span class="section-kicker">Simple Process</span>
+                <h2>How We Get You Secured</h2>
+                <p>Four straightforward steps from your first call to live monitoring.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-card">
+                    <span class="step-num">1</span>
+                    <h3>Site Assessment</h3>
+                    <p>We review your property layout, entry points, lighting, and coverage goals.</p>
+                </div>
+                <div class="process-card">
+                    <span class="step-num">2</span>
+                    <h3>Custom Quotation</h3>
+                    <p>You receive clear hardware recommendations matching your space and budget.</p>
+                </div>
+                <div class="process-card">
+                    <span class="step-num">3</span>
+                    <h3>Clean Installation</h3>
+                    <p>Our local technicians mount cameras neatly, run cabling, and configure recording.</p>
+                </div>
+                <div class="process-card">
+                    <span class="step-num">4</span>
+                    <h3>Testing &amp; Support</h3>
+                    <p>We verify night vision, alerts, and mobile viewing — and stay available after handover.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who We Serve -->
+        <section class="section-wrap">
+            <div class="section-header">
+                <span class="section-kicker">Who We Serve</span>
+                <h2>Built for Homes &amp; Businesses</h2>
+                <p>Tailored security setups across Kalaburagi and surrounding areas.</p>
+            </div>
+
+            <div class="sectors-grid">
+                <div class="sector-card">
+                    <i class="fa-solid fa-house-chimney"></i>
+                    <h3>Homes &amp; Apartments</h3>
+                    <p>Gates, entrances, parking &amp; indoor rooms</p>
+                </div>
+                <div class="sector-card">
+                    <i class="fa-solid fa-store"></i>
+                    <h3>Shops &amp; Showrooms</h3>
+                    <p>Billing counters, aisles &amp; storefronts</p>
+                </div>
+                <div class="sector-card">
+                    <i class="fa-solid fa-building"></i>
+                    <h3>Offices &amp; Commercial</h3>
+                    <p>Receptions, corridors &amp; multi-floor setups</p>
+                </div>
+                <div class="sector-card">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <h3>Warehouses &amp; Sites</h3>
+                    <p>Long-range, PTZ &amp; solar 4G perimeter watch</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom CTA -->
+        <section class="section-wrap">
+            <div class="cta-banner">
+                <div class="cta-copy">
+                    <h2>Ready to secure your property?</h2>
+                    <p>Visit us at Prashant Nagar 'B', Kalaburagi (Mon – Sat, 9:30 AM – 7:30 PM) or reach out for a quick site survey and quotation.</p>
+                </div>
+                <div class="cta-actions">
+                    <a href="contactus.html" class="btn-primary">
+                        <i class="fa-solid fa-paper-plane"></i> Contact Us
+                    </a>
+                    <a href="tel:+917019163991" class="btn-outline-light">
+                        <i class="fa-solid fa-phone"></i> +91 7019163991
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-col">
+            <h3>Company</h3>
+            <a href="about_us.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+            <a href="services.html">Services</a>
+            <a href="privacy.html">Privacy Policy</a>
         </div>
-</div>
+    </footer>
 
+    <script>
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
+            const badge = document.getElementById('cart-count');
+            if (badge) {
+                badge.innerText = cart.length;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
 </body>
 </html>
