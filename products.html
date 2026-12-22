@@ -3,499 +3,1325 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PRODUCTS</title>
-     <!-- Font Icons -->
+    <title>Products | KR IT SOLUTIONS</title>
+    <meta name="description" content="Explore CCTV cameras, 4G solar cameras, PTZ zoom domes, AI security cameras, and smart NVRs available at KR IT SOLUTIONS in Kalaburagi.">
+
+    <!-- Font Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-         body{
-        background-image: url("images/doddle1.png")
-        background-repeat: repeat;
-        background-size:480px auto ;
-        background-attachment: fixed;
-        background-color: #f8f9fa;
-        background-blend-mode: luminosity;
-        opacity: 0.92;
-       }
-
-        .product-card{
-            transition: transform 0.2s ease,border-color 0.2s ease;
-            border-color: #dee2e6;
+        * {
+            box-sizing: border-box;
         }
-        .camera-card{
-            border: 1px solid #e5e0d8;
-            border-radius: 14px;
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-image: url("images/doddle1.png");
+            background-repeat: repeat;
+            background-size: 480px auto;
+            background-attachment: fixed;
+            background-color: #faf7f2;
+            color: #1a110b;
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 12px 24px;
+            box-shadow: 0 2px 8px rgba(26, 17, 11, 0.08);
+        }
+
+        .brand-logo {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #1a110b;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-logo i {
+            color: #dfb15b;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.96rem;
+            font-weight: 500;
+            color: #1a110b;
+            text-decoration: none;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #8f6514;
+            background-color: #faf7f2;
+        }
+
+        .nav-link.active {
+            font-weight: 600;
+        }
+
+        .cart-badge {
+            display: inline-block;
+            background-color: #dfb15b;
+            color: #1a110b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            margin-left: 2px;
+        }
+
+        /* Hero Banner */
+        .products-hero {
+            position: relative;
+            background-image: url("images/bgcctv.jpg");
+            background-size: cover;
+            background-position: center;
+            padding: 60px 20px;
+            color: #ffffff;
+        }
+
+        .products-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(95deg, rgba(26, 17, 11, 0.92) 0%, rgba(26, 17, 11, 0.68) 100%);
+            z-index: 0;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .hero-kicker {
+            display: inline-block;
+            color: #dfb15b;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .hero-inner h1 {
+            font-size: clamp(1.9rem, 4vw, 2.8rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 0 0 12px 0;
+        }
+
+        .hero-inner p {
+            max-width: 650px;
+            font-size: 1rem;
+            color: #f3ede4;
+            margin: 0 0 22px 0;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #dfb15b;
+            color: #1a110b;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-light {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: transparent;
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.72);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-outline-light:hover {
+            background-color: #ffffff;
+            color: #1a110b;
+            border-color: #ffffff;
+        }
+
+        /* Main Section Container */
+        .catalog-wrap {
+            max-width: 1200px;
+            margin: 36px auto 60px;
+            padding: 0 20px;
+        }
+
+        /* Toolbar: Filter Chips + Search */
+        .toolbar-card {
             background: #ffffff;
-            box-shadow: 0 4px 14px rgba(26, 17, 11, 0.05);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
-        .product-card:hover{
-           transform: translateY(-5px);
-           border-color: #dfb15b;
-       }
-       .product-card:hover, .camera-card:hover {
-           transform: translateY(-6px);
-           border-color: #dfb15b;
-           box-shadow: 0 12px 26px rgba(26, 17, 11, 0.12);
-}
+        .toolbar-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
 
-       .product-img{
-        max-height: 160px;
-        object-fit: contain;
-       }
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 240px;
+        }
 
-       .btn-dark{
-        background-color: #dfb15b;
-        border-color: #dfb15b;
-        color: #1a110b;
-       }
-       
-       .navbar{
-        display:flex;
-        align-items: center;
-        background-color: #ffffff;
-        padding: 10px 20px;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-       }
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8f6514;
+            font-size: 0.92rem;
+            pointer-events: none;
+        }
 
+        .search-input {
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.94rem;
+            color: #1a110b;
+            background: #faf7f2;
+            border: 1.5px solid #e6dfd5;
+            border-radius: 10px;
+            padding: 10px 14px 10px 40px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
 
-       .button{
-        display:flex;
-        align-items: center;
-        margin-left: auto;
-       }
-        
-       .button button{
-        border:none;
-        background: transparent;
-        padding: 8px 14px;
-        font-size: 1rem;
-        font-weight: 500;
-        color: #1a110b;
-        cursor: pointer;
-        transition: color 0.2s ease;
-       }
-       .button button:hover{
-        color:#dfb15b
-       }
+        .search-input:focus {
+            outline: none;
+            border-color: #8f6514;
+            background: #ffffff;
+        }
 
+        .result-count {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #5c534c;
+            white-space: nowrap;
+        }
 
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-chip {
+            border: 1px solid #e6dfd5;
+            background: #faf7f2;
+            color: #1a110b;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 500;
+            padding: 6px 13px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-chip:hover {
+            border-color: #8f6514;
+            color: #8f6514;
+            background: #ffffff;
+        }
+
+        .filter-chip.active {
+            background: #1a110b;
+            border-color: #1a110b;
+            color: #dfb15b;
+            font-weight: 600;
+        }
+
+        .hover-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: #5c534c;
+            margin: 0 0 18px 2px;
+        }
+
+        .hover-hint i {
+            color: #8f6514;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .product-card {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(26, 17, 11, 0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.22s ease,
+                        box-shadow 0.26s ease;
+        }
+
+        .product-card:hover,
+        .product-card:focus-within {
+            transform: translateY(-8px) scale(1.015);
+            border-color: #dfb15b;
+            box-shadow: 0 18px 34px rgba(26, 17, 11, 0.14);
+            z-index: 5;
+        }
+
+        .product-media {
+            position: relative;
+            background: #f8f9fa;
+            height: 215px;
+            padding: 18px 16px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid #e6dfd5;
+            color: #8f6514;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .product-img {
+            max-width: 100%;
+            max-height: 165px;
+            object-fit: contain;
+            transition: transform 0.32s ease, filter 0.28s ease;
+        }
+
+        .product-card:hover .product-img,
+        .product-card:focus-within .product-img {
+            transform: scale(1.06);
+            filter: brightness(0.72);
+        }
+
+        /* Pop-up Quick Specs Overlay on Hover / Focus / Mobile Open */
+        .quick-specs {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: linear-gradient(180deg, rgba(26, 17, 11, 0.88) 0%, rgba(26, 17, 11, 0.96) 100%);
+            color: #f3ede4;
+            padding: 16px 16px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(18px) scale(0.98);
+            pointer-events: none;
+            transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .product-card:hover .quick-specs,
+        .product-card:focus-within .quick-specs,
+        .product-card.specs-open .quick-specs {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .quick-specs-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #dfb15b;
+            margin-bottom: 8px;
+        }
+
+        .quick-specs ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .quick-specs li {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            font-size: 0.79rem;
+            line-height: 1.4;
+            color: #ffffff;
+        }
+
+        .quick-specs li i {
+            color: #dfb15b;
+            margin-top: 3px;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        /* Card Content */
+        .card-body {
+            padding: 16px 16px 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #1a110b;
+            margin: 0 0 6px 0;
+            line-height: 1.35;
+        }
+
+        .card-highlight {
+            font-size: 0.82rem;
+            color: #5c534c;
+            margin: 0 0 14px 0;
+            line-height: 1.45;
+        }
+
+        .card-actions {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid #efe9df;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-details {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border: 1.5px solid #e6dfd5;
+            background: #ffffff;
+            color: #1a110b;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 8px;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-details:hover {
+            border-color: #8f6514;
+            color: #8f6514;
+            background: #faf7f2;
+        }
+
+        .btn-cart {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: none;
+            background: #dfb15b;
+            color: #1a110b;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-cart:hover {
+            background: #cfa045;
+            transform: translateY(-1px);
+        }
+
+        .specs-toggle {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 10px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: #8f6514;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .empty-state {
+            display: none;
+            grid-column: 1 / -1;
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 40px 24px;
+            text-align: center;
+            color: #5c534c;
+        }
+
+        .empty-state i {
+            font-size: 2rem;
+            color: #8f6514;
+            margin-bottom: 10px;
+        }
+
+        .empty-state h3 {
+            margin: 0 0 6px 0;
+            color: #1a110b;
+        }
+
+        /* Help Strip */
+        .advisor-strip {
+            margin-top: 44px;
+            background: #1a110b;
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 32px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 10px 28px rgba(26, 17, 11, 0.14);
+        }
+
+        .advisor-strip h2 {
+            font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+            margin: 0 0 6px 0;
+        }
+
+        .advisor-strip p {
+            margin: 0;
+            color: #f3ede4;
+            font-size: 0.95rem;
+            max-width: 600px;
+        }
+
+        /* Footer */
+        .site-footer {
+            max-width: 1200px;
+            margin: 44px auto 30px;
+            padding: 0 20px;
+        }
+
+        .footer-col {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 24px 28px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+        }
+
+        .footer-col h3 {
+            color: #8f6514;
+            margin: 0 0 14px 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .footer-col a {
+            display: inline-block;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1a110b;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            margin-right: 24px;
+            margin-bottom: 8px;
+        }
+
+        .footer-col a:hover {
+            color: #8f6514;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 999;
+            background: #1a110b;
+            color: #ffffff;
+            border: 1px solid #dfb15b;
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            box-shadow: 0 12px 28px rgba(26, 17, 11, 0.24);
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            max-width: calc(100vw - 40px);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .toast i {
+            color: #dfb15b;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .toast a {
+            color: #dfb15b;
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 6px;
+            white-space: nowrap;
+        }
+
+        .toast a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 820px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .advisor-strip {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 26px 22px;
+            }
+        }
+
+        @media (hover: none) {
+            .hover-hint {
+                display: none;
+            }
+            .specs-toggle {
+                display: inline-flex;
+            }
+            .product-card:hover {
+                transform: none;
+            }
+            .product-card:hover .product-img {
+                transform: none;
+                filter: none;
+            }
+            .product-card:hover .quick-specs {
+                opacity: 0;
+                pointer-events: none;
+            }
+            .product-card.specs-open .quick-specs {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                pointer-events: auto;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 10px 12px;
+            }
+            .nav-links {
+                margin-left: 0;
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 2px;
+            }
+            .nav-link {
+                padding: 6px 8px;
+                font-size: 0.85rem;
+                gap: 4px;
+                white-space: nowrap;
+            }
+            .cart-badge {
+                font-size: 0.72rem;
+                padding: 1px 6px;
+            }
+            .products-hero {
+                padding: 46px 20px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .toolbar-card {
+                padding: 14px 14px;
+            }
+        }
     </style>
-
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-         <!-- Bootstrap 5 CSS CDN -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-
-
 <body>
+    <header class="navbar">
+        <a href="index.html" class="brand-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>KR IT SOLUTIONS</span>
+        </a>
 
-    <div>
-      <header class="nav" style="position: sticky; top:0; background: white;
-       box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex;
-        align-items:center; padding: 10px 20px;">
+        <nav class="nav-links" aria-label="Main Navigation">
+            <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="products.html" class="nav-link active" aria-current="page">Products</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="cart.html" class="nav-link">
+                <i class="fa-solid fa-cart-shopping"></i> Cart
+                <span id="cart-count" class="cart-badge">0</span>
+            </a>
+        </nav>
+    </header>
 
-     <i class="fa-solid fa-shield-halved text-warning me-2"></i>KR IT SOLUTIONS
-
-    <div class="button">
-     <a href="index.html">   
-      <button type="button" ><i class="fa-solid fa-house"></i> Home</button>
-      </a>
-     <a href="services.html">
-      <button type="button">Services</button>
-      </a>
-      <a href="cart.html">
-        <button type="button" class="cart-btn">
-    <i class="fa-solid fa-cart-shopping"></i> Cart
-    <span id="cart-count" class="badge rounded-pill bg-warning text-dark ms-1">0</span>
-</button>
-      </a>
-      </div>
-       
-
-    <!--BOOTSTRAP-->
-    <section class="container py-5">
-        <h2 class="text-center mb-2 fw-bold text-dark "><i class="fa-solid fa-video text-warning me-2"></i></h2>
-        <P class="text-center text-muted mb-5 fw-bold">Explore our high-performance surveillance hardware</P>
-
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
-        <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/3MP-solar.png" class="img-fluid product-img" alt="3MP solar camera">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">3MP SOLAR CAMERA</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/3mp_solar.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('3MP SOLAR CAMERA')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
+    <main>
+        <!-- Hero -->
+        <section class="products-hero">
+            <div class="hero-inner">
+                <span class="hero-kicker">Surveillance Catalog</span>
+                <h1>Cameras, PTZ Domes &amp; Smart NVRs</h1>
+                <p>Explore genuine CCTV hardware available at our Kalaburagi store — hover over any card to pop up its quick specs, or open full details.</p>
+                <div class="hero-actions">
+                    <a href="services.html#advisor" class="btn-primary">
+                        <i class="fa-solid fa-robot"></i> Ask AI CCTV Advisor
+                    </a>
+                    <a href="contactus.html" class="btn-outline-light">
+                        <i class="fa-solid fa-clipboard-list"></i> Request Bulk Quote
+                    </a>
                 </div>
             </div>
-        </div>
+        </section>
 
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/2-MP-DUAL-LIGHT-HD-BULLET.png" class="img-fluid product-img" alt="2MP DUAL LIGHT HD BULLET">
+        <!-- Catalog -->
+        <section class="catalog-wrap">
+            <div class="toolbar-card">
+                <div class="toolbar-top">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            id="product-search"
+                            class="search-input"
+                            type="search"
+                            placeholder="Search by camera name, resolution, solar, 4G, PTZ, NVR..."
+                            aria-label="Search products"
+                        >
                     </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">2MP DUAL LIGHT HD BULLET</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/2-MP-DUAL-LIGHT-HD-BULLET.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('2MP DUAL LIGHT HD BULLET')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
+                    <span id="result-count" class="result-count">Showing 20 products</span>
                 </div>
-            </div>
-        </div>
 
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/2-MP-DUAL-LIGHT-HD-Dome.png" class="img-fluid product-img" alt="2MP DUAL LIGHT HD Dome">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">2MP DUAL LIGHT HD Dome</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/2-MP-DUAL-LIGHT-HD_DOME.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('2MP DUAL LIGHT HD Dome')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
+                <div class="filter-chips" role="group" aria-label="Filter products by category">
+                    <button type="button" class="filter-chip active" data-category="all">All (20)</button>
+                    <button type="button" class="filter-chip" data-category="solar-4g">4G &amp; Solar</button>
+                    <button type="button" class="filter-chip" data-category="indoor">Indoor &amp; Dome</button>
+                    <button type="button" class="filter-chip" data-category="outdoor">Bullet &amp; Outdoor</button>
+                    <button type="button" class="filter-chip" data-category="ai">AI &amp; Smart</button>
+                    <button type="button" class="filter-chip" data-category="ptz">PTZ &amp; Zoom</button>
+                    <button type="button" class="filter-chip" data-category="nvr">NVRs</button>
                 </div>
             </div>
-        </div>
 
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/2MP -smartrobot.png" class="img-fluid product-img" alt="2MP Smart Robot Camera">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">2MP Smart Robot Camera</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/2MP -smartrobot.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('2MP Smart Robot Camera')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <p class="hover-hint"><i class="fa-solid fa-wand-magic-sparkles"></i> Hover over any product card to preview quick hardware specifications.</p>
 
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/3MP-4G-BULLET.png" class="img-fluid product-img" alt="3MP 4G BULLET">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">3MP 4G BULLET</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/3MP-4G-BULLET.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('3MP 4G BULLET')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-         
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/5 bullet.png" class="img-fluid product-img" alt="5MP HD RESOLUTION BULLET">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">5MP HD RESOLUTION BULLET</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/5-bullet.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('5MP HD RESOLUTION BULLET')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <div id="products-grid" class="products-grid"></div>
 
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/40x.png" class="img-fluid product-img" alt="5MP 40x ZOOM WDR NETWORK PTZ">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">5MP 40x ZOOM WDR NETWORK PTZ</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/40x.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('5MP 40x ZOOM WDR NETWORK PTZ')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
+            <!-- AI Advisor Strip -->
+            <div class="advisor-strip">
+                <div>
+                    <h2>Not sure which camera fits your property?</h2>
+                    <p>Tell our Gemini AI CCTV Advisor about your home, shop, farm, or warehouse and get instant matching camera and NVR picks.</p>
                 </div>
+                <a href="services.html#advisor" class="btn-primary">
+                    <i class="fa-solid fa-comments"></i> Open AI Advisor
+                </a>
             </div>
-        </div>
+        </section>
+    </main>
 
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/ai.png" class="img-fluid product-img" alt="5MP SMART AI CAMERA">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">5MP SMART AI CAMERA</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/ai.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('5MP SMART AI CAMERA')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
+    <footer class="site-footer">
+        <div class="footer-col">
+            <h3>Company</h3>
+            <a href="about_us.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+            <a href="services.html">Services</a>
+            <a href="privacy.html">Privacy Policy</a>
         </div>
+    </footer>
 
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/b-cmos.jpeg" class="img-fluid product-img" alt="5MP CMOS SENSOR AI CAMERA">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">5MP CMOS SENSOR AI CAMERA</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/b-cmos.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('5MP CMOS SENSOR AI CAMERA')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div id="cart-toast" class="toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-text">Added to cart!</span>
+        <a href="cart.html">View Cart →</a>
+    </div>
 
-        
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/guardian.png" class="img-fluid product-img" alt="GUARDIAN SHIELD BULLET">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">GUARDIAN SHIELD BULLET</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/guardian.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('GUARDIAN SHIELD BULLET')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/industrial.png" class="img-fluid product-img" alt="5MP INDUSTRIAL BULLET CAMERA">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">5MP INDUSTRIAL BULLET CAMERA</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/industrial.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('5MP INDUSTRIAL BULLET CAMERA')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/ptz.png" class="img-fluid product-img" alt="5MP 36x ZOOM PTZ">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">5MP 36x ZOOM PTZ</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/ptz.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('5MP 36x ZOOM PTZ')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/samrt-v.png" class="img-fluid product-img" alt="5MP SMART AI IP CAMERA">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">5MP SMART AI IP CAMERA</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/smart-v.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('5MP SMART AI IP CAMERA')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/smart.png" class="img-fluid product-img" alt="5MP SMART DUAL METAL BULLET CAMERA">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">5MP SMART DUAL METAL BULLET CAMERA</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/smart.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('5MP SMART DUAL METAL BULLET CAMERA')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/verifocal.png" class="img-fluid product-img" alt="5MP VERIFOCAL">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">5MP VERIFOCAL</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/verifocal.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('5MP VERIFOCAL')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/warm-b.png" class="img-fluid product-img" alt="5MP WARM METAL BULLET CAMERA">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">5MP WARM METAL BULLET CAMERA</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/warm-b.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('5MP WARM METAL BULLET CAMERA')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/warm-d.png" class="img-fluid product-img" alt="5MP WARM METAL DOME CAMERA">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">5MP WARM METAL DOME CAMERA</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/warm-d.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('5MP WARM METAL DOME CAMERA')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/16-nvr.jpeg" class="img-fluid product-img" alt="16ch SMART NVR">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">16ch SMART NVR</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/16-nvr.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('16ch SMART NVR')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/64-nvr.png" class="img-fluid product-img" alt="CORE GUARD 64ch AI NVR">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">CORE GUARD 64ch AI NVR</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/64-nvr.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('CORE GUARD 64ch AI NVR')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        
-         <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="images/128-nvr.png" class="img-fluid product-img" alt="128CH 8SATA AI NVR">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center">
-                    <h5 class="card-title fs-6 fw-bold text-dark mb-3">128CH 8SATA AI NVR</h5>
-                    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <a href="details/128-nvr.html" class="btn btn-outline-dark btn-sm">VIEW DETAILS</a>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart('128CH 8SATA AI NVR')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
     <script>
-    // Function to add item to localStorage cart
-    function addToCart(productName) {
-        let cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
-        cart.push(productName);
-        localStorage.setItem('kr_cart', JSON.stringify(cart));
-        
-        // Show a clean confirmation message
-        alert(productName + " has been added to your cart!");
-        
-        // Update the counter badge
-        updateCartCount();
-    }
+        // Product catalog with specs drawn directly from each details/*.html page
+        const PRODUCTS = [
+            {
+                name: '3MP SOLAR CAMERA',
+                category: 'solar-4g',
+                tag: '4G & Solar',
+                img: 'images/3MP-solar.png',
+                alt: '3MP solar camera',
+                url: 'details/3mp_solar.html',
+                highlight: '18000mAh Battery • 7W Solar • 4G Pan/Tilt',
+                specs: [
+                    'Smart dual-lens 4G solar pan/tilt (266° H / 90° V)',
+                    '18000mAh built-in battery with 7W solar panel',
+                    'Two-way audio, PIR sensor, siren & strobe lights',
+                    'IP66 waterproof, 10x combined zoom, SD up to 256GB'
+                ]
+            },
+            {
+                name: '2MP DUAL LIGHT HD BULLET',
+                category: 'outdoor',
+                tag: 'Bullet',
+                img: 'images/2-MP-DUAL-LIGHT-HD-BULLET.png',
+                alt: '2MP DUAL LIGHT HD BULLET',
+                url: 'details/2-MP-DUAL-LIGHT-HD-BULLET.html',
+                highlight: '1080p Full HD • Built-in Mic • IP66',
+                specs: [
+                    '2MP (1920×1080) Full HD with 4-in-1 analog output',
+                    'Dual Light: IR night vision + White LED color view',
+                    'Built-in mic (audio over coaxial cable)',
+                    'IP66 weatherproof, up to 500m coax range'
+                ]
+            },
+            {
+                name: '2MP DUAL LIGHT HD Dome',
+                category: 'indoor',
+                tag: 'Dome',
+                img: 'images/2-MP-DUAL-LIGHT-HD-Dome.png',
+                alt: '2MP DUAL LIGHT HD Dome',
+                url: 'details/2-MP-DUAL-LIGHT-HD_DOME.html',
+                highlight: '1080p Full HD • Dual Light • Built-in Mic',
+                specs: [
+                    '2MP (1920×1080) Full HD, AHD/TVI/CVI/CVBS',
+                    'Dual Light IR + White LED motion deterrence',
+                    'Built-in microphone over coaxial cable',
+                    'Plug & Play, IP66 enclosure for indoor/outdoor'
+                ]
+            },
+            {
+                name: '2MP Smart Robot Camera',
+                category: 'indoor',
+                tag: 'WiFi Indoor',
+                img: 'images/2MP%20-smartrobot.png',
+                alt: '2MP Smart Robot Camera',
+                url: 'details/2MP%20-smartrobot.html',
+                highlight: '352° Pan/Tilt • Motion Tracking • Two-Way Audio',
+                specs: [
+                    'Pan/tilt smart WiFi camera (352° H / 58° V)',
+                    'Built-in mic & speaker (two-way audio)',
+                    'Intelligent auto human/motion tracking',
+                    'Supports microSD up to 256GB & optional cloud'
+                ]
+            },
+            {
+                name: '3MP 4G BULLET',
+                category: 'solar-4g',
+                tag: '4G SIM',
+                img: 'images/3MP-4G-BULLET.png',
+                alt: '3MP 4G BULLET',
+                url: 'details/3MP-4G-BULLET.html',
+                highlight: '3MP Color Vision • 4G • Full-Duplex Audio',
+                specs: [
+                    '3MP (2304×1296) resolution with all-time color vision',
+                    'Full-duplex audio intercom (mic & speaker)',
+                    '10x digital zoom with humanoid detection',
+                    'Real-time mobile app push alerts'
+                ]
+            },
+            {
+                name: '5MP HD RESOLUTION BULLET',
+                category: 'outdoor',
+                tag: '5MP Bullet',
+                img: 'images/5%20bullet.png',
+                alt: '5MP HD RESOLUTION BULLET',
+                url: 'details/5-bullet.html',
+                highlight: '5MP HD • H.265 • Sound & Light Alarm',
+                specs: [
+                    '5MP HD resolution for crisp, fine detail',
+                    'Advanced H.265 compression + D-WDR & 3D-NR',
+                    'Sound and light linkage alarm support',
+                    'Privacy masking, BLC & auto white balance'
+                ]
+            },
+            {
+                name: '5MP 40x ZOOM WDR NETWORK PTZ',
+                category: 'ptz',
+                tag: '40x PTZ',
+                img: 'images/40x.png',
+                alt: '5MP 40x ZOOM WDR NETWORK PTZ',
+                url: 'details/40x.html',
+                highlight: '5MP PTZ • 450ft Night Vision • 360° Endless',
+                specs: [
+                    '5MP ONVIF speed dome, 360° endless pan / 90° tilt',
+                    'IR-Cut night vision up to 450 ft',
+                    'IP66 waterproof anti-corrosion polymer shell',
+                    '5–90mm focal length & P2P real-time push alerts'
+                ]
+            },
+            {
+                name: '5MP SMART AI CAMERA',
+                category: 'ai',
+                tag: 'Smart AI',
+                img: 'images/ai.png',
+                alt: '5MP SMART AI CAMERA',
+                url: 'details/ai.html',
+                highlight: '5MP@30FPS • Two-Way Talk • ONVIF',
+                specs: [
+                    '1/1.8" SmartClarity sensor, 5MP@30FPS H.265',
+                    'Dual stream output + WDR, 3D-NR, BLC & AWB',
+                    'Two-way talk with Audio in/out (G.711)',
+                    'ONVIF, P2P, RTSP, FTP & motion detection'
+                ]
+            },
+            {
+                name: '5MP CMOS SENSOR AI CAMERA',
+                category: 'ai',
+                tag: 'CMOS AI',
+                img: 'images/b-cmos.jpeg',
+                alt: '5MP CMOS SENSOR AI CAMERA',
+                url: 'details/b-cmos.html',
+                highlight: '5MP CMOS • 120dB WDR • 60m IR Range',
+                specs: [
+                    '1/2.7" 5MP CMOS (2960×1668 @ 20 fps)',
+                    'AI Coding, Smart H.265+ / H.264+ dual codec',
+                    'Perimeter protection & Smart Motion Detection+',
+                    '120 dB True WDR & up to 60 m IR distance'
+                ]
+            },
+            {
+                name: 'GUARDIAN SHIELD BULLET',
+                category: 'outdoor',
+                tag: 'ANPR / Gate',
+                img: 'images/guardian.png',
+                alt: 'GUARDIAN SHIELD BULLET',
+                url: 'details/guardian.html',
+                highlight: 'Plate Capture • 140dB WDR • 100m IR',
+                specs: [
+                    'License plate capture at 2688×1520 @ 30 fps',
+                    '140 dB WDR for high-contrast glare scenes',
+                    'IR illumination up to 100 m range',
+                    'Vehicle speed detection & multi-lane coverage'
+                ]
+            },
+            {
+                name: '5MP INDUSTRIAL BULLET CAMERA',
+                category: 'outdoor',
+                tag: 'Industrial',
+                img: 'images/industrial.png',
+                alt: '5MP INDUSTRIAL BULLET CAMERA',
+                url: 'details/industrial.html',
+                highlight: '5MP HD • Industrial Grade • H.265',
+                specs: [
+                    '5MP HD resolution built for wide industrial yards',
+                    '2D/3D noise reduction & digital WDR',
+                    'Advanced H.265 video compression',
+                    'Sound & light linkage alarm + privacy mask'
+                ]
+            },
+            {
+                name: '5MP 36x ZOOM PTZ',
+                category: 'ptz',
+                tag: '36x PTZ',
+                img: 'images/ptz.png',
+                alt: '5MP 36x ZOOM PTZ',
+                url: 'details/ptz.html',
+                highlight: '36x Optical Zoom • 450ft IR • IP66',
+                specs: [
+                    '5MP ONVIF speed dome, 1/2.8" CMOS sensor',
+                    '36× optical zoom (2.8–12mm wide angle)',
+                    'IR-Cut night vision up to 450 ft',
+                    'IP66 outdoor waterproof housing'
+                ]
+            },
+            {
+                name: '5MP SMART AI IP CAMERA',
+                category: 'ai',
+                tag: 'AI IP',
+                img: 'images/samrt-v.png',
+                alt: '5MP SMART AI IP CAMERA',
+                url: 'details/smart-v.html',
+                highlight: '5MP@30FPS • SmartClarity • Two-Way Talk',
+                specs: [
+                    'Ingenic T41LQ + 1/1.8" SC450AI sensor, H.265',
+                    '5MP@30FPS with simultaneous dual-stream output',
+                    'Two-way talk, audio in/out & motion detection',
+                    'WDR, 3D-NR, ONVIF, P2P, RTSP & private mask'
+                ]
+            },
+            {
+                name: '5MP SMART DUAL METAL BULLET CAMERA',
+                category: 'outdoor',
+                tag: 'Dual Metal',
+                img: 'images/smart.png',
+                alt: '5MP SMART DUAL METAL BULLET CAMERA',
+                url: 'details/smart.html',
+                highlight: '5MP Metal • Human/Vehicle AI • Smart IR',
+                specs: [
+                    '5MP high-quality imaging in rugged metal body',
+                    'Humanoid & vehicle detection (up to 5 people)',
+                    '3D DNR, digital WDR & Smart IR night view',
+                    'Efficient H.265+ video compression'
+                ]
+            },
+            {
+                name: '5MP VERIFOCAL',
+                category: 'ptz',
+                tag: 'Varifocal',
+                img: 'images/verifocal.png',
+                alt: '5MP VERIFOCAL',
+                url: 'details/verifocal.html',
+                highlight: '5MP@30FPS • Adjustable Lens • Two-Way Talk',
+                specs: [
+                    '1/1.8" SmartClarity sensor, 5MP@30FPS H.265',
+                    'Dual stream output with WDR, 3D-NR & BLC',
+                    'Two-way talk with Audio in/out support',
+                    'ONVIF, P2P, RTSP & motion detection'
+                ]
+            },
+            {
+                name: '5MP WARM METAL BULLET CAMERA',
+                category: 'outdoor',
+                tag: 'Warm Metal',
+                img: 'images/warm-b.png',
+                alt: '5MP WARM METAL BULLET CAMERA',
+                url: 'details/warm-b.html',
+                highlight: '5MP Warm Light • Human/Vehicle Detection',
+                specs: [
+                    '5MP imaging with warm metal outdoor housing',
+                    'Humanoid & vehicle detection (up to 5 people)',
+                    'Smart IR prevents night over-exposure',
+                    '3D DNR, digital WDR & H.265+ compression'
+                ]
+            },
+            {
+                name: '5MP WARM METAL DOME CAMERA',
+                category: 'indoor',
+                tag: 'Warm Dome',
+                img: 'images/warm-d.png',
+                alt: '5MP WARM METAL DOME CAMERA',
+                url: 'details/warm-d.html',
+                highlight: '5MP Dome • Human/Vehicle Detection • H.265+',
+                specs: [
+                    '5MP clarity inside durable warm metal dome',
+                    'Humanoid & vehicle detection (up to 5 people)',
+                    '3D DNR, digital WDR & Smart IR protection',
+                    'Efficient H.265+ storage savings'
+                ]
+            },
+            {
+                name: '16ch SMART NVR',
+                category: 'nvr',
+                tag: '16ch NVR',
+                img: 'images/16-nvr.jpeg',
+                alt: '16ch SMART NVR',
+                url: 'details/16-nvr.html',
+                highlight: 'Up to 16 Cameras • 4K HDMI • ONVIF',
+                specs: [
+                    'Real-time 5MP access (H.265 / H.265+ / H.264)',
+                    '4K HDMI & 1080p VGA simultaneous outputs',
+                    'Synchronous recording, backup & remote view',
+                    'ONVIF third-party support + web/CMS/MYEYE'
+                ]
+            },
+            {
+                name: 'CORE GUARD 64ch AI NVR',
+                category: 'nvr',
+                tag: '64ch AI NVR',
+                img: 'images/64-nvr.png',
+                alt: 'CORE GUARD 64ch AI NVR',
+                url: 'details/64-nvr.html',
+                highlight: '4K Access • 5000 Face Library • 64 Channels',
+                specs: [
+                    'Full real-time 4K access with H.265+ decoding',
+                    '16 simultaneous face matches / 5,000 face library',
+                    'Centralized IPC management & black/white lists',
+                    'Instant playback & dual-password authentication'
+                ]
+            },
+            {
+                name: '128CH 8SATA AI NVR',
+                category: 'nvr',
+                tag: '128ch NVR',
+                img: 'images/128-nvr.png',
+                alt: '128CH 8SATA AI NVR',
+                url: 'details/128-nvr.html',
+                highlight: '128 Channels • 8-SATA • 4CH 4K Playback',
+                specs: [
+                    'Supports ONVIF, P2P & third-party IP cameras',
+                    '15× digital zoom in live preview & playback',
+                    '4CH 4K or 16CH 1080p synchronous playback',
+                    'Mobile app, CMS/VMS & multi-browser access'
+                ]
+            }
+        ];
 
-    // Function to update the number shown on the cart badge
-    function updateCartCount() {
-        let cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
-        let badge = document.getElementById('cart-count');
-        if (badge) {
-            badge.innerText = cart.length;
+        let toastTimer = null;
+
+        function showToast(productName) {
+            const toast = document.getElementById('cart-toast');
+            const text = document.getElementById('toast-text');
+            if (!toast || !text) return;
+            text.textContent = `${productName} added to cart`;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
         }
-    }
 
-    // Run count update as soon as the page loads
-    document.addEventListener('DOMContentLoaded', updateCartCount);
-</script>
+        function addToCart(productName) {
+            const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
+            cart.push(productName);
+            localStorage.setItem('kr_cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(productName);
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
+            const badge = document.getElementById('cart-count');
+            if (badge) {
+                badge.textContent = cart.length;
+            }
+        }
+
+        function renderProducts(activeCategory, searchTerm) {
+            const grid = document.getElementById('products-grid');
+            const countEl = document.getElementById('result-count');
+            if (!grid) return;
+
+            const q = searchTerm.trim().toLowerCase();
+            const filtered = PRODUCTS.filter((p) => {
+                const matchesCat = activeCategory === 'all' || p.category === activeCategory;
+                if (!matchesCat) return false;
+                if (!q) return true;
+                const haystack = `${p.name} ${p.tag} ${p.highlight} ${p.specs.join(' ')}`.toLowerCase();
+                return haystack.includes(q);
+            });
+
+            if (countEl) {
+                countEl.textContent = filtered.length === 1
+                    ? 'Showing 1 product'
+                    : `Showing ${filtered.length} products`;
+            }
+
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-state';
+                empty.style.display = 'block';
+                empty.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i><h3>No matching products found</h3><p>Try clearing your search or choosing another category.</p>';
+                grid.appendChild(empty);
+                return;
+            }
+
+            filtered.forEach((p) => {
+                const card = document.createElement('article');
+                card.className = 'product-card';
+
+                const media = document.createElement('div');
+                media.className = 'product-media';
+
+                const tag = document.createElement('span');
+                tag.className = 'product-tag';
+                tag.textContent = p.tag;
+
+                const img = document.createElement('img');
+                img.className = 'product-img';
+                img.src = p.img;
+                img.alt = p.alt;
+                img.loading = 'lazy';
+
+                const overlay = document.createElement('div');
+                overlay.className = 'quick-specs';
+
+                const label = document.createElement('div');
+                label.className = 'quick-specs-label';
+                label.innerHTML = '<i class="fa-solid fa-bolt"></i> Quick Specs';
+
+                const ul = document.createElement('ul');
+                p.specs.forEach((spec) => {
+                    const li = document.createElement('li');
+                    const icon = document.createElement('i');
+                    icon.className = 'fa-solid fa-check';
+                    const span = document.createElement('span');
+                    span.textContent = spec;
+                    li.appendChild(icon);
+                    li.appendChild(span);
+                    ul.appendChild(li);
+                });
+
+                overlay.appendChild(label);
+                overlay.appendChild(ul);
+                media.appendChild(tag);
+                media.appendChild(img);
+                media.appendChild(overlay);
+
+                const body = document.createElement('div');
+                body.className = 'card-body';
+
+                const title = document.createElement('h2');
+                title.className = 'card-title';
+                title.textContent = p.name;
+
+                const highlight = document.createElement('p');
+                highlight.className = 'card-highlight';
+                highlight.textContent = p.highlight;
+
+                const toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'specs-toggle';
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.innerHTML = '<i class="fa-solid fa-circle-info"></i> Show quick specs';
+                toggle.addEventListener('click', () => {
+                    const open = card.classList.toggle('specs-open');
+                    toggle.setAttribute('aria-expanded', String(open));
+                    toggle.innerHTML = open
+                        ? '<i class="fa-solid fa-xmark"></i> Hide quick specs'
+                        : '<i class="fa-solid fa-circle-info"></i> Show quick specs';
+                });
+
+                const actions = document.createElement('div');
+                actions.className = 'card-actions';
+
+                const detailsLink = document.createElement('a');
+                detailsLink.className = 'btn-details';
+                detailsLink.href = p.url;
+                detailsLink.innerHTML = 'View Details <i class="fa-solid fa-arrow-right"></i>';
+
+                const cartBtn = document.createElement('button');
+                cartBtn.type = 'button';
+                cartBtn.className = 'btn-cart';
+                cartBtn.setAttribute('aria-label', `Add ${p.name} to cart`);
+                cartBtn.innerHTML = '<i class="fa-solid fa-cart-shopping"></i> Add';
+                cartBtn.addEventListener('click', () => addToCart(p.name));
+
+                actions.appendChild(detailsLink);
+                actions.appendChild(cartBtn);
+
+                body.appendChild(title);
+                body.appendChild(highlight);
+                body.appendChild(toggle);
+                body.appendChild(actions);
+
+                card.appendChild(media);
+                card.appendChild(body);
+                grid.appendChild(card);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartCount();
+
+            let activeCategory = 'all';
+            const searchInput = document.getElementById('product-search');
+            const chips = document.querySelectorAll('.filter-chip');
+
+            renderProducts(activeCategory, '');
+
+            chips.forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    chips.forEach((c) => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    activeCategory = chip.getAttribute('data-category') || 'all';
+                    renderProducts(activeCategory, searchInput ? searchInput.value : '');
+                });
+            });
+
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    renderProducts(activeCategory, searchInput.value);
+                });
+            }
+        });
+    </script>
 </body>
 </html>
