@@ -443,11 +443,21 @@
             }
         }
 
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
+        }
+
         @media (max-width: 640px) {
             .vision-motto-section,
             .why-grid,
             .camera-grid {
                 grid-template-columns: 1fr;
+            }
+            .hero-full-container {
+                min-height: 56vh;
+                padding: 48px 20px;
             }
             .hero-typed-line {
                 min-height: 2.4em;
@@ -457,11 +467,25 @@
             }
             .navbar {
                 flex-wrap: wrap;
-                gap: 8px;
+                gap: 6px;
+                padding: 10px 12px;
             }
             .button {
                 margin-left: 0;
+                width: 100%;
+                justify-content: space-between;
+                gap: 2px;
                 flex-wrap: wrap;
+            }
+            .button button {
+                padding: 6px 8px;
+                font-size: 0.85rem;
+                white-space: nowrap;
+            }
+            .cart-badge {
+                font-size: 0.72rem;
+                padding: 1px 6px;
+                margin-left: 2px;
             }
         }
     </style>

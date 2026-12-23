@@ -3,64 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About us</title>
+    <title>About Us | KR IT SOLUTIONS</title>
     <!-- Font Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<style>
- 
-   * {
-        box-sizing:border-box;
-    }
-            body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #faf7f2;
-    background-image: url("images/doddle1.png");
-    background-repeat: repeat;
-    background-size:480px auto ;
-    background-attachment: fixed;
-    color: #1a110b;
-    margin: 0;
-    line-height: 1.7;
-}
-
-    .navbar {
-        display:flex;
-        justify-content: flex-start;
-        align-items: center;
-        background-color: #ffffff;
-        padding: 10px 20px;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-       }
-        
-       .button{
-        display: flex;
-        gap: 15px;
-        margin-left: auto;
-       }
-
-       .button button {
-            border: none;
-            background: transparent;
-            padding: 8px 14px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 1rem;
-            font-weight: 500;
-            color: #1a110b;
-            cursor: pointer;
-            transition: color 0.2s ease;
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
         }
 
-        .button button:hover {
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #faf7f2;
+            background-image: url("images/doddle1.png");
+            background-repeat: repeat;
+            background-size: 480px auto;
+            background-attachment: fixed;
+            color: #1a110b;
+            margin: 0;
+            line-height: 1.75;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 12px 24px;
+            box-shadow: 0 2px 8px rgba(26, 17, 11, 0.08);
+        }
+
+        .brand-logo {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #1a110b;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-logo i {
             color: #dfb15b;
         }
-         /* Footer */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.96rem;
+            font-weight: 500;
+            color: #1a110b;
+            text-decoration: none;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #8f6514;
+            background-color: #faf7f2;
+        }
+
+        .cart-badge {
+            display: inline-block;
+            background-color: #dfb15b;
+            color: #1a110b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            margin-left: 2px;
+        }
+
+        /* Story Content */
+        .story-wrap {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .story-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 40px 44px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+        }
+
+        .story-card h1 {
+            font-size: clamp(1.75rem, 3.2vw, 2.2rem);
+            font-weight: 800;
+            color: #1a110b;
+            border-bottom: 3px solid #dfb15b;
+            padding-bottom: 12px;
+            margin: 0 0 24px 0;
+        }
+
+        .story-card h2 {
+            font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+            font-weight: 700;
+            color: #8f6514;
+            margin: 28px 0 10px 0;
+        }
+
+        .story-card p {
+            color: #2b2623;
+            font-size: 1rem;
+            margin: 0 0 14px 0;
+        }
+
+        .story-tagline {
+            font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+            font-weight: 700;
+            color: #1a110b;
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #e6dfd5;
+        }
+
+        .story-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #dfb15b;
+            color: #1a110b;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-brand:hover {
+            background: #cfa045;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: #1a110b;
+            border: 1.5px solid #e6dfd5;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: #8f6514;
+            color: #8f6514;
+        }
+
+        /* Footer */
         .site-footer {
-            max-width: 1120px;
+            max-width: 1200px;
             margin: 50px auto 30px;
             padding: 0 20px;
         }
@@ -74,7 +197,7 @@
         }
 
         .footer-col h3 {
-            color: #dfb15b;
+            color: #8f6514;
             margin: 0 0 14px 0;
             font-size: 1.1rem;
             font-weight: 700;
@@ -92,101 +215,105 @@
         }
 
         .footer-col a:hover {
-            color: #dfb15b;
+            color: #8f6514;
         }
-       
 
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 10px 12px;
+            }
+            .nav-links {
+                margin-left: 0;
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 2px;
+            }
+            .nav-link {
+                padding: 6px 8px;
+                font-size: 0.85rem;
+                gap: 4px;
+                white-space: nowrap;
+            }
+            .cart-badge {
+                font-size: 0.72rem;
+                padding: 1px 6px;
+            }
+            .story-wrap {
+                margin: 24px auto;
+            }
+            .story-card {
+                padding: 24px 20px;
+            }
+        }
     </style>
-
+</head>
 <body>
-      <div>
-      <header class="nav" style="position: sticky; top:0; background: white;
-       box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex;
-        align-items:center; padding: 10px 20px;">
+    <header class="navbar">
+        <a href="index.html" class="brand-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>KR IT SOLUTIONS</span>
+        </a>
 
-       <i class="fa-solid fa-shield-halved text-warning me-2"></i>KR IT SOLUTIONS
+        <nav class="nav-links" aria-label="Main Navigation">
+            <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="cart.html" class="nav-link">
+                <i class="fa-solid fa-cart-shopping"></i> Cart
+                <span id="cart-count" class="cart-badge">0</span>
+            </a>
+        </nav>
+    </header>
 
-    <div class="button">
-     <a href="index.html">   
-      <button type="button" ><i class="fa-solid fa-house"></i> Home</button>
-      </a>
-     <a href="products.html">
-      <button type="button"> products</button>
-    </a>
-     <a href="services.html">
-      <button type="button">Services</button>
-      </a>
-      <a href="cart.html">
-        <button type="button" class="cart-btn" onclick="adToCart">
-            <i class="fa-solid fa-cart-shopping"></i> Cart</button>
-      </a>
-      </div>
-        </div>    
-        </div>
-</div>
+    <main class="story-wrap">
+        <article class="story-card">
+            <h1>Our Story</h1>
+            <p>It started with a simple problem.</p>
+            <p>I have always believed that true peace of mind begins with feeling safe.</p>
+            <p>When I began looking at security setups for local homes and businesses around Kalaburgi, I found myself searching from one place to another. One vendor had the camera quality I was looking for, another offered decent installation — but there was never one dependable place where I could find genuine hardware, expert wiring, and reliable after-sales support all under one roof.</p>
+            <p>That thought stayed with me.</p>
 
-    <h1><i><b>Our Story</b></i></h1>
-    <ul>
-<li><p1>It started with a simple problem.
+            <h2>Why not create that place?</h2>
+            <p>That simple idea became the beginning of KR IT SOLUTIONS.</p>
+            <p><strong>From one camera to over 1,000 installations.</strong> We started with what lies at the heart of what we do — securing spaces one camera at a time. Our very first installation was built on a simple promise: doing the job right, with neat cabling and equipment you can actually trust.</p>
+            <p>From there, we kept working, solving technical challenges, and building trust across the community. What began as a few local setups has now grown into over 1,000+ successful installations across homes, retail shops, and commercial spaces.</p>
+            <p>Every new project comes from the same thought: if we wouldn't trust it in our own home or business, we won't install it in yours.</p>
 
-I have always believed that true peace of mind begins with feeling safe.
+            <h2>More than just cameras</h2>
+            <p>For us, CCTV and surveillance are not simply electronic products.</p>
+            <p>They are part of everyday peace of mind — knowing your family is safe while you're away, ensuring your shop or asset is protected 24/7, and having a system you don't have to worry about.</p>
+            <p>KR IT SOLUTIONS is our way of bringing together advanced technology, professional expertise, and local accountability into services that fit naturally into today's properties.</p>
+            <p>We believe professional security doesn't have to be confusing or messy. It can be clean, thoughtful, and dependable — and still deeply rooted in local service where people know who to call when they need help.</p>
 
-When I began looking at security setups for local homes and businesses around Kalaburgi, I found myself searching from one place to another. One vendor had the camera quality I was looking for, another offered decent installation — but there was never one dependable place where I could find genuine hardware, expert wiring, and reliable after-sales support all under one roof.
+            <h2>Why KR IT SOLUTIONS?</h2>
+            <p>Our vision is simple: a single team where your search for reliable security ends. A place where you don't have to worry about poor video quality, offline cameras, or technicians who disappear after installation.</p>
+            <p>From crystal-clear HD and IP cameras to NVR/DVR kits, continuous monitoring setups, and ongoing maintenance, we want KR IT SOLUTIONS to bring it all together — right here in Kalaburgi.</p>
+            <p>We have spent over 7 years in the security and surveillance industry — and that hands-on experience is what makes every installation solid.</p>
 
-That thought stayed with me.</p1></li>
+            <h2>Where we're going</h2>
+            <p>We don't want KR IT SOLUTIONS to be just another electronics vendor. We want to build the local security team people think of first when they want honest advice, neat work, and total reliability for their property.</p>
+            <p>One camera at a time. One property at a time. One customer at a time.</p>
+            <p>Our journey started with wanting better security solutions. Today, our mission is about being the trusted team where everyone in Kalaburgi can find theirs.</p>
 
-<h2>Why not create that place?</h2>
+            <p class="story-tagline">Safety • Trust • Technology</p>
+            <p>Explore our products or reach out to secure your space today.</p>
 
-<li><p>That simple idea became the beginning of KR IT SOLUTIONS.
-
-From one camera to over 1,000 installations
-We started with what lies at the heart of what we do — securing spaces one camera at a time. Our very first installation was built on a simple promise: doing the job right, with neat cabling and equipment you can actually trust.
-
-From there, we kept working, solving technical challenges, and building trust across the community. What began as a few local setups has now grown into over 1,000+ successful installations across homes, retail shops, and commercial spaces.
-
-Every new project comes from the same thought:
-
-If we wouldn't trust it in our own home or business, we won't install it in yours.</p></li>
-
-<h2>More than just cameras</h2>
-<li><p>For us, CCTV and surveillance are not simply electronic products.
-
-They are part of everyday peace of mind — knowing your family is safe while you're away, ensuring your shop or asset is protected 24/7, and having a system you don't have to worry about.
-
-KR IT SOLUTIONS is our way of bringing together advanced technology, professional expertise, and local accountability into services that fit naturally into today's properties.
-
-We believe professional security doesn't have to be confusing or messy.
-
-It can be clean, thoughtful, and dependable — and still deeply rooted in local service where people know who to call when they need help.</p></li>
-
-<h1>Why KR IT SOLUTIONS?</h1>
-<li><p>Our vision is simple:
-
-A single team where your search for reliable security ends.
-
-A place where you don't have to worry about poor video quality, offline cameras, or technicians who disappear after installation.
-
-From crystal-clear HD and IP cameras to NVR/DVR kits, continuous monitoring setups, and ongoing maintenance, we want KR IT SOLUTIONS to bring it all together — right here in Kalaburgi.
-
-We have spent over 7 years in the security and surveillance industry — and that hands-on experience is what makes every installation solid.</p></li>
-
-<h2>Where we're going</h2>
-<li><p>We don't want KR IT SOLUTIONS to be just another electronics vendor.
-
-We want to build the local security team people think of first when they want honest advice, neat work, and total reliability for their property.
-
-One camera at a time.
-
-One property at a time.
-
-One customer at a time.
-
-Our journey started with wanting better security solutions. Today, our mission is about being the trusted team where everyone in Kalaburgi can find theirs.</p></li>
-
-<h1><b><i>Safety • Trust • Technology</i></b></h1>
-
-<li>Explore our products or reach out to secure your space today.</li>
-
+            <div class="story-actions">
+                <a href="products.html" class="btn-brand"><i class="fa-solid fa-video"></i> Explore Products</a>
+                <a href="contactus.html" class="btn-outline"><i class="fa-solid fa-headset"></i> Contact Us</a>
+            </div>
+        </article>
+    </main>
 
     <footer class="site-footer">
         <div class="footer-col">
@@ -198,6 +325,12 @@ Our journey started with wanting better security solutions. Today, our mission i
         </div>
     </footer>
 
-
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
+            const badge = document.getElementById('cart-count');
+            if (badge) badge.textContent = cart.length;
+        });
+    </script>
 </body>
 </html>

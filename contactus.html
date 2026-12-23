@@ -358,7 +358,7 @@
 
         /* Footer */
         .site-footer {
-            max-width: 1120px;
+            max-width: 1200px;
             margin: 50px auto 30px;
             padding: 0 20px;
         }
@@ -372,7 +372,7 @@
         }
 
         .footer-col h3 {
-            color: #dfb15b;
+            color: #8f6514;
             margin: 0 0 14px 0;
             font-size: 1.1rem;
             font-weight: 700;
@@ -390,7 +390,7 @@
         }
 
         .footer-col a:hover {
-            color: #dfb15b;
+            color: #8f6514;
         }
 
         /* Responsive */
@@ -400,20 +400,46 @@
             }
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
+        }
+
+        @media (max-width: 640px) {
             .form-row {
                 grid-template-columns: 1fr;
             }
             .navbar {
                 flex-wrap: wrap;
-                gap: 8px;
+                gap: 6px;
+                padding: 10px 12px;
             }
             .button {
                 margin-left: 0;
+                width: 100%;
+                justify-content: space-between;
+                gap: 2px;
                 flex-wrap: wrap;
+            }
+            .button button {
+                padding: 6px 8px;
+                font-size: 0.85rem;
+                white-space: nowrap;
+            }
+            .cart-badge {
+                font-size: 0.72rem;
+                padding: 1px 6px;
+                margin-left: 2px;
             }
             .form-card {
                 padding: 22px 18px;
+            }
+            .info-card {
+                padding: 18px 16px;
+            }
+            .map-frame {
+                height: 260px;
             }
         }
     </style>
