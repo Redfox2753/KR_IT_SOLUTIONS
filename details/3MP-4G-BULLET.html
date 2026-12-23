@@ -3,129 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3MP 4G BULLET</title>
-     <!-- Font Icons -->
+    <title>3MP 4G BULLET | KR IT SOLUTIONS</title>
+    <meta name="description" content="3MP 4G BULLET — 3MP (2304 x 1296) Resolution. All Time Color Vision. Available at KR IT SOLUTIONS in Kalaburagi.">
+
+    <!-- Font Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1a110b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="KR IT">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+
     <style>
-         * {
-        box-sizing:border-box;
-    }
-            body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #faf7f2;
-    background-image: url("../images/doddle1.png");
-    background-repeat: repeat;
-    background-size:480px auto ;
-    background-attachment: fixed;
-    color: #1a110b;
-    margin: 0;
-    line-height: 1.7;
-}
-
-           .navbar{
-        display:flex;
-        align-items: center;
-        background-color: #ffffff;
-        padding: 10px 20px;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-       }
-       .button{
-        display:flex;
-        align-items: center;
-        margin-left: auto;
-       }
-        
-       .button button{
-        border:none;
-        background: transparent;
-        padding: 8px 14px;
-        font-size: 1rem;
-        font-weight: 500;
-        color: #1a110b;
-        cursor: pointer;
-        transition: color 0.2s ease;
-       }
-       .button button:hover{
-        color:#dfb15b
-       }
-
-
-
-        /* Responsive layout */
-        .card .border-top {
-            flex-direction: column;
-            align-items: stretch !important;
-            gap: 16px;
-            padding: 20px 24px 24px;
+        * {
+            box-sizing: border-box;
         }
 
-        .card .border-top ul {
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #faf7f2;
+            background-image: url("../images/doddle1.webp");
+            background-repeat: repeat;
+            background-size: 480px auto;
+            background-attachment: fixed;
+            color: #1a110b;
             margin: 0;
-            padding-left: 20px;
-            overflow-wrap: anywhere;
+            line-height: 1.65;
         }
 
-        .card .border-top .btn-gold,
-        .card .border-top .btn-dark {
-            align-self: flex-start;
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 12px 24px;
+            box-shadow: 0 2px 8px rgba(26, 17, 11, 0.08);
         }
 
-        @media (max-width: 768px) {
-            body {
-                background-attachment: scroll;
-            }
+        .brand-logo {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #1a110b;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        @media (max-width: 640px) {
-            header.nav {
-                flex-wrap: wrap !important;
-                gap: 6px;
-                padding: 10px 12px !important;
-            }
-            .button {
-                margin-left: 0 !important;
-                width: 100%;
-                justify-content: space-between;
-                flex-wrap: wrap;
-                gap: 2px;
-            }
-            .button button {
-                padding: 6px 8px;
-                font-size: 0.85rem;
-                white-space: nowrap;
-            }
-            .card .border-top {
-                padding: 16px 18px 20px;
-            }
-            .card .border-top .btn-gold,
-            .card .border-top .btn-dark {
-                width: 100%;
-                text-align: center;
-            }
-            .site-footer {
-                margin: 32px auto 24px;
-            }
-            .footer-col {
-                padding: 20px;
-            }
+        .brand-logo i {
+            color: #dfb15b;
         }
 
-        /* Responsive images */
-        img {
-            max-width: 100%;
-            height: auto;
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
         }
 
-        section.container > img {
-            display: block;
-            margin: 24px auto 0;
-            border-radius: 12px;
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.96rem;
+            font-weight: 500;
+            color: #1a110b;
+            text-decoration: none;
+            transition: color 0.2s ease, background-color 0.2s ease;
         }
 
-        /* Back button */
+        .nav-link:hover,
+        .nav-link.active {
+            color: #8f6514;
+            background-color: #faf7f2;
+        }
+
+        .nav-link.active {
+            font-weight: 600;
+        }
+
+        .cart-badge {
+            display: inline-block;
+            background-color: #dfb15b;
+            color: #1a110b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            margin-left: 2px;
+        }
+
+        /* Main Detail Layout */
+        .detail-wrap {
+            max-width: 1200px;
+            margin: 28px auto 40px;
+            padding: 0 20px;
+        }
+
         .back-btn {
             display: inline-flex;
             align-items: center;
@@ -148,6 +135,225 @@
             color: #8f6514;
             border-color: #dfb15b;
             transform: translateX(-2px);
+        }
+
+        .detail-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 18px;
+            box-shadow: 0 8px 26px rgba(26, 17, 11, 0.06);
+            padding: 32px;
+            display: grid;
+            grid-template-columns: minmax(260px, 420px) 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .detail-media {
+            background: #f8f9fa;
+            border: 1px solid #efe9df;
+            border-radius: 14px;
+            padding: 28px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        .detail-media img {
+            max-width: 100%;
+            max-height: 320px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .detail-tag {
+            display: inline-block;
+            background: #faf7f2;
+            border: 1px solid #e6dfd5;
+            color: #8f6514;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .detail-info h1 {
+            font-size: clamp(1.45rem, 2.8vw, 2rem);
+            font-weight: 800;
+            color: #1a110b;
+            margin: 0 0 12px 0;
+            line-height: 1.25;
+        }
+
+        .spec-heading {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #8f6514;
+            margin: 16px 0 10px 0;
+        }
+
+        .spec-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 24px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .spec-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: #2b2623;
+            overflow-wrap: anywhere;
+        }
+
+        .spec-list i {
+            color: #8f6514;
+            margin-top: 5px;
+            font-size: 0.82rem;
+            flex-shrink: 0;
+        }
+
+        .detail-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 18px;
+            border-top: 1px solid #efe9df;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #dfb15b;
+            color: #1a110b;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-gold:hover {
+            background: #cfa045;
+            transform: translateY(-1px);
+        }
+
+        .btn-dark-wa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #1a110b;
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-dark-wa:hover {
+            background: #2f2117;
+            transform: translateY(-1px);
+        }
+
+        .btn-call-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #ffffff;
+            color: #1a110b;
+            border: 1.5px solid #e6dfd5;
+            border-radius: 10px;
+            padding: 11px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-call-outline:hover {
+            border-color: #8f6514;
+            color: #8f6514;
+        }
+
+        /* Banner Images */
+        .banner-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 26px;
+        }
+
+        .detail-banner {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border-radius: 14px;
+            border: 1px solid #e6dfd5;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+            background: #ffffff;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 999;
+            background: #1a110b;
+            color: #ffffff;
+            border: 1px solid #dfb15b;
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            box-shadow: 0 12px 28px rgba(26, 17, 11, 0.24);
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            max-width: calc(100vw - 40px);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .toast i {
+            color: #dfb15b;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .toast a {
+            color: #dfb15b;
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 6px;
+            white-space: nowrap;
         }
 
         /* Footer */
@@ -186,94 +392,288 @@
         .footer-col a:hover {
             color: #8f6514;
         }
-</style>
-      <!-- Bootstrap 5 CSS CDN -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- PWA -->
-    <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#1a110b">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="KR IT">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+
+        /* Responsive */
+        @media (max-width: 860px) {
+            .detail-card {
+                grid-template-columns: 1fr;
+                padding: 24px;
+                gap: 24px;
+            }
+            .detail-media {
+                min-height: 220px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 10px 12px;
+            }
+            .nav-links {
+                margin-left: 0;
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 2px;
+            }
+            .nav-link {
+                padding: 6px 8px;
+                font-size: 0.85rem;
+                gap: 4px;
+                white-space: nowrap;
+            }
+            .cart-badge {
+                font-size: 0.72rem;
+                padding: 1px 6px;
+            }
+            .detail-wrap {
+                margin: 20px auto 32px;
+            }
+            .detail-card {
+                padding: 18px 16px;
+            }
+            .detail-actions {
+                flex-direction: column;
+            }
+            .btn-gold,
+            .btn-dark-wa,
+            .btn-call-outline {
+                width: 100%;
+            }
+            .footer-col {
+                padding: 20px;
+            }
+        }
+    
+        /* Upgraded Rich Footer */
+        .site-footer {
+            max-width: 1200px;
+            margin: 50px auto 30px;
+            padding: 0 20px;
+        }
+        .footer-grid {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 28px 30px 20px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1.2fr;
+            gap: 28px;
+        }
+        .footer-brand {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #1a110b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .footer-brand i {
+            color: #dfb15b;
+        }
+        .footer-grid p {
+            margin: 0 0 8px 0;
+            font-size: 0.92rem;
+            color: #4a423b;
+            line-height: 1.6;
+        }
+        .footer-grid h3 {
+            color: #8f6514;
+            margin: 0 0 12px 0;
+            font-size: 1.02rem;
+            font-weight: 700;
+        }
+        .footer-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .footer-links-list a,
+        .footer-contact-link {
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: #1a110b;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-links-list a:hover,
+        .footer-contact-link:hover {
+            color: #8f6514;
+        }
+        .footer-contact-link i {
+            color: #8f6514;
+            width: 16px;
+            text-align: center;
+        }
+        .footer-bottom {
+            grid-column: 1 / -1;
+            border-top: 1px solid #efe9df;
+            padding-top: 14px;
+            margin-top: 2px;
+            font-size: 0.84rem;
+            color: #5c534c;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        @media (max-width: 820px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 22px 20px 18px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <div>
-      <header class="nav" style="position: sticky; top:0; background: white;
-       box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex;
-        align-items:center; padding: 10px 20px;">
+    <header class="navbar">
+        <a href="../index.html" class="brand-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>KR IT SOLUTIONS</span>
+        </a>
 
-        <i class="fa-solid fa-shield-halved text-warning me-2"></i>KR IT SOLUTIONS
-        
-         <div class="button">
-     <a href="../index.html">   
-      <button type="button" ><i class="fa-solid fa-house"></i> Home</button>
-      </a>
-     <a href="../services.html">
-      <button type="button">Services</button>
-      </a>
-      <a href="../cart.html">
-        <button type="button" class="cart-btn" onclick="addToCart()">
-            <i class="fa-solid fa-cart-shopping"></i> Cart</button>
-      </a>
-      </div>
-        </div>    
-        </div>
-</div>
+        <nav class="nav-links" aria-label="Main Navigation">
+            <a href="../index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="../products.html" class="nav-link active" aria-current="page">Products</a>
+            <a href="../services.html" class="nav-link">Services</a>
+            <a href="../cart.html" class="nav-link">
+                <i class="fa-solid fa-cart-shopping"></i> Cart
+                <span id="cart-count" class="cart-badge">0</span>
+            </a>
+        </nav>
+    </header>
 
-      <!--BOOTSTRAP-->
-    <section class="container py-5">
+    <main class="detail-wrap">
         <a href="../products.html" class="back-btn">
             <i class="fa-solid fa-arrow-left"></i> products
         </a>
-        <h2 class="text-center mb-2 fw-bold text-dark "><i class="fa-solid fa-vodeo text-warning me-2"></i></h2>
-        <P class="text-center text-muted mb-5 fw-bold">3MP 4G BULLET</P>
 
-        
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4"></div>
-        <div class="col">
-            <div class="card h-100 shadow-sm border-2 product-card">
-                <div class="p-3 text-center bg-light rounded-top">
-                    <img src="../images/3MP-4G-BULLET.png" class="img-fluid product-img" alt="3MP 4G BULLET">
-                    </div>
-                    <div class="card-body d-flex flex-column text-center"></div>
-                    <h5 class="card-title fs-6 fw-bold text-center text-dark mb-3">3MP 4G BULLET</h5>
-                    <div class="Mt-auto d-flex justify-content-between align-items-center pt-3 border-top">
-                        <ul>
-                           <li>3MP (2304 x 1296) Resolution</li>
-                           <li>All Time Color Vision</li>
-                           <li>Full Duplex Audio Intercom (Built-in High Sensitivity Mic & Speaker)</li>
-                           <li>Support 10x Digital Zoom</li>
-                           <li>Area Motion Detection, Humanoid Detection, Push Realtime Notication on the Application</li>
-                           <li>Mobile Notication on Human & Motion Detection</li>
-                           <li>Customized Pre-recorded Voice Alarm</li>
-                           <li>Support Micro SD Card up to 256GB & Cloud Storage(Optional)</li>
-                           <li>Compression : H.264 / H.265 / H.265+</li>
-                           <li>4G connection. QR code for Easy to add camera in the app</li>
-                           <li>Monitoring : Mobile/PC Software (TrueCloud)</li>
-                           <li>Alexa Support</li>
-                        </ul>
-                        <button type="button" class="btn-dark btn-sm px-3" onclick="addToCart(event,'3MP 4G BULLET')">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </button>
-                    </div>
+        <article class="detail-card">
+            <div class="detail-media">
+                <img src="../images/3MP-4G-BULLET.png" alt="3MP 4G BULLET">
+            </div>
+
+            <div class="detail-info">
+                <span class="detail-tag">4G SIM</span>
+                <h1>3MP 4G BULLET</h1>
+
+                <h2 class="spec-heading">Key Specifications</h2>
+                <ul class="spec-list">
+                        <li><i class="fa-solid fa-check"></i><span>3MP (2304 x 1296) Resolution</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>All Time Color Vision</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Full Duplex Audio Intercom (Built-in High Sensitivity Mic &amp; Speaker)</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Support 10x Digital Zoom</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Area Motion Detection, Humanoid Detection, Push Realtime Notication on the Application</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Mobile Notication on Human &amp; Motion Detection</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Customized Pre-recorded Voice Alarm</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Support Micro SD Card up to 256GB &amp; Cloud Storage(Optional)</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Compression : H.264 / H.265 / H.265+</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>4G connection. QR code for Easy to add camera in the app</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Monitoring : Mobile/PC Software (TrueCloud)</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Alexa Support</span></li>
+                </ul>
+
+                <div class="detail-actions">
+                    <button type="button" class="btn-gold" onclick="addToCart('3MP 4G BULLET')">
+                        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                    </button>
+                    <a href="https://wa.me/917019163991?text=Hello%20KR%20IT%20SOLUTIONS%2C%20I%20would%20like%20a%20quote%20for%3A%203MP%204G%20BULLET" target="_blank" rel="noopener noreferrer" class="btn-dark-wa">
+                        <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+                    </a>
+                    <a href="tel:+917019163991" class="btn-call-outline">
+                        <i class="fa-solid fa-phone"></i> Call Now
+                    </a>
                 </div>
             </div>
-        </div>
-        <img src="../images/4G-Bullet-details.webp">
-    </section>
+        </article>
+        <section class="banner-stack" aria-label="Product overview banners">
+            <img src="../images/4G-Bullet-details.webp" alt="3MP 4G BULLET overview 1" class="detail-banner" loading="lazy">
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="footer-col">
-            <h3>Company</h3>
-            <a href="../about_us.html">About Us</a>
-            <a href="../contactus.html">Contact Us</a>
-            <a href="../services.html">Services</a>
-            <a href="../privacy.html">Privacy Policy</a>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand"><i class="fa-solid fa-shield-halved"></i><span>KR IT SOLUTIONS</span></div>
+                <p>CCTV cameras, 4G solar setups, and expert installation across Kalaburagi — 7+ years of experience and 1,000+ completed installations.</p>
+                <p><strong>Hours:</strong> Mon – Sat: 9:30 AM – 7:30 PM<br>Sunday: By Appointment</p>
+            </div>
+            <div>
+                <h3>Company</h3>
+                <div class="footer-links-list">
+                    <a href="../about_us.html">About Us</a>
+                    <a href="../products.html">Products</a>
+                    <a href="../services.html">Services</a>
+                    <a href="../contactus.html">Contact Us</a>
+                    <a href="../privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <div class="footer-links-list">
+                    <p><i class="fa-solid fa-location-dot" style="color:#8f6514;margin-right:6px;"></i>Prashant Nagar 'B', Kalaburagi, Karnataka</p>
+                    <a class="footer-contact-link" href="tel:+917019163991"><i class="fa-solid fa-phone"></i> +91 7019163991</a>
+                    <a class="footer-contact-link" href="https://wa.me/917019163991" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp Support</a>
+                    <a class="footer-contact-link" href="mailto:connect@kritsolutions.in"><i class="fa-solid fa-envelope"></i> connect@kritsolutions.in</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 KR IT SOLUTIONS. All rights reserved.</span>
+                <span>Safety &bull; Trust &bull; Technology</span>
+            </div>
         </div>
     </footer>
+
+    <div id="cart-toast" class="toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-text">Added to cart</span>
+        <a href="../cart.html">View Cart →</a>
+    </div>
+
+    <script>
+        let toastTimer = null;
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
+            const badge = document.getElementById('cart-count');
+            if (badge) badge.textContent = cart.length;
+        }
+
+        function showToast(productName) {
+            const toast = document.getElementById('cart-toast');
+            const text = document.getElementById('toast-text');
+            if (!toast || !text) return;
+            text.textContent = productName + ' added to cart';
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function addToCart(productName) {
+            const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
+            cart.push(productName);
+            localStorage.setItem('kr_cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(productName);
+        }
+
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
     <script src="/pwa.js" defer></script>
 </body>
 </html>
