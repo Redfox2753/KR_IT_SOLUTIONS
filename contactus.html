@@ -191,7 +191,28 @@
         }
 
         .info-body a:hover {
-            color: #dfb15b;
+            color: #8f6514;
+        }
+
+        .info-body a.btn-call {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background-color: #dfb15b;
+            color: #1a110b;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .info-body a.btn-call:hover {
+            background-color: #1a110b;
+            color: #ffffff;
+            transform: translateY(-1px);
         }
 
         /* Right Form Card */
@@ -449,9 +470,12 @@
                     <div class="info-body">
                         <h3>Phone & WhatsApp</h3>
                         <p>
-                            <a href="tel:+919876543210">+91 7019163991</a><br>
+                            <a href="tel:+917019163991">+91 7019163991</a><br>
                             <small>Direct sales & technical support</small>
                         </p>
+                        <a href="tel:+917019163991" class="btn-call">
+                            <i class="fa-solid fa-phone"></i> Call Now
+                        </a>
                     </div>
                 </div>
 

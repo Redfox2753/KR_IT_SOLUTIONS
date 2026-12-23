@@ -108,16 +108,26 @@
                         <div id="empty-cart-msg" class="text-center py-5 d-none">
                             <i class="fa-solid fa-box-open fa-3x text-muted mb-3"></i>
                             <h5 class="text-muted">Your cart is currently empty.</h5>
-                            <a href="products.html" class="btn btn-brand mt-3">Browse CCTV Cameras</a>
+                            <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                                <a href="products.html" class="btn btn-brand">Browse CCTV Cameras</a>
+                                <a href="tel:+917019163991" class="btn btn-outline-dark">
+                                    <i class="fa-solid fa-phone me-1"></i> Call +91 7019163991
+                                </a>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Cart Footer / Enquiry Action -->
-                    <div id="cart-footer" class="card-footer bg-white py-3 d-flex justify-content-between align-items-center">
+                    <div id="cart-footer" class="card-footer bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <span class="fw-bold">Total Items: <span id="total-count" class="text-primary">0</span></span>
-                        <button class="btn btn-brand px-4" onclick="sendWhatsAppEnquiry()">
-                            <i class="fa-brands fa-whatsapp me-2"></i>Request Quote on WhatsApp
-                        </button>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="tel:+917019163991" class="btn btn-outline-dark px-3">
+                                <i class="fa-solid fa-phone me-1"></i> Call Now
+                            </a>
+                            <button class="btn btn-brand px-4" onclick="sendWhatsAppEnquiry()">
+                                <i class="fa-brands fa-whatsapp me-2"></i>Request Quote on WhatsApp
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -224,8 +234,7 @@
                 message += `${idx + 1}. ${name} (Qty: ${itemCounts[name]})%0A`;
             });
 
-            // Replace 91XXXXXXXXXX with your actual business WhatsApp number
-            const phoneNumber = "919999999999"; 
+            const phoneNumber = "917019163991";
             window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
         }
 
