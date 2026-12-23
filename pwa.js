@@ -161,4 +161,59 @@
         const banner = document.getElementById('kr-pwa-banner');
         if (banner) banner.remove();
     });
+
+    // iOS Safari never fires beforeinstallprompt — show subtle guidance once per session
+    function isStandalone() {
+        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+            || window.navigator.standalone === true;
+    }
+
+    function isIosSafari() {
+        const ua = window.navigator.userAgent || '';
+        const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+        return isIos && isSafari;
+    }
+
+    window.addEventListener('load', () => {
+        if (isStandalone() || !isIosSafari()) return;
+        if (sessionStorage.getItem(DISMISS_KEY) === '1') return;
+        if (document.getElementById('kr-pwa-banner')) return;
+
+        injectInstallStyles();
+
+        const banner = document.createElement('div');
+        banner.id = 'kr-pwa-banner';
+        banner.className = 'kr-pwa-banner';
+        banner.setAttribute('role', 'region');
+        banner.setAttribute('aria-label', 'Add KR IT SOLUTIONS to Home Screen');
+
+        const img = document.createElement('img');
+        img.src = '/icons/icon-192.png';
+        img.alt = 'KR IT SOLUTIONS';
+
+        const text = document.createElement('div');
+        text.className = 'kr-pwa-text';
+        const title = document.createElement('strong');
+        title.textContent = 'Install KR IT App';
+        const sub = document.createElement('span');
+        sub.textContent = 'Tap Share → Add to Home Screen';
+        text.appendChild(title);
+        text.appendChild(sub);
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'kr-pwa-close';
+        closeBtn.setAttribute('aria-label', 'Dismiss install tip');
+        closeBtn.innerHTML = '&times;';
+        closeBtn.addEventListener('click', () => {
+            sessionStorage.setItem(DISMISS_KEY, '1');
+            banner.remove();
+        });
+
+        banner.appendChild(img);
+        banner.appendChild(text);
+        banner.appendChild(closeBtn);
+        document.body.appendChild(banner);
+    });
 })();

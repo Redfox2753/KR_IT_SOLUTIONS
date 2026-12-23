@@ -1,13 +1,15 @@
 {
+  "id": "/",
   "name": "KR IT SOLUTIONS — CCTV & Security",
   "short_name": "KR IT",
   "description": "CCTV surveillance cameras, 4G solar cameras, installation, AMC maintenance, and AI CCTV Advisor in Kalaburagi.",
-  "start_url": "/index.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#faf7f2",
   "theme_color": "#1a110b",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "/icons/icon-192.png",
@@ -26,6 +28,22 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/icons/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "KR IT SOLUTIONS homepage on desktop"
+    },
+    {
+      "src": "/icons/screenshot-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "KR IT SOLUTIONS homepage on mobile"
     }
   ],
   "shortcuts": [
