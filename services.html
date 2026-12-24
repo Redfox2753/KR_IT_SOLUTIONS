@@ -971,6 +971,388 @@
                 padding: 22px 20px 18px;
             }
         }
+
+        /* Package Builder */
+        .builder-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(26, 17, 11, 0.08);
+            overflow: hidden;
+        }
+        .builder-top {
+            background: #1a110b;
+            color: #ffffff;
+            padding: 20px 26px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .builder-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: #dfb15b;
+            color: #1a110b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .builder-top h2 {
+            margin: 0 0 2px;
+            font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+            font-weight: 800;
+        }
+        .builder-top p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #f3ede4;
+        }
+        .builder-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 0;
+        }
+        .builder-controls {
+            padding: 24px 26px;
+            border-right: 1px solid #efe9df;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .builder-group-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #8f6514;
+            margin-bottom: 8px;
+        }
+        .pill-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .builder-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            border: 1.5px solid #e6dfd5;
+            background: #faf7f2;
+            color: #1a110b;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .builder-pill:hover {
+            border-color: #8f6514;
+            background: #ffffff;
+            color: #8f6514;
+        }
+        .builder-pill.active {
+            background: #1a110b;
+            border-color: #1a110b;
+            color: #dfb15b;
+            font-weight: 600;
+        }
+        .builder-pill.addon.active {
+            background: #fdf6e7;
+            border-color: #8f6514;
+            color: #1a110b;
+        }
+        .builder-summary {
+            padding: 24px 26px;
+            background: #faf7f2;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .summary-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid #e6dfd5;
+            padding-bottom: 12px;
+        }
+        .summary-head h3 {
+            margin: 0 0 2px;
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: #1a110b;
+        }
+        .summary-sub {
+            margin: 0;
+            font-size: 0.84rem;
+            color: #5c534c;
+        }
+        .summary-badge {
+            background: #dfb15b;
+            color: #1a110b;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .kit-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .kit-item {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .kit-item-info { min-width: 0; }
+        .kit-item-name {
+            display: inline-block;
+            font-size: 0.89rem;
+            font-weight: 700;
+            color: #1a110b;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+        a.kit-item-name:hover { color: #8f6514; text-decoration: underline; }
+        .kit-item-desc {
+            font-size: 0.79rem;
+            color: #5c534c;
+            line-height: 1.4;
+        }
+        .kit-qty {
+            background: #1a110b;
+            color: #dfb15b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .kit-note {
+            font-size: 0.82rem;
+            color: #4a423b;
+            background: #ffffff;
+            border-left: 3px solid #dfb15b;
+            border-radius: 0 10px 10px 0;
+            padding: 9px 12px;
+            line-height: 1.5;
+        }
+        .kit-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: auto;
+            padding-top: 6px;
+        }
+        .kit-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+        }
+        .btn-kit-cart {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            background: #dfb15b;
+            color: #1a110b;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            padding: 11px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .btn-kit-cart:hover { background: #cfa045; transform: translateY(-1px); }
+        .btn-kit-wa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: #1a110b;
+            color: #ffffff;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .btn-kit-call {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: #ffffff;
+            color: #1a110b;
+            border: 1.5px solid #e6dfd5;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .btn-kit-call:hover { border-color: #8f6514; color: #8f6514; }
+        .kit-disclaimer {
+            margin: 0;
+            font-size: 0.76rem;
+            color: #6e645c;
+            line-height: 1.45;
+        }
+
+        /* AMC & Warranty Section */
+        .amc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+        .amc-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 26px 24px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .amc-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .amc-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #faf7f2;
+            border: 1px solid #e6dfd5;
+            color: #8f6514;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+        .amc-card h3 {
+            margin: 0;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #1a110b;
+        }
+        .amc-card > p {
+            margin: 0 0 14px;
+            font-size: 0.92rem;
+            color: #4a423b;
+        }
+        .amc-list {
+            list-style: none;
+            margin: 0 0 18px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            flex: 1;
+        }
+        .amc-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 0.9rem;
+            color: #2b2623;
+        }
+        .amc-list i {
+            color: #8f6514;
+            margin-top: 4px;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+        .amc-bar {
+            margin-top: 20px;
+            background: #faf7f2;
+            border: 1px solid #e6dfd5;
+            border-radius: 14px;
+            padding: 18px 22px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .amc-bar p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #4a423b;
+            max-width: 620px;
+        }
+        .amc-bar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Toast */
+        .services-toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 999;
+            background: #1a110b;
+            color: #ffffff;
+            border: 1px solid #dfb15b;
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            box-shadow: 0 12px 28px rgba(26, 17, 11, 0.24);
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            max-width: calc(100vw - 40px);
+        }
+        .services-toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .services-toast i { color: #dfb15b; }
+        .services-toast a { color: #dfb15b; font-weight: 600; text-decoration: none; margin-left: 6px; white-space: nowrap; }
+
+        @media (max-width: 960px) {
+            .builder-grid { grid-template-columns: 1fr; }
+            .builder-controls { border-right: none; border-bottom: 1px solid #efe9df; }
+            .amc-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .builder-top, .builder-controls, .builder-summary { padding: 18px 16px; }
+            .kit-btn-row { grid-template-columns: 1fr; }
+            .amc-bar { padding: 16px; }
+            .amc-bar-actions { width: 100%; }
+            .amc-bar-actions a { flex: 1; }
+        }
     </style>
     <!-- PWA -->
     <link rel="manifest" href="/manifest.json">
@@ -1020,6 +1402,9 @@
                 <div class="hero-actions">
                     <a href="#advisor" class="btn-primary">
                         <i class="fa-solid fa-comments"></i> Ask CCTV Advisor
+                    </a>
+                    <a href="#package-builder" class="btn-outline-light">
+                        <i class="fa-solid fa-sliders"></i> Build a CCTV Kit
                     </a>
                     <a href="contactus.html" class="btn-outline-light">
                         <i class="fa-solid fa-clipboard-list"></i> Request a Free Quote
@@ -1080,6 +1465,104 @@
                     <p class="advisor-footnote">
                         Powered by Gemini AI (with instant catalog matching fallback). For exact pricing, cabling estimates, or an on-site survey in Kalaburagi, use the WhatsApp or Quote button in your result.
                     </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive CCTV Package & Quote Builder -->
+        <section id="package-builder" class="section-wrap">
+            <div class="builder-card">
+                <div class="builder-top">
+                    <div class="builder-icon">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h2>Interactive CCTV Package Builder</h2>
+                        <p>Pick your property, camera count, and setup style to build a ready-to-quote hardware kit from our real catalog.</p>
+                    </div>
+                </div>
+
+                <div class="builder-grid">
+                    <div class="builder-controls">
+                        <div>
+                            <div class="builder-group-label"><i class="fa-solid fa-building"></i> 1. Property Type</div>
+                            <div class="pill-group" data-group="property" role="group" aria-label="Select property type">
+                                <button type="button" class="builder-pill active" data-value="home"><i class="fa-solid fa-house"></i> Home</button>
+                                <button type="button" class="builder-pill" data-value="shop"><i class="fa-solid fa-store"></i> Shop / Showroom</button>
+                                <button type="button" class="builder-pill" data-value="office"><i class="fa-solid fa-briefcase"></i> Office</button>
+                                <button type="button" class="builder-pill" data-value="farm"><i class="fa-solid fa-wheat-awn"></i> Farm / Plot</button>
+                                <button type="button" class="builder-pill" data-value="warehouse"><i class="fa-solid fa-warehouse"></i> Warehouse</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="builder-group-label"><i class="fa-solid fa-video"></i> 2. Number of Cameras</div>
+                            <div class="pill-group" data-group="count" role="group" aria-label="Select number of cameras">
+                                <button type="button" class="builder-pill" data-value="2">2 Cameras</button>
+                                <button type="button" class="builder-pill active" data-value="4">4 Cameras</button>
+                                <button type="button" class="builder-pill" data-value="8">8 Cameras</button>
+                                <button type="button" class="builder-pill" data-value="16">16 Cameras</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="builder-group-label"><i class="fa-solid fa-compass"></i> 3. Camera Placement</div>
+                            <div class="pill-group" data-group="setup" role="group" aria-label="Select camera placement">
+                                <button type="button" class="builder-pill active" data-value="mixed">Mixed (Indoor + Outdoor)</button>
+                                <button type="button" class="builder-pill" data-value="outdoor">Outdoor Focus</button>
+                                <button type="button" class="builder-pill" data-value="indoor">Indoor Focus</button>
+                                <button type="button" class="builder-pill" data-value="solar">No WiFi / No Power (Solar 4G)</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="builder-group-label"><i class="fa-solid fa-hard-drive"></i> 4. Recording Storage</div>
+                            <div class="pill-group" data-group="storage" role="group" aria-label="Select storage option">
+                                <button type="button" class="builder-pill active" data-value="1TB HDD">1 TB HDD</button>
+                                <button type="button" class="builder-pill" data-value="2TB HDD">2 TB HDD</button>
+                                <button type="button" class="builder-pill" data-value="4TB HDD">4 TB HDD</button>
+                                <button type="button" class="builder-pill" data-value="microSD (up to 256GB)">microSD / Local</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="builder-group-label"><i class="fa-solid fa-toolbox"></i> 5. Include Services (Optional)</div>
+                            <div class="pill-group" data-group="addons" role="group" aria-label="Optional add-on services">
+                                <button type="button" class="builder-pill addon active" data-addon="Installation &amp; Cabling"><i class="fa-solid fa-check"></i> Installation &amp; Cabling</button>
+                                <button type="button" class="builder-pill addon active" data-addon="Mobile Live-View Setup"><i class="fa-solid fa-check"></i> Mobile Live-View Setup</button>
+                                <button type="button" class="builder-pill addon" data-addon="Annual Maintenance (AMC)"><i class="fa-solid fa-plus"></i> Annual Maintenance (AMC)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="builder-summary" aria-live="polite">
+                        <div class="summary-head">
+                            <div>
+                                <h3 id="kit-title">4-Camera Home Kit</h3>
+                                <p id="kit-subtitle" class="summary-sub">Mixed Indoor + Outdoor • 1TB HDD</p>
+                            </div>
+                            <span id="kit-badge" class="summary-badge">Custom Kit</span>
+                        </div>
+
+                        <ul id="kit-list" class="kit-list"></ul>
+
+                        <div id="kit-note" class="kit-note"></div>
+
+                        <div class="kit-actions">
+                            <button id="btn-add-kit-cart" type="button" class="btn-kit-cart">
+                                <i class="fa-solid fa-cart-shopping"></i> Add Complete Kit to Cart
+                            </button>
+                            <div class="kit-btn-row">
+                                <a id="btn-kit-wa" class="btn-kit-wa" href="https://wa.me/917019163991" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-whatsapp"></i> Get Quote
+                                </a>
+                                <a class="btn-kit-call" href="tel:+917019163991">
+                                    <i class="fa-solid fa-phone"></i> Call Now
+                                </a>
+                            </div>
+                            <p class="kit-disclaimer">No hidden online pricing — final quote covers exact cabling length, PoE/power accessories, and site survey in Kalaburagi.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1164,6 +1647,59 @@
                     </ul>
                     <a href="contactus.html" class="service-link">Request a site survey <i class="fa-solid fa-arrow-right"></i></a>
                 </article>
+            </div>
+        </section>
+
+        <!-- AMC & Hardware Warranty -->
+        <section id="amc-warranty" class="section-wrap">
+            <div class="section-header">
+                <span class="section-kicker">Ongoing Protection</span>
+                <h2>AMC &amp; Hardware Warranty Support</h2>
+                <p>Clear after-sales care so your cameras stay sharp, recording, and accessible long after installation day.</p>
+            </div>
+
+            <div class="amc-grid">
+                <article class="amc-card">
+                    <div class="amc-card-head">
+                        <div class="amc-card-icon"><i class="fa-solid fa-shield-heart"></i></div>
+                        <h3>Annual Maintenance Contract (AMC)</h3>
+                    </div>
+                    <p>Preventive servicing for homes, shops, offices, and warehouses — whether installed by us or another provider.</p>
+                    <ul class="amc-list">
+                        <li><i class="fa-solid fa-check"></i><span>Scheduled lens cleaning, angle checks, and blind-spot verification</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Power supply, cabling, BNC/RJ45 connector, and NVR/DVR health checks</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Hard drive recording status verification &amp; firmware updates</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Mobile live-view reconnection, alert tuning &amp; offline camera fixes</span></li>
+                    </ul>
+                    <a href="https://wa.me/917019163991?text=Hello%20KR%20IT%20SOLUTIONS%2C%20I%20would%20like%20details%20and%20a%20quote%20for%20an%20AMC%20maintenance%20plan." target="_blank" rel="noopener noreferrer" class="service-link">Ask for an AMC plan <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+
+                <article class="amc-card">
+                    <div class="amc-card-head">
+                        <div class="amc-card-icon"><i class="fa-solid fa-award"></i></div>
+                        <h3>Hardware Warranty &amp; Repairs</h3>
+                    </div>
+                    <p>Local Kalaburagi assistance so you never have to chase distant service centers on your own.</p>
+                    <ul class="amc-list">
+                        <li><i class="fa-solid fa-check"></i><span>Genuine manufacturer-backed warranty (exact period listed on your invoice)</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Guided troubleshooting for image loss, power faults &amp; storage issues</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>End-to-end coordination for warranty claims &amp; hardware replacements</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Visit or call our Prashant Nagar 'B' store (Mon – Sat, 9:30 AM – 7:30 PM)</span></li>
+                    </ul>
+                    <a href="tel:+917019163991" class="service-link">Call warranty support <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+            </div>
+
+            <div class="amc-bar">
+                <p><strong>Need a custom AMC quote?</strong> Maintenance rates depend on camera count, mounting height, cabling condition, and site location in Kalaburagi. Share your setup for a straightforward inspection quote.</p>
+                <div class="amc-bar-actions">
+                    <a href="https://wa.me/917019163991?text=Hello%20KR%20IT%20SOLUTIONS%2C%20I%20need%20AMC%20or%20warranty%20support%20for%20my%20CCTV%20system." target="_blank" rel="noopener noreferrer" class="btn-kit-wa">
+                        <i class="fa-brands fa-whatsapp"></i> Book Inspection
+                    </a>
+                    <a href="tel:+917019163991" class="btn-kit-call">
+                        <i class="fa-solid fa-phone"></i> +91 7019163991
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -1283,6 +1819,12 @@
         </div>
     </footer>
 
+    <div id="services-toast" class="services-toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="services-toast-text">Added kit to cart</span>
+        <a href="cart.html">View Cart →</a>
+    </div>
+
     <script>
         function updateCartCount() {
             const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
@@ -1295,6 +1837,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             updateCartCount();
             initAdvisor();
+            initPackageBuilder();
         });
 
         const CATALOG = {
@@ -1686,6 +2229,287 @@
                     handlePrompt(prompt);
                 });
             });
+        }
+
+        let servicesToastTimer = null;
+        function showServicesToast(msg) {
+            const toast = document.getElementById('services-toast');
+            const text = document.getElementById('services-toast-text');
+            if (!toast || !text) return;
+            text.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(servicesToastTimer);
+            servicesToastTimer = setTimeout(() => toast.classList.remove('show'), 3400);
+        }
+
+        function initPackageBuilder() {
+            const section = document.getElementById('package-builder');
+            if (!section) return;
+
+            const state = {
+                property: 'home',
+                count: 4,
+                setup: 'mixed',
+                storage: '1TB HDD',
+                addons: new Set(['Installation & Cabling', 'Mobile Live-View Setup'])
+            };
+
+            const PROP_LABELS = {
+                home: 'Home',
+                shop: 'Shop / Showroom',
+                office: 'Office',
+                farm: 'Farm / Plot',
+                warehouse: 'Warehouse'
+            };
+
+            const SETUP_LABELS = {
+                mixed: 'Mixed Indoor + Outdoor',
+                outdoor: 'Outdoor Focus',
+                indoor: 'Indoor Focus',
+                solar: 'Solar 4G (No WiFi/Power)'
+            };
+
+            const titleEl = document.getElementById('kit-title');
+            const subEl = document.getElementById('kit-subtitle');
+            const badgeEl = document.getElementById('kit-badge');
+            const listEl = document.getElementById('kit-list');
+            const noteEl = document.getElementById('kit-note');
+            const waEl = document.getElementById('btn-kit-wa');
+            const cartBtn = document.getElementById('btn-add-kit-cart');
+
+            let currentHardware = [];
+
+            function buildKit() {
+                const items = [];
+                const n = Number(state.count);
+                let note = '';
+                let badge = 'Custom Kit';
+
+                if (state.setup === 'solar' || state.property === 'farm') {
+                    badge = 'Wire-Free 4G';
+                    if (state.setup === 'outdoor') {
+                        const solarQty = Math.max(1, Math.ceil(n / 2));
+                        const b4gQty = n - solarQty;
+                        items.push({ ...CATALOG.solar3mp, qty: solarQty, isHardware: true });
+                        if (b4gQty > 0) items.push({ ...CATALOG.bullet4g, qty: b4gQty, isHardware: true });
+                    } else {
+                        items.push({ ...CATALOG.solar3mp, qty: n, isHardware: true });
+                    }
+                    note = `Ideal for locations without broadband or constant electricity. Each camera records locally to ${state.storage.includes('microSD') ? state.storage : 'microSD (up to 256GB)'} with 4G SIM mobile live view.`;
+                } else {
+                    let indoorKey = 'dualDome2mp';
+                    let outdoorKey = 'dualBullet2mp';
+
+                    if (state.property === 'shop') {
+                        indoorKey = 'warmDome5mp';
+                        outdoorKey = 'warmBullet5mp';
+                        badge = 'Retail Clarity';
+                    } else if (state.property === 'office') {
+                        indoorKey = 'warmDome5mp';
+                        outdoorKey = 'ai5mp';
+                        badge = 'Smart AI';
+                    } else if (state.property === 'warehouse') {
+                        indoorKey = 'smartDualBullet5mp';
+                        outdoorKey = 'industrial5mp';
+                        badge = 'Heavy Duty';
+                    } else {
+                        badge = n >= 8 ? 'Full Home' : 'Popular Home';
+                    }
+
+                    if (state.setup === 'indoor') {
+                        if (state.property === 'home' && n === 2) {
+                            items.push({ ...CATALOG.robot2mp, qty: 2, isHardware: true });
+                            note = 'Compact WiFi pan-tilt setup with two-way audio. Can record to microSD (up to 256GB) or pair with an NVR later.';
+                        } else {
+                            items.push({ ...CATALOG[indoorKey], qty: n, isHardware: true });
+                            items.push({ ...CATALOG.nvr16, qty: 1, isHardware: true });
+                            note = `Includes ${state.storage} recording recommendation. The 16ch SMART NVR leaves room to add up to ${16 - n} more cameras later.`;
+                        }
+                    } else if (state.setup === 'outdoor') {
+                        if (state.property === 'warehouse' && n >= 8) {
+                            items.push({ ...CATALOG.industrial5mp, qty: n - 1, isHardware: true });
+                            items.push({ ...(n >= 16 ? CATALOG.ptz40x : CATALOG.ptz36x), qty: 1, isHardware: true });
+                        } else {
+                            items.push({ ...CATALOG[outdoorKey], qty: n, isHardware: true });
+                        }
+                        items.push({ ...CATALOG.nvr16, qty: 1, isHardware: true });
+                        note = `Built for weatherproof perimeter watch with ${state.storage} recommended storage and room for expansion on the 16ch NVR.`;
+                    } else {
+                        const inQty = Math.ceil(n / 2);
+                        const outQty = n - inQty;
+                        if (state.property === 'warehouse' && n >= 8) {
+                            items.push({ ...CATALOG.industrial5mp, qty: n - 1, isHardware: true });
+                            items.push({ ...(n >= 16 ? CATALOG.ptz40x : CATALOG.ptz36x), qty: 1, isHardware: true });
+                        } else {
+                            items.push({ ...CATALOG[indoorKey], qty: inQty, isHardware: true });
+                            items.push({ ...CATALOG[outdoorKey], qty: outQty, isHardware: true });
+                        }
+                        items.push({ ...CATALOG.nvr16, qty: 1, isHardware: true });
+                        note = `Balanced indoor & outdoor coverage with ${state.storage} recommended storage. The 16ch SMART NVR gives you space to expand anytime.`;
+                    }
+                }
+
+                if (state.storage && !state.storage.includes('microSD')) {
+                    const needsNvr = items.some((it) => it.name === CATALOG.nvr16.name);
+                    if (needsNvr) {
+                        items.push({
+                            name: `${state.storage} Surveillance Storage`,
+                            desc: 'Continuous loop recording drive sized for your camera count & retention target',
+                            qty: 1,
+                            isHardware: false
+                        });
+                    }
+                }
+
+                return { items, note, badge };
+            }
+
+            function render() {
+                const { items, note, badge } = buildKit();
+                currentHardware = items.filter((it) => it.isHardware);
+
+                const propLabel = PROP_LABELS[state.property];
+                const setupLabel = state.property === 'farm' ? 'Solar 4G Outdoor' : SETUP_LABELS[state.setup];
+                titleEl.textContent = `${state.count}-Camera ${propLabel} Kit`;
+                subEl.textContent = `${setupLabel} • ${state.storage}`;
+                badgeEl.textContent = badge;
+                noteEl.textContent = note;
+
+                listEl.innerHTML = '';
+                items.forEach((item) => {
+                    const li = document.createElement('li');
+                    li.className = 'kit-item';
+
+                    const info = document.createElement('div');
+                    info.className = 'kit-item-info';
+
+                    if (item.url) {
+                        const a = document.createElement('a');
+                        a.className = 'kit-item-name';
+                        a.href = item.url;
+                        a.textContent = item.name;
+                        info.appendChild(a);
+                    } else {
+                        const span = document.createElement('span');
+                        span.className = 'kit-item-name';
+                        span.textContent = item.name;
+                        info.appendChild(span);
+                    }
+
+                    const desc = document.createElement('div');
+                    desc.className = 'kit-item-desc';
+                    desc.textContent = item.desc;
+                    info.appendChild(desc);
+
+                    const qty = document.createElement('span');
+                    qty.className = 'kit-qty';
+                    qty.textContent = `× ${item.qty}`;
+
+                    li.append(info, qty);
+                    listEl.appendChild(li);
+                });
+
+                const addonList = Array.from(state.addons);
+                if (addonList.length > 0) {
+                    const li = document.createElement('li');
+                    li.className = 'kit-item';
+                    const info = document.createElement('div');
+                    info.className = 'kit-item-info';
+                    const name = document.createElement('span');
+                    name.className = 'kit-item-name';
+                    name.textContent = 'Selected Services';
+                    const desc = document.createElement('div');
+                    desc.className = 'kit-item-desc';
+                    desc.textContent = addonList.join(' • ');
+                    info.append(name, desc);
+                    const tag = document.createElement('span');
+                    tag.className = 'kit-qty';
+                    tag.textContent = 'Included';
+                    li.append(info, tag);
+                    listEl.appendChild(li);
+                }
+
+                const lines = [
+                    `Hello KR IT SOLUTIONS, I built this CCTV kit on your website and would like a quotation:`,
+                    ``,
+                    `Property: ${propLabel}`,
+                    `Setup: ${setupLabel}`,
+                    `Storage: ${state.storage}`,
+                    ``,
+                    `Recommended Items:`,
+                    ...items.map((it, idx) => `${idx + 1}. ${it.name} (Qty: ${it.qty})`)
+                ];
+                if (addonList.length > 0) {
+                    lines.push('', `Services Requested: ${addonList.join(', ')}`);
+                }
+                waEl.href = `https://wa.me/917019163991?text=${encodeURIComponent(lines.join('\n'))}`;
+            }
+
+            section.querySelectorAll('.pill-group[data-group]').forEach((groupEl) => {
+                const group = groupEl.getAttribute('data-group');
+                if (group === 'addons') {
+                    groupEl.querySelectorAll('.builder-pill').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const addon = btn.getAttribute('data-addon');
+                            const isActive = btn.classList.toggle('active');
+                            const icon = btn.querySelector('i');
+                            if (isActive) {
+                                state.addons.add(addon);
+                                if (icon) icon.className = 'fa-solid fa-check';
+                            } else {
+                                state.addons.delete(addon);
+                                if (icon) icon.className = 'fa-solid fa-plus';
+                            }
+                            render();
+                        });
+                    });
+                    return;
+                }
+
+                groupEl.querySelectorAll('.builder-pill').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        groupEl.querySelectorAll('.builder-pill').forEach((b) => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        const val = btn.getAttribute('data-value');
+                        state[group] = group === 'count' ? Number(val) : val;
+
+                        // Auto-sync sensible storage default when switching to farm/solar
+                        if (group === 'property' && val === 'farm') {
+                            state.setup = 'solar';
+                            state.storage = 'microSD (up to 256GB)';
+                            section.querySelectorAll('.pill-group[data-group="setup"] .builder-pill').forEach((b) => {
+                                b.classList.toggle('active', b.getAttribute('data-value') === 'solar');
+                            });
+                            section.querySelectorAll('.pill-group[data-group="storage"] .builder-pill').forEach((b) => {
+                                b.classList.toggle('active', b.getAttribute('data-value') === 'microSD (up to 256GB)');
+                            });
+                        } else if (group === 'setup' && val === 'solar') {
+                            state.storage = 'microSD (up to 256GB)';
+                            section.querySelectorAll('.pill-group[data-group="storage"] .builder-pill').forEach((b) => {
+                                b.classList.toggle('active', b.getAttribute('data-value') === 'microSD (up to 256GB)');
+                            });
+                        }
+                        render();
+                    });
+                });
+            });
+
+            cartBtn.addEventListener('click', () => {
+                if (currentHardware.length === 0) return;
+                const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
+                let addedCount = 0;
+                currentHardware.forEach((it) => {
+                    for (let i = 0; i < it.qty; i++) {
+                        cart.push(it.name);
+                        addedCount++;
+                    }
+                });
+                localStorage.setItem('kr_cart', JSON.stringify(cart));
+                updateCartCount();
+                showServicesToast(`Added ${addedCount} kit item${addedCount === 1 ? '' : 's'} to cart`);
+            });
+
+            render();
         }
     </script>
     <script src="/pwa.js" defer></script>
