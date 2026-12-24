@@ -1,0 +1,152 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// Collection: products (ID: lowercase slug or auto-ID, 1..64 chars)
+//   - name: string (required, 1..120 chars)
+//   - category: string (required, enum: 'solar-4g', 'indoor', 'outdoor', 'ai', 'ptz', 'nvr')
+//   - tag: string (required, 1..32 chars)
+//   - highlight: string (required, 1..140 chars)
+//   - specs: list of strings (required, 1..20 items)
+//   - imageUrl: string (required, https://..., images/..., or data:image/(webp|jpeg|png);base64,..., <= 350000 chars)
+//   - bannerUrl: string (optional, empty string or valid image src, <= 350000 chars)
+//   - createdBy: string (required, immutable, == request.auth.uid on create)
+//   - createdAt: timestamp (required, immutable, == request.time on create)
+//   - updatedAt: timestamp (required, == request.time on create/update)
+//
+// Access Matrix:
+// Collection: products
+//   - get, list: public (intentionally public storefront catalog requested by user; contains zero PII)
+//   - create: admin only (single bootstrapped verified email) + valid schema + createdBy == request.auth.uid
+//   - update: admin only + valid schema + createdBy and createdAt unchanged
+//   - delete: admin only
+// All other paths: denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.get('email', '') == 'kiranpatange692@gmail.com'
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.get('firebase', {}).get('sign_in_provider', '') == 'google.com';
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isValidImageSrc(val) {
+      return val is string
+        && val.size() >= 1
+        && val.size() <= 350000
+        && (
+          val.matches('^https://[^\\s/]+.*')
+          || val.matches('^images/[a-zA-Z0-9._ %()-]+$')
+          || val.matches('^data:image/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$')
+        );
+    }
+
+    function isValidOptionalImageSrc(val) {
+      return (val is string && val.size() == 0) || isValidImageSrc(val);
+    }
+
+    function isValidCategory(cat) {
+      return cat is string
+        && (cat == 'solar-4g'
+          || cat == 'indoor'
+          || cat == 'outdoor'
+          || cat == 'ai'
+          || cat == 'ptz'
+          || cat == 'nvr');
+    }
+
+    function isValidSpecAt(specs, idx) {
+      return specs.size() <= idx
+        || (specs[idx] is string && specs[idx].size() >= 1 && specs[idx].size() <= 260);
+    }
+
+    function isValidSpecs(specs) {
+      return specs is list
+        && specs.size() >= 1
+        && specs.size() <= 20
+        && isValidSpecAt(specs, 0)
+        && isValidSpecAt(specs, 1)
+        && isValidSpecAt(specs, 2)
+        && isValidSpecAt(specs, 3)
+        && isValidSpecAt(specs, 4)
+        && isValidSpecAt(specs, 5)
+        && isValidSpecAt(specs, 6)
+        && isValidSpecAt(specs, 7)
+        && isValidSpecAt(specs, 8)
+        && isValidSpecAt(specs, 9)
+        && isValidSpecAt(specs, 10)
+        && isValidSpecAt(specs, 11)
+        && isValidSpecAt(specs, 12)
+        && isValidSpecAt(specs, 13)
+        && isValidSpecAt(specs, 14)
+        && isValidSpecAt(specs, 15)
+        && isValidSpecAt(specs, 16)
+        && isValidSpecAt(specs, 17)
+        && isValidSpecAt(specs, 18)
+        && isValidSpecAt(specs, 19);
+    }
+
+    function isValidProduct(data) {
+      return hasRequiredFields([
+          'name', 'category', 'tag', 'highlight', 'specs',
+          'imageUrl', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && hasOnlyAllowedFields([
+          'name', 'category', 'tag', 'highlight', 'specs',
+          'imageUrl', 'bannerUrl', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidNonEmptyString(data.name, 120)
+        && isValidCategory(data.category)
+        && isValidNonEmptyString(data.tag, 32)
+        && isValidNonEmptyString(data.highlight, 140)
+        && isValidSpecs(data.specs)
+        && isValidImageSrc(data.imageUrl)
+        && (!('bannerUrl' in data) || isValidOptionalImageSrc(data.bannerUrl))
+        && isValidNonEmptyString(data.createdBy, 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /products/{productId} {
+      allow get, list: if true;
+
+      allow create: if isAdmin()
+        && isValidProduct(request.resource.data)
+        && productId.matches('^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$')
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidProduct(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdBy', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

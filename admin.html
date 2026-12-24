@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | KR IT SOLUTIONS</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Private product catalog management portal for KR IT SOLUTIONS.">
+
+    <!-- Font Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1a110b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="KR IT">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #faf7f2;
+            background-image: url("images/doddle1.webp");
+            background-repeat: repeat;
+            background-size: 480px auto;
+            background-attachment: fixed;
+            color: #1a110b;
+            margin: 0;
+            line-height: 1.6;
+        }
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 12px 24px;
+            box-shadow: 0 2px 8px rgba(26, 17, 11, 0.08);
+        }
+        .brand-logo {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #1a110b;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .brand-logo i { color: #dfb15b; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+        }
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: #1a110b;
+            text-decoration: none;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+        .nav-link:hover,
+        .nav-link.active {
+            color: #8f6514;
+            background-color: #faf7f2;
+        }
+        .nav-link.active { font-weight: 600; }
+
+        /* Page Container */
+        .page-wrap {
+            max-width: 1200px;
+            margin: 28px auto 48px;
+            padding: 0 20px;
+        }
+        .panel-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 18px;
+            box-shadow: 0 8px 26px rgba(26, 17, 11, 0.06);
+            padding: 28px;
+        }
+        .hidden { display: none !important; }
+
+        /* Auth Cards */
+        .auth-shell {
+            max-width: 520px;
+            margin: 48px auto 24px;
+            text-align: center;
+            padding: 40px 30px;
+        }
+        .auth-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: #1a110b;
+            color: #dfb15b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin-bottom: 16px;
+        }
+        .auth-icon.denied {
+            background: #fdf2f2;
+            color: #a61b1b;
+            border: 1px solid #f5c2c2;
+        }
+        .auth-shell h1 {
+            margin: 0 0 8px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1a110b;
+        }
+        .auth-shell p {
+            margin: 0 0 22px;
+            font-size: 0.94rem;
+            color: #5c534c;
+        }
+        .auth-meta {
+            display: inline-block;
+            background: #faf7f2;
+            border: 1px solid #e6dfd5;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.82rem;
+            color: #4a423b;
+            margin-bottom: 18px;
+            word-break: break-all;
+        }
+        .auth-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+        .auth-note {
+            margin-top: 16px;
+            font-size: 0.82rem;
+            color: #6e645c;
+        }
+        .auth-error {
+            margin-top: 14px;
+            background: #fdf2f2;
+            border: 1px solid #f5c2c2;
+            color: #8c1d18;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        /* Buttons */
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #dfb15b;
+            color: #1a110b;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .btn-gold:hover:not(:disabled) { background: #cfa045; transform: translateY(-1px); }
+        .btn-gold:disabled { opacity: 0.65; cursor: not-allowed; }
+        .btn-dark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #1a110b;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+        .btn-dark:hover:not(:disabled) { opacity: 0.92; }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: #ffffff;
+            color: #1a110b;
+            border: 1.5px solid #e6dfd5;
+            border-radius: 10px;
+            padding: 9px 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+        .btn-outline:hover { border-color: #8f6514; color: #8f6514; background: #faf7f2; }
+        .btn-danger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #fdf2f2;
+            color: #a61b1b;
+            border: 1px solid #f5c2c2;
+            border-radius: 9px;
+            padding: 7px 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-danger:hover { background: #fbe1e1; }
+        .btn-danger.confirm { background: #a61b1b; color: #ffffff; border-color: #a61b1b; }
+        .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 9px; }
+
+        /* Dashboard Header */
+        .dash-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 22px;
+            background: #1a110b;
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 22px 26px;
+            box-shadow: 0 10px 28px rgba(26, 17, 11, 0.14);
+        }
+        .dash-kicker {
+            display: inline-block;
+            color: #dfb15b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 2px;
+        }
+        .dash-header h1 {
+            margin: 0;
+            font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+            font-weight: 800;
+        }
+        .dash-user {
+            font-size: 0.84rem;
+            color: #f3ede4;
+            margin-top: 2px;
+        }
+        .dash-header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Form + Live Preview Grid */
+        .editor-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(270px, 340px);
+            gap: 24px;
+            align-items: start;
+            margin-bottom: 28px;
+        }
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #efe9df;
+        }
+        .section-head h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a110b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-head h2 i { color: #8f6514; }
+        .mode-pill {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #faf7f2;
+            border: 1px solid #e6dfd5;
+            color: #8f6514;
+        }
+        .mode-pill.editing {
+            background: #1a110b;
+            color: #dfb15b;
+            border-color: #1a110b;
+        }
+
+        /* Form Controls */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field.full { grid-column: 1 / -1; }
+        .field label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2b2623;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .field-hint {
+            font-size: 0.76rem;
+            font-weight: 400;
+            color: #6e645c;
+        }
+        .input, .select, .textarea {
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.92rem;
+            color: #1a110b;
+            background: #faf7f2;
+            border: 1.5px solid #e6dfd5;
+            border-radius: 10px;
+            padding: 10px 13px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .input:focus, .select:focus, .textarea:focus {
+            outline: none;
+            border-color: #8f6514;
+            background: #ffffff;
+        }
+        .input[readonly] {
+            background: #f2ece3;
+            color: #5c534c;
+            cursor: not-allowed;
+        }
+        .textarea { resize: vertical; min-height: 76px; }
+
+        /* Spec List Editor */
+        .specs-editor {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .spec-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .spec-row .input { flex: 1; padding: 8px 12px; font-size: 0.88rem; }
+        .spec-remove {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 9px;
+            border: 1px solid #e6dfd5;
+            background: #ffffff;
+            color: #8c1d18;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .spec-remove:hover { background: #fdf2f2; border-color: #f5c2c2; }
+        .specs-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        /* Image Uploader */
+        .img-box {
+            border: 1.5px dashed #d6cab8;
+            background: #faf7f2;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .img-box-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .file-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #1a110b;
+            color: #dfb15b;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 9px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .file-label:hover { opacity: 0.92; }
+        .file-input { display: none; }
+        .img-status {
+            font-size: 0.78rem;
+            color: #5c534c;
+        }
+        .img-thumb-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .img-thumb {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 10px;
+            padding: 4px;
+        }
+        .img-thumb.banner {
+            width: 150px;
+            height: 64px;
+            object-fit: cover;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #efe9df;
+        }
+        .status-banner {
+            margin-top: 14px;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.86rem;
+            font-weight: 500;
+        }
+        .status-banner.error {
+            background: #fdf2f2;
+            border: 1px solid #f5c2c2;
+            color: #8c1d18;
+        }
+        .status-banner.success {
+            background: #f0f8f2;
+            border: 1px solid #b9dfc2;
+            color: #1f5c30;
+        }
+
+        /* Live Preview Card (mirrors products.html) */
+        .preview-sticky { position: sticky; top: 82px; }
+        .preview-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #8f6514;
+            margin: 0 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .product-card {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(26, 17, 11, 0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.24s ease, border-color 0.22s ease, box-shadow 0.24s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: #dfb15b;
+            box-shadow: 0 14px 28px rgba(26, 17, 11, 0.12);
+        }
+        .product-media {
+            position: relative;
+            background: #f8f9fa;
+            height: 210px;
+            padding: 18px 16px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .product-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid #e6dfd5;
+            color: #8f6514;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .product-img {
+            max-width: 100%;
+            max-height: 165px;
+            object-fit: contain;
+        }
+        .quick-specs {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: linear-gradient(180deg, rgba(26, 17, 11, 0.9) 0%, rgba(26, 17, 11, 0.96) 100%);
+            color: #f3ede4;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+        .product-card:hover .quick-specs { opacity: 1; }
+        .quick-specs-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #dfb15b;
+            margin-bottom: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .quick-specs ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .quick-specs li {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            font-size: 0.78rem;
+            line-height: 1.38;
+        }
+        .quick-specs li i { color: #dfb15b; margin-top: 3px; font-size: 0.68rem; }
+        .card-body { padding: 16px 16px 18px; display: flex; flex-direction: column; flex: 1; }
+        .card-title { font-size: 0.96rem; font-weight: 700; margin: 0 0 6px; color: #1a110b; }
+        .card-highlight { font-size: 0.82rem; color: #5c534c; margin: 0 0 14px; }
+        .card-actions {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid #efe9df;
+            display: flex;
+            gap: 8px;
+        }
+        .preview-btn-details {
+            flex: 1;
+            border: 1.5px solid #e6dfd5;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-align: center;
+            color: #1a110b;
+        }
+        .preview-btn-cart {
+            background: #dfb15b;
+            color: #1a110b;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .preview-tip {
+            font-size: 0.78rem;
+            color: #6e645c;
+            margin: 10px 2px 0;
+        }
+
+        /* Live Products List */
+        .products-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 16px;
+        }
+        .live-item {
+            background: #faf7f2;
+            border: 1px solid #e6dfd5;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .live-item-top {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .live-item-thumb {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 10px;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+        .live-item-info { min-width: 0; flex: 1; }
+        .live-item-tag {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #8f6514;
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 4px;
+        }
+        .live-item-title {
+            margin: 0;
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #1a110b;
+            overflow-wrap: anywhere;
+        }
+        .live-item-meta {
+            margin: 2px 0 0;
+            font-size: 0.78rem;
+            color: #5c534c;
+            overflow-wrap: anywhere;
+        }
+        .live-item-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid #e6dfd5;
+        }
+        .empty-live {
+            text-align: center;
+            padding: 36px 18px;
+            color: #5c534c;
+            background: #faf7f2;
+            border: 1px dashed #d6cab8;
+            border-radius: 14px;
+        }
+        .empty-live i { font-size: 1.8rem; color: #8f6514; margin-bottom: 8px; }
+
+        /* Upgraded Rich Footer */
+        .site-footer { max-width: 1200px; margin: 50px auto 30px; padding: 0 20px; }
+        .footer-grid {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 28px 30px 20px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1.2fr;
+            gap: 28px;
+        }
+        .footer-brand { font-weight: 700; font-size: 1.05rem; color: #1a110b; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .footer-brand i { color: #dfb15b; }
+        .footer-grid p { margin: 0 0 8px 0; font-size: 0.92rem; color: #4a423b; line-height: 1.6; }
+        .footer-grid h3 { color: #8f6514; margin: 0 0 12px 0; font-size: 1.02rem; font-weight: 700; }
+        .footer-links-list { display: flex; flex-direction: column; gap: 7px; }
+        .footer-links-list a, .footer-contact-link { font-size: 0.94rem; font-weight: 500; color: #1a110b; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        .footer-links-list a:hover, .footer-contact-link:hover { color: #8f6514; }
+        .footer-contact-link i { color: #8f6514; width: 16px; text-align: center; }
+        .footer-bottom {
+            grid-column: 1 / -1;
+            border-top: 1px solid #efe9df;
+            padding-top: 14px;
+            margin-top: 2px;
+            font-size: 0.84rem;
+            color: #5c534c;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 999;
+            background: #1a110b;
+            color: #ffffff;
+            border: 1px solid #dfb15b;
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            box-shadow: 0 12px 28px rgba(26, 17, 11, 0.24);
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            max-width: calc(100vw - 40px);
+        }
+        .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .toast i { color: #dfb15b; }
+
+        @media (max-width: 960px) {
+            .editor-layout { grid-template-columns: 1fr; }
+            .preview-sticky { position: static; max-width: 340px; }
+        }
+        @media (max-width: 820px) {
+            .footer-grid { grid-template-columns: 1fr; gap: 20px; padding: 22px 20px 18px; }
+        }
+        @media (max-width: 768px) { body { background-attachment: scroll; } }
+        @media (max-width: 640px) {
+            .navbar { flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
+            .nav-links { margin-left: 0; width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 2px; }
+            .nav-link { padding: 6px 8px; font-size: 0.85rem; gap: 4px; white-space: nowrap; }
+            .panel-card { padding: 20px 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .dash-header { padding: 18px; }
+            .dash-header-actions { width: 100%; }
+            .dash-header-actions .btn-outline,
+            .dash-header-actions .btn-gold { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="brand-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>KR IT SOLUTIONS</span>
+        </a>
+        <nav class="nav-links" aria-label="Main Navigation">
+            <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="admin.html" class="nav-link active" aria-current="page"><i class="fa-solid fa-lock"></i> Admin</a>
+        </nav>
+    </header>
+
+    <main class="page-wrap">
+        <!-- Loading State -->
+        <section id="view-loading" class="panel-card auth-shell">
+            <div class="auth-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
+            <h1>Checking session...</h1>
+            <p>Connecting securely to Firebase Authentication.</p>
+        </section>
+
+        <!-- Sign-In View -->
+        <section id="view-login" class="panel-card auth-shell hidden">
+            <div class="auth-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <h1>Owner Admin Login</h1>
+            <p>Sign in with your authorized Google account to add, edit, or remove CCTV products, specifications, and images on the live storefront.</p>
+            <div class="auth-actions">
+                <button id="btn-google-signin" type="button" class="btn-gold">
+                    <i class="fa-brands fa-google"></i> Sign in with Google
+                </button>
+                <a id="btn-open-browser" class="btn-outline btn-sm hidden" href="https://kritsolutions.vercel.app/admin.html" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in Browser to Sign In
+                </a>
+            </div>
+            <div id="login-error" class="auth-error hidden" role="alert"></div>
+            <p class="auth-note">Only the verified store owner account is permitted to modify catalog data.</p>
+        </section>
+
+        <!-- Access Denied View -->
+        <section id="view-denied" class="panel-card auth-shell hidden">
+            <div class="auth-icon denied"><i class="fa-solid fa-ban"></i></div>
+            <h1>Access Denied</h1>
+            <p>This Google account is not authorized to manage the KR IT SOLUTIONS product catalog.</p>
+            <div id="denied-email" class="auth-meta"></div>
+            <div class="auth-actions">
+                <button id="btn-denied-signout" type="button" class="btn-dark">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sign Out &amp; Switch Account
+                </button>
+                <a href="products.html" class="btn-outline btn-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Storefront
+                </a>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard View -->
+        <section id="view-dashboard" class="hidden">
+            <div class="dash-header">
+                <div>
+                    <span class="dash-kicker">Store Management</span>
+                    <h1>Product Catalog Admin</h1>
+                    <div id="admin-email-label" class="dash-user"></div>
+                </div>
+                <div class="dash-header-actions">
+                    <a href="products.html" class="btn-gold btn-sm">
+                        <i class="fa-solid fa-store"></i> View Live Catalog
+                    </a>
+                    <button id="btn-signout" type="button" class="btn-outline btn-sm">
+                        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                    </button>
+                </div>
+            </div>
+
+            <div class="editor-layout">
+                <!-- Add / Edit Form -->
+                <div class="panel-card">
+                    <div class="section-head">
+                        <h2 id="form-heading"><i class="fa-solid fa-circle-plus"></i> Add New Product</h2>
+                        <span id="form-mode-pill" class="mode-pill">New Item</span>
+                    </div>
+
+                    <form id="product-form" novalidate>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="prod-name">Product Name *</label>
+                                <input id="prod-name" class="input" type="text" maxlength="120" required placeholder="e.g. 4MP SMART COLOR BULLET">
+                            </div>
+
+                            <div class="field">
+                                <label for="prod-id">
+                                    <span>URL Slug / ID *</span>
+                                    <span class="field-hint">letters, numbers, - or _</span>
+                                </label>
+                                <input id="prod-id" class="input" type="text" maxlength="64" required placeholder="4mp-smart-color-bullet">
+                            </div>
+
+                            <div class="field">
+                                <label for="prod-category">Category *</label>
+                                <select id="prod-category" class="select" required>
+                                    <option value="solar-4g">4G &amp; Solar</option>
+                                    <option value="indoor">Indoor &amp; Dome</option>
+                                    <option value="outdoor" selected>Bullet &amp; Outdoor</option>
+                                    <option value="ai">AI &amp; Smart</option>
+                                    <option value="ptz">PTZ &amp; Zoom</option>
+                                    <option value="nvr">NVRs</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="prod-tag">
+                                    <span>Card Tag Pill *</span>
+                                    <span class="field-hint">max 32 chars</span>
+                                </label>
+                                <input id="prod-tag" class="input" type="text" maxlength="32" required placeholder="Bullet">
+                            </div>
+
+                            <div class="field full">
+                                <label for="prod-highlight">
+                                    <span>Short Highlight Line *</span>
+                                    <span id="highlight-count" class="field-hint">0 / 140</span>
+                                </label>
+                                <input id="prod-highlight" class="input" type="text" maxlength="140" required placeholder="e.g. 4MP Full Color • Built-in Mic • IP67 Weatherproof">
+                            </div>
+
+                            <div class="field full">
+                                <label>
+                                    <span>Key Specifications (1–20 bullets) *</span>
+                                    <span class="field-hint">Shown on hover popup &amp; detail page</span>
+                                </label>
+                                <div id="specs-editor" class="specs-editor"></div>
+                                <div class="specs-toolbar">
+                                    <button id="btn-add-spec" type="button" class="btn-outline btn-sm">
+                                        <i class="fa-solid fa-plus"></i> Add Spec
+                                    </button>
+                                    <button id="btn-toggle-bulk" type="button" class="btn-outline btn-sm">
+                                        <i class="fa-solid fa-align-left"></i> Paste Multiple Lines
+                                    </button>
+                                </div>
+                                <div id="bulk-specs-box" class="hidden" style="margin-top:8px;">
+                                    <textarea id="bulk-specs-input" class="textarea" placeholder="Paste one specification per line..."></textarea>
+                                    <div style="display:flex;gap:8px;margin-top:6px;">
+                                        <button id="btn-apply-bulk" type="button" class="btn-dark btn-sm">Apply Lines</button>
+                                        <button id="btn-cancel-bulk" type="button" class="btn-outline btn-sm">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="field full">
+                                <label for="prod-image-url">
+                                    <span>Product Image *</span>
+                                    <span class="field-hint">Upload photo (auto-compressed WebP) or paste URL</span>
+                                </label>
+                                <div class="img-box">
+                                    <div class="img-box-row">
+                                        <label class="file-label" for="prod-image-file">
+                                            <i class="fa-solid fa-upload"></i> Upload Image
+                                        </label>
+                                        <input id="prod-image-file" class="file-input" type="file" accept="image/png,image/jpeg,image/webp">
+                                        <span id="prod-image-status" class="img-status">No file uploaded yet</span>
+                                    </div>
+                                    <input id="prod-image-url" class="input" type="text" placeholder="Or paste https://... or images/camera.png">
+                                    <div id="prod-image-thumb-wrap" class="img-thumb-row hidden">
+                                        <img id="prod-image-thumb" class="img-thumb" alt="Product image preview">
+                                        <button id="btn-clear-prod-img" type="button" class="btn-outline btn-sm">Clear Image</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="field full">
+                                <label for="prod-banner-url">
+                                    <span>Detail Page Overview Banner (Optional)</span>
+                                    <span class="field-hint">Displayed below specs on product.html</span>
+                                </label>
+                                <div class="img-box">
+                                    <div class="img-box-row">
+                                        <label class="file-label" for="prod-banner-file">
+                                            <i class="fa-solid fa-panorama"></i> Upload Banner
+                                        </label>
+                                        <input id="prod-banner-file" class="file-input" type="file" accept="image/png,image/jpeg,image/webp">
+                                        <span id="prod-banner-status" class="img-status">Optional</span>
+                                    </div>
+                                    <input id="prod-banner-url" class="input" type="text" placeholder="Optional https://... or images/banner.png">
+                                    <div id="prod-banner-thumb-wrap" class="img-thumb-row hidden">
+                                        <img id="prod-banner-thumb" class="img-thumb banner" alt="Banner preview">
+                                        <button id="btn-clear-banner-img" type="button" class="btn-outline btn-sm">Clear Banner</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="btn-save-product" type="submit" class="btn-gold">
+                                <i class="fa-solid fa-floppy-disk"></i> Save Product
+                            </button>
+                            <button id="btn-cancel-edit" type="button" class="btn-outline hidden">
+                                <i class="fa-solid fa-xmark"></i> Cancel Edit
+                            </button>
+                            <button id="btn-reset-form" type="button" class="btn-outline">
+                                <i class="fa-solid fa-rotate-left"></i> Clear Form
+                            </button>
+                        </div>
+
+                        <div id="form-feedback" class="status-banner hidden" role="status"></div>
+                    </form>
+                </div>
+
+                <!-- Live Card Preview -->
+                <aside class="preview-sticky">
+                    <p class="preview-label"><i class="fa-solid fa-eye"></i> Live Storefront Card Preview</p>
+                    <article class="product-card">
+                        <div class="product-media">
+                            <span id="prev-tag" class="product-tag">Bullet</span>
+                            <img id="prev-img" class="product-img" src="images/2-MP-DUAL-LIGHT-HD-BULLET.png" alt="Preview">
+                            <div class="quick-specs">
+                                <div class="quick-specs-label"><i class="fa-solid fa-bolt"></i> Quick Specs</div>
+                                <ul id="prev-specs"></ul>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3 id="prev-title" class="card-title">4MP SMART COLOR BULLET</h3>
+                            <p id="prev-highlight" class="card-highlight">4MP Full Color • Built-in Mic • IP67 Weatherproof</p>
+                            <div class="card-actions">
+                                <span class="preview-btn-details">View Details →</span>
+                                <span class="preview-btn-cart"><i class="fa-solid fa-cart-shopping"></i> Add</span>
+                            </div>
+                        </div>
+                    </article>
+                    <p class="preview-tip">Hover over the preview card to test how your quick specs popup will appear on the Products page.</p>
+                </aside>
+            </div>
+
+            <!-- Live Products List -->
+            <div class="panel-card">
+                <div class="section-head">
+                    <h2><i class="fa-solid fa-layer-group"></i> Products Added via Admin</h2>
+                    <span id="live-count-pill" class="mode-pill">0 Live Items</span>
+                </div>
+                <p style="margin:-8px 0 16px;font-size:0.86rem;color:#5c534c;">
+                    These products are stored in Cloud Firestore and appear automatically at the top of <strong>products.html</strong>. Your original 20 built-in static products remain untouched.
+                </p>
+                <div id="live-products-list" class="products-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand"><i class="fa-solid fa-shield-halved"></i><span>KR IT SOLUTIONS</span></div>
+                <p>CCTV cameras, 4G solar setups, and expert installation across Kalaburagi — 7+ years of experience and 1,000+ completed installations.</p>
+                <p><strong>Hours:</strong> Mon – Sat: 9:30 AM – 7:30 PM<br>Sunday: By Appointment</p>
+            </div>
+            <div>
+                <h3>Company</h3>
+                <div class="footer-links-list">
+                    <a href="about_us.html">About Us</a>
+                    <a href="products.html">Products</a>
+                    <a href="services.html">Services</a>
+                    <a href="contactus.html">Contact Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <div class="footer-links-list">
+                    <p><i class="fa-solid fa-location-dot" style="color:#8f6514;margin-right:6px;"></i>Prashant Nagar 'B', Kalaburagi, Karnataka</p>
+                    <a class="footer-contact-link" href="tel:+917019163991"><i class="fa-solid fa-phone"></i> +91 7019163991</a>
+                    <a class="footer-contact-link" href="https://wa.me/917019163991" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp Support</a>
+                    <a class="footer-contact-link" href="mailto:connect@kritsolutions.in"><i class="fa-solid fa-envelope"></i> connect@kritsolutions.in</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 KR IT SOLUTIONS. All rights reserved.<sub style="display:block;font-size:0.75rem;line-height:1.4;vertical-align:baseline;margin-top:2px;color:#6e645c;">made by Kiran Patange</sub></span>
+                <span>Safety &bull; Trust &bull; Technology</span>
+            </div>
+        </div>
+    </footer>
+
+    <div id="admin-toast" class="toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="admin-toast-text">Saved</span>
+    </div>
+
+    <script type="module">
+        import {
+            GoogleAuthProvider,
+            onAuthStateChanged,
+            signInWithPopup,
+            signOut
+        } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+        import {
+            collection,
+            doc,
+            getDocs,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            serverTimestamp,
+            query,
+            orderBy
+        } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+        import {
+            auth,
+            db,
+            OperationType,
+            isAuthorizedAdmin,
+            handleFirestoreError,
+            isSafeImageUrl
+        } from './firebase-client.js';
+
+        // Normalize 127.0.0.1 -> localhost so Firebase authorized domain matches
+        if (window.location.hostname === '127.0.0.1') {
+            window.location.replace(
+                `${window.location.protocol}//localhost${window.location.port ? `:${window.location.port}` : ''}${window.location.pathname}${window.location.search}${window.location.hash}`
+            );
+        }
+
+        const DEFAULT_TAGS = {
+            'solar-4g': '4G & Solar',
+            indoor: 'Dome',
+            outdoor: 'Bullet',
+            ai: 'Smart AI',
+            ptz: 'PTZ',
+            nvr: 'NVR'
+        };
+        const MAX_DATA_URI_CHARS = 340000;
+        const FALLBACK_PREVIEW_IMG = 'images/2-MP-DUAL-LIGHT-HD-BULLET.png';
+
+        let currentUser = null;
+        let editingId = null;
+        let slugManuallyEdited = false;
+        let liveItems = [];
+        let pendingDeleteId = null;
+        let toastTimer = null;
+
+        const views = {
+            loading: document.getElementById('view-loading'),
+            login: document.getElementById('view-login'),
+            denied: document.getElementById('view-denied'),
+            dashboard: document.getElementById('view-dashboard')
+        };
+
+        const els = {
+            btnSignIn: document.getElementById('btn-google-signin'),
+            btnOpenBrowser: document.getElementById('btn-open-browser'),
+            loginError: document.getElementById('login-error'),
+            deniedEmail: document.getElementById('denied-email'),
+            btnDeniedSignOut: document.getElementById('btn-denied-signout'),
+            btnSignOut: document.getElementById('btn-signout'),
+            adminEmailLabel: document.getElementById('admin-email-label'),
+            form: document.getElementById('product-form'),
+            formHeading: document.getElementById('form-heading'),
+            modePill: document.getElementById('form-mode-pill'),
+            name: document.getElementById('prod-name'),
+            id: document.getElementById('prod-id'),
+            category: document.getElementById('prod-category'),
+            tag: document.getElementById('prod-tag'),
+            highlight: document.getElementById('prod-highlight'),
+            highlightCount: document.getElementById('highlight-count'),
+            specsEditor: document.getElementById('specs-editor'),
+            btnAddSpec: document.getElementById('btn-add-spec'),
+            btnToggleBulk: document.getElementById('btn-toggle-bulk'),
+            bulkBox: document.getElementById('bulk-specs-box'),
+            bulkInput: document.getElementById('bulk-specs-input'),
+            btnApplyBulk: document.getElementById('btn-apply-bulk'),
+            btnCancelBulk: document.getElementById('btn-cancel-bulk'),
+            prodImgFile: document.getElementById('prod-image-file'),
+            prodImgStatus: document.getElementById('prod-image-status'),
+            prodImgUrl: document.getElementById('prod-image-url'),
+            prodImgThumbWrap: document.getElementById('prod-image-thumb-wrap'),
+            prodImgThumb: document.getElementById('prod-image-thumb'),
+            btnClearProdImg: document.getElementById('btn-clear-prod-img'),
+            bannerFile: document.getElementById('prod-banner-file'),
+            bannerStatus: document.getElementById('prod-banner-status'),
+            bannerUrl: document.getElementById('prod-banner-url'),
+            bannerThumbWrap: document.getElementById('prod-banner-thumb-wrap'),
+            bannerThumb: document.getElementById('prod-banner-thumb'),
+            btnClearBannerImg: document.getElementById('btn-clear-banner-img'),
+            btnSave: document.getElementById('btn-save-product'),
+            btnCancelEdit: document.getElementById('btn-cancel-edit'),
+            btnResetForm: document.getElementById('btn-reset-form'),
+            feedback: document.getElementById('form-feedback'),
+            prevTag: document.getElementById('prev-tag'),
+            prevImg: document.getElementById('prev-img'),
+            prevSpecs: document.getElementById('prev-specs'),
+            prevTitle: document.getElementById('prev-title'),
+            prevHighlight: document.getElementById('prev-highlight'),
+            liveList: document.getElementById('live-products-list'),
+            liveCountPill: document.getElementById('live-count-pill'),
+            toast: document.getElementById('admin-toast'),
+            toastText: document.getElementById('admin-toast-text')
+        };
+
+        function showView(name) {
+            Object.entries(views).forEach(([k, node]) => {
+                node.classList.toggle('hidden', k !== name);
+            });
+        }
+
+        function showToast(message) {
+            els.toastText.textContent = message;
+            els.toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => els.toast.classList.remove('show'), 3200);
+        }
+
+        function setFeedback(type, message) {
+            if (!message) {
+                els.feedback.classList.add('hidden');
+                els.feedback.textContent = '';
+                return;
+            }
+            els.feedback.className = `status-banner ${type}`;
+            els.feedback.textContent = message;
+        }
+
+        function slugify(text) {
+            return String(text || '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '')
+                .slice(0, 64);
+        }
+
+        function getSpecValues() {
+            const inputs = els.specsEditor.querySelectorAll('input[data-spec="1"]');
+            return Array.from(inputs)
+                .map((inp) => inp.value.trim())
+                .filter(Boolean);
+        }
+
+        function addSpecRow(value = '') {
+            if (els.specsEditor.children.length >= 20) {
+                showToast('Maximum 20 specification bullets allowed');
+                return;
+            }
+            const row = document.createElement('div');
+            row.className = 'spec-row';
+
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.className = 'input';
+            inp.maxLength = 260;
+            inp.dataset.spec = '1';
+            inp.placeholder = 'e.g. IP66 weatherproof metal housing';
+            inp.value = value;
+            inp.addEventListener('input', updatePreview);
+
+            const rm = document.createElement('button');
+            rm.type = 'button';
+            rm.className = 'spec-remove';
+            rm.title = 'Remove spec';
+            rm.setAttribute('aria-label', 'Remove specification');
+            rm.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+            rm.addEventListener('click', () => {
+                if (els.specsEditor.children.length <= 1) {
+                    inp.value = '';
+                } else {
+                    row.remove();
+                }
+                updatePreview();
+            });
+
+            row.append(inp, rm);
+            els.specsEditor.appendChild(row);
+        }
+
+        function setSpecRows(values) {
+            els.specsEditor.innerHTML = '';
+            const clean = Array.isArray(values) && values.length ? values : ['', ''];
+            clean.slice(0, 20).forEach((v) => addSpecRow(v));
+        }
+
+        function syncThumb(url, wrap, imgEl, statusEl, emptyText) {
+            const trimmed = (url || '').trim();
+            if (trimmed && isSafeImageUrl(trimmed)) {
+                imgEl.src = trimmed;
+                wrap.classList.remove('hidden');
+                if (trimmed.startsWith('data:')) {
+                    const kb = Math.round((trimmed.length * 0.75) / 1024);
+                    statusEl.textContent = `Embedded image ready (~${kb} KB)`;
+                } else {
+                    statusEl.textContent = 'Using image URL';
+                }
+            } else {
+                wrap.classList.add('hidden');
+                imgEl.removeAttribute('src');
+                if (!trimmed) statusEl.textContent = emptyText;
+            }
+        }
+
+        function updatePreview() {
+            const nameVal = els.name.value.trim() || '4MP SMART COLOR BULLET';
+            const tagVal = els.tag.value.trim() || DEFAULT_TAGS[els.category.value] || 'New';
+            const hlVal = els.highlight.value.trim() || 'Add a crisp summary line for this product';
+            const imgVal = els.prodImgUrl.value.trim();
+
+            els.highlightCount.textContent = `${els.highlight.value.length} / 140`;
+            els.prevTitle.textContent = nameVal;
+            els.prevTag.textContent = tagVal;
+            els.prevHighlight.textContent = hlVal;
+            els.prevImg.src = isSafeImageUrl(imgVal) ? imgVal : FALLBACK_PREVIEW_IMG;
+
+            els.prevSpecs.innerHTML = '';
+            const specs = getSpecValues();
+            const previewSpecs = specs.length ? specs.slice(0, 4) : [
+                'Add specs to preview hover popup',
+                'Supports up to 20 detail bullets'
+            ];
+            previewSpecs.forEach((s) => {
+                const li = document.createElement('li');
+                const ic = document.createElement('i');
+                ic.className = 'fa-solid fa-check';
+                const sp = document.createElement('span');
+                sp.textContent = s;
+                li.append(ic, sp);
+                els.prevSpecs.appendChild(li);
+            });
+
+            syncThumb(els.prodImgUrl.value, els.prodImgThumbWrap, els.prodImgThumb, els.prodImgStatus, 'No file uploaded yet');
+            syncThumb(els.bannerUrl.value, els.bannerThumbWrap, els.bannerThumb, els.bannerStatus, 'Optional');
+        }
+
+        function loadImageFromFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onload = () => resolve(img);
+                    img.onerror = () => reject(new Error('Could not decode selected image.'));
+                    img.src = reader.result;
+                };
+                reader.onerror = () => reject(new Error('Failed to read selected file.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function compressImageFile(file, maxDim) {
+            const img = await loadImageFromFile(file);
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            if (!ctx) throw new Error('Canvas is not supported in this browser.');
+
+            let scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const qualities = [0.82, 0.72, 0.6, 0.48, 0.36];
+            const mimes = ['image/webp', 'image/jpeg'];
+
+            for (let pass = 0; pass < 4; pass++) {
+                const w = Math.max(1, Math.round(img.width * scale));
+                const h = Math.max(1, Math.round(img.height * scale));
+                canvas.width = w;
+                canvas.height = h;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+
+                for (const mime of mimes) {
+                    for (const q of qualities) {
+                        const dataUrl = canvas.toDataURL(mime, q);
+                        if (dataUrl.startsWith(`data:${mime};base64,`) && dataUrl.length <= MAX_DATA_URI_CHARS) {
+                            return dataUrl;
+                        }
+                    }
+                }
+                scale *= 0.78;
+            }
+            throw new Error('Image is still too large after compression. Please try a smaller photo.');
+        }
+
+        function resetForm() {
+            editingId = null;
+            slugManuallyEdited = false;
+            els.form.reset();
+            els.id.readOnly = false;
+            els.category.value = 'outdoor';
+            els.tag.value = DEFAULT_TAGS.outdoor;
+            setSpecRows(['', '', '']);
+            els.formHeading.innerHTML = '<i class="fa-solid fa-circle-plus"></i> Add New Product';
+            els.modePill.textContent = 'New Item';
+            els.modePill.classList.remove('editing');
+            els.btnSave.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Product';
+            els.btnCancelEdit.classList.add('hidden');
+            els.bulkBox.classList.add('hidden');
+            setFeedback('', '');
+            updatePreview();
+        }
+
+        function startEdit(item) {
+            editingId = item.id;
+            slugManuallyEdited = true;
+            els.name.value = item.name;
+            els.id.value = item.id;
+            els.id.readOnly = true;
+            els.category.value = item.category;
+            els.tag.value = item.tag;
+            els.highlight.value = item.highlight;
+            setSpecRows(item.specs);
+            els.prodImgUrl.value = item.imageUrl;
+            els.bannerUrl.value = item.bannerUrl || '';
+
+            els.formHeading.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Edit Product';
+            els.modePill.textContent = `Editing: ${item.id}`;
+            els.modePill.classList.add('editing');
+            els.btnSave.innerHTML = '<i class="fa-solid fa-check"></i> Update Product';
+            els.btnCancelEdit.classList.remove('hidden');
+            setFeedback('', '');
+            updatePreview();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function loadLiveProducts() {
+            els.liveList.innerHTML = '<div class="empty-live"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading live products...</p></div>';
+            try {
+                const q = query(collection(db, 'products'), orderBy('createdAt', 'desc'));
+                const snap = await getDocs(q);
+                liveItems = [];
+                snap.forEach((docSnap) => {
+                    const d = docSnap.data();
+                    liveItems.push({ id: docSnap.id, ...d });
+                });
+                renderLiveProducts();
+            } catch (err) {
+                els.liveList.innerHTML = '<div class="empty-live"><i class="fa-solid fa-triangle-exclamation"></i><p>Unable to load products from Firestore.</p></div>';
+                console.error(err);
+            }
+        }
+
+        function renderLiveProducts() {
+            els.liveCountPill.textContent = liveItems.length === 1 ? '1 Live Item' : `${liveItems.length} Live Items`;
+            els.liveList.innerHTML = '';
+
+            if (liveItems.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-live';
+                empty.innerHTML = '<i class="fa-solid fa-box-open"></i><p style="margin:6px 0 0;">No products added yet. Use the form above to add your first live product!</p>';
+                els.liveList.appendChild(empty);
+                return;
+            }
+
+            liveItems.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'live-item';
+
+                const top = document.createElement('div');
+                top.className = 'live-item-top';
+
+                const thumb = document.createElement('img');
+                thumb.className = 'live-item-thumb';
+                thumb.src = isSafeImageUrl(item.imageUrl) ? item.imageUrl : FALLBACK_PREVIEW_IMG;
+                thumb.alt = item.name || item.id;
+
+                const info = document.createElement('div');
+                info.className = 'live-item-info';
+
+                const tag = document.createElement('span');
+                tag.className = 'live-item-tag';
+                tag.textContent = item.tag || item.category || 'Product';
+
+                const title = document.createElement('h3');
+                title.className = 'live-item-title';
+                title.textContent = item.name || item.id;
+
+                const meta = document.createElement('p');
+                meta.className = 'live-item-meta';
+                const specCount = Array.isArray(item.specs) ? item.specs.length : 0;
+                meta.textContent = `ID: ${item.id} • ${specCount} spec${specCount === 1 ? '' : 's'}`;
+
+                info.append(tag, title, meta);
+                top.append(thumb, info);
+
+                const actions = document.createElement('div');
+                actions.className = 'live-item-actions';
+
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'btn-outline btn-sm';
+                editBtn.innerHTML = '<i class="fa-solid fa-pen"></i> Edit';
+                editBtn.addEventListener('click', () => startEdit(item));
+
+                const viewLink = document.createElement('a');
+                viewLink.className = 'btn-outline btn-sm';
+                viewLink.href = `product.html?id=${encodeURIComponent(item.id)}`;
+                viewLink.target = '_blank';
+                viewLink.rel = 'noopener noreferrer';
+                viewLink.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> View Page';
+
+                const isConfirming = pendingDeleteId === item.id;
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = isConfirming ? 'btn-danger confirm' : 'btn-danger';
+                delBtn.innerHTML = isConfirming
+                    ? '<i class="fa-solid fa-trash"></i> Confirm Delete'
+                    : '<i class="fa-solid fa-trash-can"></i> Delete';
+                delBtn.addEventListener('click', async () => {
+                    if (pendingDeleteId !== item.id) {
+                        pendingDeleteId = item.id;
+                        renderLiveProducts();
+                        return;
+                    }
+                    delBtn.disabled = true;
+                    delBtn.textContent = 'Deleting...';
+                    try {
+                        await deleteDoc(doc(db, 'products', item.id));
+                        pendingDeleteId = null;
+                        if (editingId === item.id) resetForm();
+                        showToast(`Deleted "${item.name}"`);
+                        await loadLiveProducts();
+                    } catch (err) {
+                        pendingDeleteId = null;
+                        setFeedback('error', 'Failed to delete product. Check console for details.');
+                        handleFirestoreError(err, OperationType.DELETE, `products/${item.id}`);
+                    }
+                });
+
+                actions.append(editBtn, viewLink, delBtn);
+
+                if (isConfirming) {
+                    const cancelDel = document.createElement('button');
+                    cancelDel.type = 'button';
+                    cancelDel.className = 'btn-outline btn-sm';
+                    cancelDel.textContent = 'Cancel';
+                    cancelDel.addEventListener('click', () => {
+                        pendingDeleteId = null;
+                        renderLiveProducts();
+                    });
+                    actions.appendChild(cancelDel);
+                }
+
+                card.append(top, actions);
+                els.liveList.appendChild(card);
+            });
+        }
+
+        // Auth listeners
+        els.btnSignIn.addEventListener('click', async () => {
+            els.loginError.classList.add('hidden');
+            els.btnSignIn.disabled = true;
+            try {
+                const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                await signInWithPopup(auth, provider);
+            } catch (err) {
+                const code = err && err.code ? err.code : '';
+                if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+                    els.loginError.textContent = 'Popup sign-in was blocked by this browser view. Use "Open in Browser to Sign In" below, or allow popups for this site.';
+                    els.btnOpenBrowser.classList.remove('hidden');
+                } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+                    els.loginError.textContent = 'Sign-in popup was closed before completing login.';
+                } else {
+                    els.loginError.textContent = err && err.message ? err.message : 'Unable to sign in right now.';
+                }
+                els.loginError.classList.remove('hidden');
+            } finally {
+                els.btnSignIn.disabled = false;
+            }
+        });
+
+        async function handleSignOut() {
+            await signOut(auth);
+            resetForm();
+        }
+        els.btnSignOut.addEventListener('click', handleSignOut);
+        els.btnDeniedSignOut.addEventListener('click', handleSignOut);
+
+        onAuthStateChanged(auth, async (user) => {
+            currentUser = user;
+            if (!user) {
+                showView('login');
+                return;
+            }
+            if (!isAuthorizedAdmin(user)) {
+                els.deniedEmail.textContent = `Signed in as: ${user.email || 'Unknown account'}`;
+                showView('denied');
+                return;
+            }
+            els.adminEmailLabel.textContent = `Signed in as ${user.email}`;
+            showView('dashboard');
+            await loadLiveProducts();
+        });
+
+        // Form events
+        els.name.addEventListener('input', () => {
+            if (!editingId && !slugManuallyEdited) {
+                els.id.value = slugify(els.name.value);
+            }
+            updatePreview();
+        });
+        els.id.addEventListener('input', () => {
+            slugManuallyEdited = true;
+            els.id.value = els.id.value.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+        });
+        els.category.addEventListener('change', () => {
+            const def = DEFAULT_TAGS[els.category.value];
+            if (def && (!els.tag.value.trim() || Object.values(DEFAULT_TAGS).includes(els.tag.value.trim()))) {
+                els.tag.value = def;
+            }
+            updatePreview();
+        });
+        els.tag.addEventListener('input', updatePreview);
+        els.highlight.addEventListener('input', updatePreview);
+        els.prodImgUrl.addEventListener('input', updatePreview);
+        els.bannerUrl.addEventListener('input', updatePreview);
+
+        els.btnAddSpec.addEventListener('click', () => addSpecRow(''));
+        els.btnToggleBulk.addEventListener('click', () => els.bulkBox.classList.toggle('hidden'));
+        els.btnCancelBulk.addEventListener('click', () => els.bulkBox.classList.add('hidden'));
+        els.btnApplyBulk.addEventListener('click', () => {
+            const lines = els.bulkInput.value
+                .split('\n')
+                .map((l) => l.replace(/^[-•*]\s*/, '').trim())
+                .filter(Boolean)
+                .slice(0, 20);
+            if (!lines.length) {
+                showToast('Paste at least one specification line');
+                return;
+            }
+            setSpecRows(lines);
+            els.bulkInput.value = '';
+            els.bulkBox.classList.add('hidden');
+            updatePreview();
+            showToast(`Added ${lines.length} specification lines`);
+        });
+
+        els.prodImgFile.addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            els.prodImgStatus.textContent = 'Compressing image...';
+            try {
+                const dataUrl = await compressImageFile(file, 720);
+                els.prodImgUrl.value = dataUrl;
+                updatePreview();
+                showToast('Product image compressed and ready');
+            } catch (err) {
+                els.prodImgStatus.textContent = err.message || 'Image upload failed';
+                setFeedback('error', err.message || 'Could not process image.');
+            } finally {
+                e.target.value = '';
+            }
+        });
+
+        els.bannerFile.addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            els.bannerStatus.textContent = 'Compressing banner...';
+            try {
+                const dataUrl = await compressImageFile(file, 960);
+                els.bannerUrl.value = dataUrl;
+                updatePreview();
+                showToast('Banner compressed and ready');
+            } catch (err) {
+                els.bannerStatus.textContent = err.message || 'Banner upload failed';
+                setFeedback('error', err.message || 'Could not process banner.');
+            } finally {
+                e.target.value = '';
+            }
+        });
+
+        els.btnClearProdImg.addEventListener('click', () => {
+            els.prodImgUrl.value = '';
+            updatePreview();
+        });
+        els.btnClearBannerImg.addEventListener('click', () => {
+            els.bannerUrl.value = '';
+            updatePreview();
+        });
+        els.btnCancelEdit.addEventListener('click', resetForm);
+        els.btnResetForm.addEventListener('click', resetForm);
+
+        els.form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            setFeedback('', '');
+            if (!isAuthorizedAdmin(currentUser)) {
+                setFeedback('error', 'You are not authorized to save products.');
+                return;
+            }
+
+            const productId = (editingId || els.id.value.trim());
+            const name = els.name.value.trim();
+            const category = els.category.value;
+            const tag = els.tag.value.trim();
+            const highlight = els.highlight.value.trim();
+            const specs = getSpecValues().map((s) => s.slice(0, 260));
+            const imageUrl = els.prodImgUrl.value.trim();
+            const bannerUrl = els.bannerUrl.value.trim();
+
+            if (!name || name.length > 120) {
+                setFeedback('error', 'Please enter a product name (1–120 characters).');
+                return;
+            }
+            if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(productId)) {
+                setFeedback('error', 'URL Slug / ID must start with a letter or number and contain only letters, numbers, hyphens, or underscores (max 64 chars).');
+                return;
+            }
+            if (!tag || tag.length > 32) {
+                setFeedback('error', 'Please enter a card tag pill (1–32 characters).');
+                return;
+            }
+            if (!highlight || highlight.length > 140) {
+                setFeedback('error', 'Please enter a short highlight line (1–140 characters).');
+                return;
+            }
+            if (specs.length < 1 || specs.length > 20) {
+                setFeedback('error', 'Please add between 1 and 20 specification bullets.');
+                return;
+            }
+            if (!isSafeImageUrl(imageUrl) || imageUrl.length > 350000) {
+                setFeedback('error', 'Please upload a product image or provide a valid https:// or images/... URL (max 350 KB encoded).');
+                return;
+            }
+            if (bannerUrl && (!isSafeImageUrl(bannerUrl) || bannerUrl.length > 350000)) {
+                setFeedback('error', 'Optional banner must be a valid https:// or images/... URL (max 350 KB encoded).');
+                return;
+            }
+
+            els.btnSave.disabled = true;
+            els.btnSave.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+            const docRef = doc(db, 'products', productId);
+            const path = `products/${productId}`;
+            try {
+                let successMsg = '';
+                if (editingId) {
+                    await updateDoc(docRef, {
+                        name,
+                        category,
+                        tag,
+                        highlight,
+                        specs,
+                        imageUrl,
+                        bannerUrl,
+                        updatedAt: serverTimestamp()
+                    });
+                    successMsg = `Updated "${name}" on the live storefront.`;
+                    showToast(`Updated "${name}"`);
+                } else {
+                    if (liveItems.some((item) => item.id === productId)) {
+                        setFeedback('error', `A product with slug "${productId}" already exists. Edit it below or choose a different slug.`);
+                        return;
+                    }
+                    await setDoc(docRef, {
+                        name,
+                        category,
+                        tag,
+                        highlight,
+                        specs,
+                        imageUrl,
+                        bannerUrl,
+                        createdBy: currentUser.uid,
+                        createdAt: serverTimestamp(),
+                        updatedAt: serverTimestamp()
+                    });
+                    successMsg = `Added "${name}"! It is now live on products.html.`;
+                    showToast(`Added "${name}"`);
+                }
+                resetForm();
+                setFeedback('success', successMsg);
+                await loadLiveProducts();
+            } catch (err) {
+                setFeedback('error', `Save failed: ${err && err.message ? err.message : 'Unknown error'}`);
+                handleFirestoreError(err, editingId ? OperationType.UPDATE : OperationType.CREATE, path);
+            } finally {
+                els.btnSave.disabled = false;
+                els.btnSave.innerHTML = editingId
+                    ? '<i class="fa-solid fa-check"></i> Update Product'
+                    : '<i class="fa-solid fa-floppy-disk"></i> Save Product';
+            }
+        });
+
+        // Init default form
+        els.tag.value = DEFAULT_TAGS.outdoor;
+        setSpecRows(['', '', '']);
+        updatePreview();
+    </script>
+    <script src="/pwa.js" defer></script>
+</body>
+</html>

@@ -1,9 +1,10 @@
-const CACHE_NAME = 'kr-it-pwa-v6';
+const CACHE_NAME = 'kr-it-pwa-v7';
 
 const APP_SHELL = [
     '/',
     '/index.html',
     '/products.html',
+    '/product.html',
     '/services.html',
     '/about_us.html',
     '/contactus.html',

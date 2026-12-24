@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Public CCTV camera or NVR product managed exclusively by the verified KR IT SOLUTIONS admin.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Product display title",
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "description": "Catalog filter category",
+          "pattern": "^(solar-4g|indoor|outdoor|ai|ptz|nvr)$"
+        },
+        "tag": {
+          "type": "string",
+          "description": "Short pill label displayed on product card",
+          "maxLength": 32
+        },
+        "highlight": {
+          "type": "string",
+          "description": "Single-line spec summary shown below product title",
+          "maxLength": 140
+        },
+        "specs": {
+          "type": "array",
+          "description": "Specification bullet points shown in hover popup and detail page"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Product image URL, relative images/ path, or compressed base64 data URI",
+          "maxLength": 350000
+        },
+        "bannerUrl": {
+          "type": "string",
+          "description": "Optional overview banner image URL or compressed base64 data URI",
+          "maxLength": 350000
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "Admin Firebase Auth UID that created the product (immutable)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Firestore server timestamp when the product was created (immutable)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Firestore server timestamp when the product was last updated"
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "tag",
+        "highlight",
+        "specs",
+        "imageUrl",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Public product catalog managed only by the bootstrapped KR IT SOLUTIONS admin account."
+    }
+  }
+}

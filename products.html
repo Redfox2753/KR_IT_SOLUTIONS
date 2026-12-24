@@ -956,7 +956,7 @@
             </div>
             <div class="footer-bottom">
                 <span>&copy; 2026 KR IT SOLUTIONS. All rights reserved.<sub style="display:block;font-size:0.75rem;line-height:1.4;vertical-align:baseline;margin-top:2px;color:#6e645c;">made by Kiran Patange</sub></span>
-                <span>Safety &bull; Trust &bull; Technology</span>
+                <span>Safety &bull; Trust &bull; Technology &nbsp;|&nbsp; <a href="admin.html" style="color:#6e645c;text-decoration:none;font-weight:500;">Admin</a></span>
             </div>
         </div>
     </footer>
@@ -1272,6 +1272,7 @@
             }
         ];
 
+        let ALL_PRODUCTS = [...PRODUCTS];
         let toastTimer = null;
 
         function showToast(productName) {
@@ -1302,13 +1303,20 @@
             }
         }
 
+        function updateAllChipCount() {
+            const allChip = document.querySelector('.filter-chip[data-category="all"]');
+            if (allChip) {
+                allChip.textContent = `All (${ALL_PRODUCTS.length})`;
+            }
+        }
+
         function renderProducts(activeCategory, searchTerm) {
             const grid = document.getElementById('products-grid');
             const countEl = document.getElementById('result-count');
             if (!grid) return;
 
             const q = searchTerm.trim().toLowerCase();
-            const filtered = PRODUCTS.filter((p) => {
+            const filtered = ALL_PRODUCTS.filter((p) => {
                 const matchesCat = activeCategory === 'all' || p.category === activeCategory;
                 if (!matchesCat) return false;
                 if (!q) return true;
@@ -1347,7 +1355,7 @@
                 const img = document.createElement('img');
                 img.className = 'product-img';
                 img.src = p.img;
-                img.alt = p.alt;
+                img.alt = p.alt || p.name;
                 img.loading = 'lazy';
 
                 const overlay = document.createElement('div');
@@ -1435,6 +1443,16 @@
             const searchInput = document.getElementById('product-search');
             const chips = document.querySelectorAll('.filter-chip');
 
+            window.krMergeLiveProducts = function (liveItems) {
+                if (!Array.isArray(liveItems) || liveItems.length === 0) return;
+                const liveNames = new Set(liveItems.map((p) => String(p.name || '').trim().toLowerCase()));
+                const staticRemaining = PRODUCTS.filter((p) => !liveNames.has(String(p.name || '').trim().toLowerCase()));
+                ALL_PRODUCTS = [...liveItems, ...staticRemaining];
+                updateAllChipCount();
+                renderProducts(activeCategory, searchInput ? searchInput.value : '');
+            };
+
+            updateAllChipCount();
             renderProducts(activeCategory, '');
 
             chips.forEach((chip) => {
@@ -1452,6 +1470,23 @@
                 });
             }
         });
+    </script>
+    <script type="module">
+        import { fetchLiveProducts } from './firebase-client.js';
+
+        fetchLiveProducts().then((liveItems) => {
+            if (!Array.isArray(liveItems) || liveItems.length === 0) return;
+            const apply = () => {
+                if (typeof window.krMergeLiveProducts === 'function') {
+                    window.krMergeLiveProducts(liveItems);
+                }
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', apply, { once: true });
+            } else {
+                apply();
+            }
+        }).catch(() => {});
     </script>
     <script src="/pwa.js" defer></script>
 </body>
