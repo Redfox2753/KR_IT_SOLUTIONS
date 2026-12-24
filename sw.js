@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kr-it-pwa-v5';
+const CACHE_NAME = 'kr-it-pwa-v6';
 
 const APP_SHELL = [
     '/',

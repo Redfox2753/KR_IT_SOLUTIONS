@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /offline.html
+Disallow: /cart.html
+
+Sitemap: https://kritsolutions.vercel.app/sitemap.xml
