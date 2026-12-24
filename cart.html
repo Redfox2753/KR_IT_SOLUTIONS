@@ -241,15 +241,25 @@
                     </div>
 
                     <!-- Cart Footer / Enquiry Action -->
-                    <div id="cart-footer" class="card-footer bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
-                        <span class="fw-bold">Total Items: <span id="total-count" class="text-primary">0</span></span>
-                        <div class="d-flex flex-wrap gap-2">
-                            <a href="tel:+917019163991" class="btn btn-outline-dark px-3">
-                                <i class="fa-solid fa-phone me-1"></i> Call Now
-                            </a>
-                            <button class="btn btn-brand px-4" onclick="sendWhatsAppEnquiry()">
-                                <i class="fa-brands fa-whatsapp me-2"></i>Request Quote on WhatsApp
-                            </button>
+                    <div id="cart-footer" class="card-footer bg-white py-3 d-flex flex-column gap-3">
+                        <div class="row g-2">
+                            <div class="col-sm-6">
+                                <input id="cart-cust-name" type="text" maxlength="100" class="form-control form-control-sm" placeholder="Your name (optional, to save quote)" aria-label="Your name (optional)">
+                            </div>
+                            <div class="col-sm-6">
+                                <input id="cart-cust-phone" type="tel" maxlength="24" class="form-control form-control-sm" placeholder="Phone / WhatsApp (optional)" aria-label="Your phone number (optional)">
+                            </div>
+                        </div>
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <span class="fw-bold">Total Items: <span id="total-count" class="text-primary">0</span></span>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="tel:+917019163991" class="btn btn-outline-dark px-3">
+                                    <i class="fa-solid fa-phone me-1"></i> Call Now
+                                </a>
+                                <button class="btn btn-brand px-4" onclick="sendWhatsAppEnquiry()">
+                                    <i class="fa-brands fa-whatsapp me-2"></i>Request Quote on WhatsApp
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -376,15 +386,41 @@
             });
 
             let message = "Hello KR IT Solutions, I would like a quote for the following CCTV products:%0A%0A";
+            const plainLines = [];
             Object.keys(itemCounts).forEach((name, idx) => {
                 message += `${idx + 1}. ${name} (Qty: ${itemCounts[name]})%0A`;
+                plainLines.push(`${idx + 1}. ${name} (Qty: ${itemCounts[name]})`);
             });
+
+            const nameInput = document.getElementById('cart-cust-name');
+            const phoneInput = document.getElementById('cart-cust-phone');
+            const custName = nameInput ? nameInput.value.trim() : '';
+            const custPhone = phoneInput ? phoneInput.value.trim() : '';
+
+            if (custName) message += `%0AName: ${encodeURIComponent(custName)}`;
+            if (custPhone) message += `%0APhone: ${encodeURIComponent(custPhone)}`;
+
+            if (custName && custPhone.length >= 6 && typeof window.krSaveCartInquiry === 'function') {
+                window.krSaveCartInquiry({
+                    source: 'cart',
+                    name: custName,
+                    phone: custPhone,
+                    subject: `Cart Quote (${cart.length} item${cart.length === 1 ? '' : 's'})`,
+                    message: plainLines.join('\n')
+                });
+            }
 
             const phoneNumber = "917019163991";
             window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
         }
 
         document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+    <script type="module">
+        import { submitInquiry } from './firebase-client.js';
+        window.krSaveCartInquiry = (payload) => {
+            submitInquiry(payload).catch(() => {});
+        };
     </script>
 
     <script src="/pwa.js" defer></script>

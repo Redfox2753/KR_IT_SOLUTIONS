@@ -640,19 +640,19 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="full-name">Full Name *</label>
-                            <input type="text" id="full-name" name="fullName" placeholder="Enter your name" required>
+                            <input type="text" id="full-name" name="fullName" maxlength="100" placeholder="Enter your name" required>
                         </div>
 
                         <div class="form-group">
                             <label for="phone">Phone / WhatsApp Number *</label>
-                            <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required>
+                            <input type="tel" id="phone" name="phone" maxlength="24" minlength="6" placeholder="+91 XXXXX XXXXX" required>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
                             <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email" placeholder="you@example.com">
+                            <input type="email" id="email" name="email" maxlength="120" placeholder="you@example.com">
                         </div>
 
                         <div class="form-group">
@@ -669,7 +669,7 @@
 
                     <div class="form-group">
                         <label for="message">Message / Site Details *</label>
-                        <textarea id="message" name="message" placeholder="Tell us about your property type (home, shop, office, warehouse), number of cameras needed, or any questions..." required></textarea>
+                        <textarea id="message" name="message" maxlength="2000" placeholder="Tell us about your property type (home, shop, office, warehouse), number of cameras needed, or any questions..." required></textarea>
                     </div>
 
                     <button type="submit" class="btn-submit">
@@ -790,9 +790,26 @@
                 statusLinks.appendChild(mailBtn);
                 banner.style.display = 'block';
 
+                if (typeof window.krSaveContactInquiry === 'function') {
+                    window.krSaveContactInquiry({
+                        source: 'contact',
+                        name,
+                        phone,
+                        email,
+                        subject: service,
+                        message
+                    });
+                }
+
                 window.open(waUrl, '_blank', 'noopener,noreferrer');
             });
         });
+    </script>
+    <script type="module">
+        import { submitInquiry } from './firebase-client.js';
+        window.krSaveContactInquiry = (payload) => {
+            submitInquiry(payload).catch(() => {});
+        };
     </script>
     <script src="/pwa.js" defer></script>
 </body>

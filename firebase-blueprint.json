@@ -39,6 +39,19 @@
           "description": "Optional overview banner image URL or compressed base64 data URI",
           "maxLength": 350000
         },
+        "inStock": {
+          "type": "boolean",
+          "description": "Whether the product is currently in stock (defaults to true)"
+        },
+        "priceLabel": {
+          "type": "string",
+          "description": "Optional starting price or label (e.g. '₹2,499 onwards'); empty means Call for Price",
+          "maxLength": 40
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "If true, hides the product (and any matching built-in static item) from products.html"
+        },
         "createdBy": {
           "type": "string",
           "description": "Admin Firebase Auth UID that created the product (immutable)"
@@ -63,12 +76,80 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer quote or contact inquiry submitted from contactus.html or cart.html. Readable and manageable only by the verified admin.",
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "Form origin ('contact' or 'cart')",
+          "pattern": "^(contact|cart)$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Customer full name",
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer phone or WhatsApp number",
+          "maxLength": 24
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional customer email address",
+          "maxLength": 120
+        },
+        "subject": {
+          "type": "string",
+          "description": "Inquiry type or subject",
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "description": "Inquiry details or cart item breakdown",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "description": "Admin workflow status",
+          "pattern": "^(new|called|quoted|done)$"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional internal admin follow-up notes",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Firestore server timestamp when inquiry was created (immutable)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Firestore server timestamp when inquiry was last updated"
+        }
+      },
+      "required": [
+        "source",
+        "name",
+        "phone",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
     "/products/{productId}": {
       "schema": "Product",
       "description": "Public product catalog managed only by the bootstrapped KR IT SOLUTIONS admin account."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Customer leads and quote requests; public create with strict validation, admin-only read/update/delete."
     }
   }
 }

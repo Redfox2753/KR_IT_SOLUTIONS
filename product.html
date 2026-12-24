@@ -491,6 +491,21 @@
             hl.className = 'detail-highlight';
             hl.textContent = p.highlight;
 
+            const extraMeta = document.createElement('div');
+            extraMeta.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 10px;';
+            if (p.priceLabel) {
+                const pr = document.createElement('span');
+                pr.style.cssText = 'font-size:1rem;font-weight:700;color:#8f6514;';
+                pr.textContent = p.priceLabel;
+                extraMeta.appendChild(pr);
+            }
+            if (p.inStock === false) {
+                const oos = document.createElement('span');
+                oos.style.cssText = 'background:#8c1d18;color:#fff;font-size:0.74rem;font-weight:700;text-transform:uppercase;padding:3px 10px;border-radius:999px;';
+                oos.textContent = 'Out of Stock — Enquire for Availability';
+                extraMeta.appendChild(oos);
+            }
+
             const sh = document.createElement('h2');
             sh.className = 'spec-heading';
             sh.textContent = 'Key Specifications';
@@ -529,7 +544,9 @@
             callLink.innerHTML = '<i class="fa-solid fa-phone"></i> Call Now';
 
             actions.append(cartBtn, waLink, callLink);
-            info.append(tag, h1, hl, sh, ul, actions);
+            info.append(tag, h1, hl);
+            if (extraMeta.children.length > 0) info.append(extraMeta);
+            info.append(sh, ul, actions);
             article.append(media, info);
             mount.appendChild(article);
 
@@ -553,7 +570,7 @@
             const id = params.get('id') || '';
             try {
                 const product = await fetchLiveProductById(id);
-                if (!product) {
+                if (!product || product.hidden === true) {
                     renderNotFound();
                 } else {
                     renderProduct(product);

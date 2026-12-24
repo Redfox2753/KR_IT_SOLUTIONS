@@ -1103,6 +1103,25 @@
                 padding: 14px;
             }
         }
+        .card-price {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #8f6514;
+            margin: -6px 0 10px 0;
+        }
+        .stock-pill-oos {
+            display: inline-block;
+            background: #8c1d18;
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin: 0 0 8px 0;
+            align-self: flex-start;
+        }
     </style>
     <!-- PWA -->
     <link rel="manifest" href="/manifest.json">
@@ -1943,6 +1962,18 @@
 
                 body.appendChild(title);
                 body.appendChild(highlight);
+                if (p.priceLabel) {
+                    const priceEl = document.createElement('div');
+                    priceEl.className = 'card-price';
+                    priceEl.textContent = p.priceLabel;
+                    body.appendChild(priceEl);
+                }
+                if (p.inStock === false) {
+                    const oosEl = document.createElement('span');
+                    oosEl.className = 'stock-pill-oos';
+                    oosEl.textContent = 'Out of Stock';
+                    body.appendChild(oosEl);
+                }
                 body.appendChild(toggle);
                 body.appendChild(actions);
 
@@ -1961,9 +1992,15 @@
 
             window.krMergeLiveProducts = function (liveItems) {
                 if (!Array.isArray(liveItems) || liveItems.length === 0) return;
+                const slugifyName = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64);
                 const liveNames = new Set(liveItems.map((p) => String(p.name || '').trim().toLowerCase()));
-                const staticRemaining = PRODUCTS.filter((p) => !liveNames.has(String(p.name || '').trim().toLowerCase()));
-                ALL_PRODUCTS = [...liveItems, ...staticRemaining];
+                const liveIds = new Set(liveItems.map((p) => String(p.id || '').trim().toLowerCase()));
+                const staticRemaining = PRODUCTS.filter((p) => {
+                    const nm = String(p.name || '').trim().toLowerCase();
+                    return !liveNames.has(nm) && !liveIds.has(slugifyName(p.name));
+                });
+                const visibleLive = liveItems.filter((p) => p.hidden !== true);
+                ALL_PRODUCTS = [...visibleLive, ...staticRemaining];
                 updateAllChipCount();
                 updateCompareBar();
                 renderProducts(activeCategory, searchInput ? searchInput.value : '');

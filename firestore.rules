@@ -6,18 +6,38 @@ rules_version = '2';
 //   - category: string (required, enum: 'solar-4g', 'indoor', 'outdoor', 'ai', 'ptz', 'nvr')
 //   - tag: string (required, 1..32 chars)
 //   - highlight: string (required, 1..140 chars)
-//   - specs: list of strings (required, 1..20 items)
+//   - specs: list of strings (required, 1..20 items, each 1..260 chars)
 //   - imageUrl: string (required, https://..., images/..., or data:image/(webp|jpeg|png);base64,..., <= 350000 chars)
 //   - bannerUrl: string (optional, empty string or valid image src, <= 350000 chars)
+//   - inStock: bool (optional, default true in app)
+//   - priceLabel: string (optional, 0..40 chars)
+//   - hidden: bool (optional, default false in app)
 //   - createdBy: string (required, immutable, == request.auth.uid on create)
+//   - createdAt: timestamp (required, immutable, == request.time on create)
+//   - updatedAt: timestamp (required, == request.time on create/update)
+//
+// Collection: inquiries (customer leads / quote requests from contactus.html & cart.html)
+//   - source: string (required, immutable, enum: 'contact', 'cart')
+//   - name: string (required, immutable, 1..100 chars)
+//   - phone: string (required, immutable, 6..24 chars)
+//   - email: string (optional, immutable, 0..120 chars)
+//   - subject: string (optional, immutable, 0..120 chars)
+//   - message: string (required, immutable, 1..2000 chars)
+//   - status: string (required, 'new' on create; admin enum: 'new', 'called', 'quoted', 'done')
+//   - notes: string (optional, admin only on update, 0..1000 chars)
 //   - createdAt: timestamp (required, immutable, == request.time on create)
 //   - updatedAt: timestamp (required, == request.time on create/update)
 //
 // Access Matrix:
 // Collection: products
-//   - get, list: public (intentionally public storefront catalog requested by user; contains zero PII)
-//   - create: admin only (single bootstrapped verified email) + valid schema + createdBy == request.auth.uid
-//   - update: admin only + valid schema + createdBy and createdAt unchanged
+//   - get, list: public (intentionally public storefront catalog; contains zero PII)
+//   - create: admin only (single bootstrapped verified Google email) + valid schema + createdBy == request.auth.uid + request.time
+//   - update: admin only + valid schema + createdBy and createdAt unchanged + request.time
+//   - delete: admin only
+// Collection: inquiries
+//   - get, list: admin only (contains customer name/phone/email PII — strictly locked)
+//   - create: public (anonymous storefront lead submission) + strict schema + status == 'new' + no notes + request.time
+//   - update: admin only + valid status/notes + immutable customer fields + request.time
 //   - delete: admin only
 // All other paths: denied by default.
 
@@ -50,12 +70,16 @@ service cloud.firestore {
       return val is string && val.size() >= 1 && val.size() <= maxLen;
     }
 
+    function isValidOptionalString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
     function isValidImageSrc(val) {
       return val is string
         && val.size() >= 1
         && val.size() <= 350000
         && (
-          val.matches('^https://[^\\s/]+.*')
+          val.matches('^https://[^\\s/]+\\S*$')
           || val.matches('^images/[a-zA-Z0-9._ %()-]+$')
           || val.matches('^data:image/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$')
         );
@@ -107,13 +131,14 @@ service cloud.firestore {
     }
 
     function isValidProduct(data) {
-      return hasRequiredFields([
+      return data.keys().hasAll([
           'name', 'category', 'tag', 'highlight', 'specs',
           'imageUrl', 'createdBy', 'createdAt', 'updatedAt'
         ])
-        && hasOnlyAllowedFields([
+        && data.keys().hasOnly([
           'name', 'category', 'tag', 'highlight', 'specs',
-          'imageUrl', 'bannerUrl', 'createdBy', 'createdAt', 'updatedAt'
+          'imageUrl', 'bannerUrl', 'inStock', 'priceLabel', 'hidden',
+          'createdBy', 'createdAt', 'updatedAt'
         ])
         && isValidNonEmptyString(data.name, 120)
         && isValidCategory(data.category)
@@ -122,7 +147,32 @@ service cloud.firestore {
         && isValidSpecs(data.specs)
         && isValidImageSrc(data.imageUrl)
         && (!('bannerUrl' in data) || isValidOptionalImageSrc(data.bannerUrl))
+        && (!('inStock' in data) || data.inStock is bool)
+        && (!('priceLabel' in data) || isValidOptionalString(data.priceLabel, 40))
+        && (!('hidden' in data) || data.hidden is bool)
         && isValidNonEmptyString(data.createdBy, 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInquiryStatus(status) {
+      return status is string
+        && (status == 'new'
+          || status == 'called'
+          || status == 'quoted'
+          || status == 'done');
+    }
+
+    function isValidInquiryBase(data) {
+      return data.source is string
+        && (data.source == 'contact' || data.source == 'cart')
+        && isValidNonEmptyString(data.name, 100)
+        && data.phone is string
+        && data.phone.size() >= 6
+        && data.phone.size() <= 24
+        && (!('email' in data) || isValidOptionalString(data.email, 120))
+        && (!('subject' in data) || isValidOptionalString(data.subject, 120))
+        && isValidNonEmptyString(data.message, 2000)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -140,6 +190,29 @@ service cloud.firestore {
       allow update: if isAdmin()
         && isValidProduct(request.resource.data)
         && areImmutableFieldsUnchanged(['createdBy', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if isAdmin();
+    }
+
+    match /inquiries/{inquiryId} {
+      allow get, list: if isAdmin();
+
+      allow create: if inquiryId.matches('^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$')
+        && hasRequiredFields(['source', 'name', 'phone', 'message', 'status', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(['source', 'name', 'phone', 'email', 'subject', 'message', 'status', 'createdAt', 'updatedAt'])
+        && isValidInquiryBase(request.resource.data)
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && hasRequiredFields(['source', 'name', 'phone', 'message', 'status', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(['source', 'name', 'phone', 'email', 'subject', 'message', 'status', 'notes', 'createdAt', 'updatedAt'])
+        && isValidInquiryBase(request.resource.data)
+        && isValidInquiryStatus(request.resource.data.status)
+        && (!('notes' in request.resource.data) || isValidOptionalString(request.resource.data.notes, 1000))
+        && areImmutableFieldsUnchanged(['source', 'name', 'phone', 'email', 'subject', 'message', 'createdAt'])
         && request.resource.data.updatedAt == request.time;
 
       allow delete: if isAdmin();

@@ -4,10 +4,12 @@ import {
     getFirestore,
     collection,
     doc,
+    addDoc,
     getDoc,
     getDocs,
     query,
-    orderBy
+    orderBy,
+    serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 export const firebaseConfig = {
@@ -38,11 +40,11 @@ export const OperationType = Object.freeze({
 });
 
 export function isAuthorizedAdmin(user) {
-    return Boolean(
-        user
-        && user.email === ADMIN_EMAIL
-        && user.emailVerified === true
-    );
+    if (!user || user.email !== ADMIN_EMAIL || user.emailVerified !== true) {
+        return false;
+    }
+    return Array.isArray(user.providerData)
+        && user.providerData.some((p) => p && p.providerId === 'google.com');
 }
 
 export function handleFirestoreError(error, operationType, path) {
@@ -72,7 +74,7 @@ export function handleFirestoreError(error, operationType, path) {
 export function isSafeImageUrl(url) {
     if (typeof url !== 'string' || !url.trim()) return false;
     const s = url.trim();
-    return /^https:\/\/[^\s/]+/.test(s)
+    return /^https:\/\/[^\s/]+\S*$/.test(s)
         || /^images\/[a-zA-Z0-9._ %()-]+$/.test(s)
         || /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(s);
 }
@@ -96,6 +98,9 @@ export async function fetchLiveProducts() {
                 url: `product.html?id=${encodeURIComponent(docSnap.id)}`,
                 highlight: d.highlight || '',
                 specs: Array.isArray(d.specs) ? d.specs.filter((s) => typeof s === 'string' && s.trim()) : [],
+                inStock: typeof d.inStock === 'boolean' ? d.inStock : true,
+                priceLabel: typeof d.priceLabel === 'string' ? d.priceLabel.trim() : '',
+                hidden: d.hidden === true,
                 createdAt: d.createdAt || null,
                 updatedAt: d.updatedAt || null,
                 isLive: true
@@ -126,9 +131,43 @@ export async function fetchLiveProductById(productId) {
             img: d.imageUrl,
             bannerUrl: isSafeImageUrl(d.bannerUrl) ? d.bannerUrl : '',
             highlight: d.highlight || '',
-            specs: Array.isArray(d.specs) ? d.specs.filter((s) => typeof s === 'string' && s.trim()) : []
+            specs: Array.isArray(d.specs) ? d.specs.filter((s) => typeof s === 'string' && s.trim()) : [],
+            inStock: typeof d.inStock === 'boolean' ? d.inStock : true,
+            priceLabel: typeof d.priceLabel === 'string' ? d.priceLabel.trim() : '',
+            hidden: d.hidden === true
         };
     } catch (err) {
         handleFirestoreError(err, OperationType.GET, path);
+    }
+}
+
+export async function submitInquiry({ source, name, phone, email = '', subject = '', message }) {
+    const cleanSource = source === 'cart' ? 'cart' : 'contact';
+    const cleanName = String(name || '').trim().slice(0, 100);
+    const cleanPhone = String(phone || '').trim().slice(0, 24);
+    const cleanEmail = String(email || '').trim().slice(0, 120);
+    const cleanSubject = String(subject || '').trim().slice(0, 120);
+    const cleanMessage = String(message || '').trim().slice(0, 2000);
+
+    if (!cleanName || cleanPhone.length < 6 || !cleanMessage) {
+        return false;
+    }
+
+    try {
+        await addDoc(collection(db, 'inquiries'), {
+            source: cleanSource,
+            name: cleanName,
+            phone: cleanPhone,
+            email: cleanEmail,
+            subject: cleanSubject,
+            message: cleanMessage,
+            status: 'new',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+        });
+        return true;
+    } catch (err) {
+        console.warn('Could not save inquiry to inbox:', err && err.message ? err.message : err);
+        return false;
     }
 }

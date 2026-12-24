@@ -768,6 +768,234 @@
             .dash-header-actions .btn-outline,
             .dash-header-actions .btn-gold { flex: 1; }
         }
+        /* Dashboard Tabs */
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .admin-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 1.5px solid #e6dfd5;
+            background: #ffffff;
+            color: #1a110b;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(26, 17, 11, 0.04);
+            transition: all 0.18s ease;
+        }
+        .admin-tab:hover {
+            border-color: #8f6514;
+            color: #8f6514;
+        }
+        .admin-tab.active {
+            background: #1a110b;
+            border-color: #1a110b;
+            color: #dfb15b;
+        }
+        .tab-count {
+            background: #dfb15b;
+            color: #1a110b;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 1px 8px;
+            border-radius: 999px;
+        }
+        .admin-tab.active .tab-count.alert {
+            background: #a61b1b;
+            color: #ffffff;
+        }
+        .tab-count.alert {
+            background: #a61b1b;
+            color: #ffffff;
+        }
+
+        /* Stock / Price / Visibility */
+        .toggle-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #faf7f2;
+            border: 1.5px solid #e6dfd5;
+            border-radius: 10px;
+            padding: 10px 13px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: #1a110b;
+        }
+        .toggle-box input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #8f6514;
+            cursor: pointer;
+        }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 4px;
+        }
+        .mini-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid #e6dfd5;
+            background: #ffffff;
+            color: #4a423b;
+        }
+        .mini-badge.in-stock { background: #f0f8f2; border-color: #b9dfc2; color: #1f5c30; }
+        .mini-badge.out-stock { background: #fdf2f2; border-color: #f5c2c2; color: #8c1d18; }
+        .mini-badge.hidden-item { background: #f2ece3; border-color: #d6cab8; color: #5c534c; }
+        .mini-badge.price { background: #fdf6e7; border-color: #e6cfa0; color: #8f6514; }
+        .mini-badge.synced { background: #eef4fc; border-color: #bdd4f2; color: #1c4e8a; }
+        .preview-price {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #8f6514;
+            margin: -6px 0 10px;
+        }
+        .preview-oos {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 4;
+            background: #8c1d18;
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+
+        /* Quote Inbox */
+        .inbox-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .inbox-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .inbox-filter {
+            border: 1px solid #e6dfd5;
+            background: #faf7f2;
+            color: #1a110b;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 6px 13px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .inbox-filter.active {
+            background: #1a110b;
+            border-color: #1a110b;
+            color: #dfb15b;
+            font-weight: 600;
+        }
+        .inbox-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .inbox-card {
+            background: #faf7f2;
+            border: 1px solid #e6dfd5;
+            border-left: 4px solid #8f6514;
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .inbox-card.status-new { border-left-color: #a61b1b; background: #fffdfb; }
+        .inbox-card.status-called { border-left-color: #1c4e8a; }
+        .inbox-card.status-quoted { border-left-color: #8f6514; }
+        .inbox-card.status-done { border-left-color: #1f5c30; opacity: 0.88; }
+        .inbox-card-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .inbox-name {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a110b;
+        }
+        .inbox-meta {
+            font-size: 0.8rem;
+            color: #5c534c;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 2px;
+        }
+        .inbox-meta a {
+            color: #8f6514;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .inbox-meta a:hover { text-decoration: underline; }
+        .inbox-message {
+            background: #ffffff;
+            border: 1px solid #efe9df;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.88rem;
+            color: #2b2623;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        .inbox-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #e6dfd5;
+        }
+        .inbox-note-input {
+            flex: 1;
+            min-width: 200px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.84rem;
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1.5px solid #e6dfd5;
+            background: #ffffff;
+        }
+        .inbox-status-select {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1.5px solid #e6dfd5;
+            background: #ffffff;
+            color: #1a110b;
+        }
     </style>
 </head>
 <body>
@@ -843,6 +1071,18 @@
                 </div>
             </div>
 
+            <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+                <button id="tab-btn-products" type="button" class="admin-tab active" role="tab" aria-selected="true" data-tab="products">
+                    <i class="fa-solid fa-boxes-stacked"></i> Products
+                    <span id="tab-products-count" class="tab-count">0</span>
+                </button>
+                <button id="tab-btn-inbox" type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="inbox">
+                    <i class="fa-solid fa-inbox"></i> Quote Inbox
+                    <span id="tab-inbox-count" class="tab-count alert">0</span>
+                </button>
+            </div>
+
+            <div id="tab-products" role="tabpanel">
             <div class="editor-layout">
                 <!-- Add / Edit Form -->
                 <div class="panel-card">
@@ -884,6 +1124,28 @@
                                     <span class="field-hint">max 32 chars</span>
                                 </label>
                                 <input id="prod-tag" class="input" type="text" maxlength="32" required placeholder="Bullet">
+                            </div>
+
+                            <div class="field">
+                                <label for="prod-price">
+                                    <span>Price Label (Optional)</span>
+                                    <span class="field-hint">leave blank for quote</span>
+                                </label>
+                                <input id="prod-price" class="input" type="text" maxlength="40" placeholder="e.g. Call for Price or Starting ₹2,499">
+                            </div>
+
+                            <div class="field">
+                                <label><span>Availability &amp; Visibility</span></label>
+                                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                                    <label class="toggle-box" style="flex:1;min-width:130px;">
+                                        <input id="prod-instock" type="checkbox" checked>
+                                        <span>In Stock</span>
+                                    </label>
+                                    <label class="toggle-box" style="flex:1;min-width:130px;">
+                                        <input id="prod-hidden" type="checkbox">
+                                        <span>Hide on Store</span>
+                                    </label>
+                                </div>
                             </div>
 
                             <div class="field full">
@@ -982,6 +1244,7 @@
                     <article class="product-card">
                         <div class="product-media">
                             <span id="prev-tag" class="product-tag">Bullet</span>
+                            <span id="prev-oos" class="preview-oos hidden">Out of Stock</span>
                             <img id="prev-img" class="product-img" src="images/2-MP-DUAL-LIGHT-HD-BULLET.png" alt="Preview">
                             <div class="quick-specs">
                                 <div class="quick-specs-label"><i class="fa-solid fa-bolt"></i> Quick Specs</div>
@@ -991,6 +1254,7 @@
                         <div class="card-body">
                             <h3 id="prev-title" class="card-title">4MP SMART COLOR BULLET</h3>
                             <p id="prev-highlight" class="card-highlight">4MP Full Color • Built-in Mic • IP67 Weatherproof</p>
+                            <div id="prev-price" class="preview-price hidden"></div>
                             <div class="card-actions">
                                 <span class="preview-btn-details">View Details →</span>
                                 <span class="preview-btn-cart"><i class="fa-solid fa-cart-shopping"></i> Add</span>
@@ -1002,15 +1266,56 @@
             </div>
 
             <!-- Live Products List -->
-            <div class="panel-card">
+            <div class="panel-card" style="margin-bottom:24px;">
                 <div class="section-head">
-                    <h2><i class="fa-solid fa-layer-group"></i> Products Added via Admin</h2>
+                    <h2><i class="fa-solid fa-layer-group"></i> Products Managed in Firestore</h2>
                     <span id="live-count-pill" class="mode-pill">0 Live Items</span>
                 </div>
                 <p style="margin:-8px 0 16px;font-size:0.86rem;color:#5c534c;">
-                    These products are stored in Cloud Firestore and appear automatically at the top of <strong>products.html</strong>. Your original 20 built-in static products remain untouched.
+                    Products here appear on <strong>products.html</strong> and automatically override any built-in static item with the same name/slug (including stock status, price label, or hiding).
                 </p>
                 <div id="live-products-list" class="products-list"></div>
+            </div>
+
+            <!-- Built-In 20 Static Catalog Sync -->
+            <div class="panel-card">
+                <div class="section-head" style="flex-wrap:wrap;">
+                    <h2><i class="fa-solid fa-database"></i> Original 20 Built-In Catalog Items</h2>
+                    <button id="btn-import-all" type="button" class="btn-dark btn-sm">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Import Missing to Firestore
+                    </button>
+                </div>
+                <p style="margin:-8px 0 16px;font-size:0.86rem;color:#5c534c;">
+                    Click <strong>Edit / Override</strong> on any original camera or NVR to customize its specs, image, price label, or stock status from here — or import all missing items at once.
+                </p>
+                <div id="builtin-products-list" class="products-list"></div>
+            </div>
+            </div>
+
+            <!-- Quote Inbox Tab -->
+            <div id="tab-inbox" class="hidden" role="tabpanel">
+                <div class="panel-card">
+                    <div class="section-head" style="flex-wrap:wrap;">
+                        <h2><i class="fa-solid fa-inbox"></i> Customer Quote &amp; Contact Inbox</h2>
+                        <button id="btn-refresh-inbox" type="button" class="btn-outline btn-sm">
+                            <i class="fa-solid fa-rotate"></i> Refresh
+                        </button>
+                    </div>
+                    <p style="margin:-8px 0 16px;font-size:0.86rem;color:#5c534c;">
+                        Leads submitted from <strong>contactus.html</strong> and <strong>cart.html</strong> are saved here privately. Only your verified admin account can view or update them.
+                    </p>
+                    <div class="inbox-toolbar">
+                        <div class="inbox-filters" role="group" aria-label="Filter inquiries by status">
+                            <button type="button" class="inbox-filter active" data-status="all">All</button>
+                            <button type="button" class="inbox-filter" data-status="new">New</button>
+                            <button type="button" class="inbox-filter" data-status="called">Called</button>
+                            <button type="button" class="inbox-filter" data-status="quoted">Quoted</button>
+                            <button type="button" class="inbox-filter" data-status="done">Done</button>
+                        </div>
+                        <span id="inbox-count-pill" class="mode-pill">0 Leads</span>
+                    </div>
+                    <div id="inbox-list" class="inbox-list"></div>
+                </div>
             </div>
         </section>
     </main>
@@ -1067,6 +1372,7 @@
             setDoc,
             updateDoc,
             deleteDoc,
+            writeBatch,
             serverTimestamp,
             query,
             orderBy
@@ -1079,6 +1385,7 @@
             handleFirestoreError,
             isSafeImageUrl
         } from './firebase-client.js';
+        import { BUILTIN_PRODUCTS } from './catalog-data.js';
 
         // Normalize 127.0.0.1 -> localhost so Firebase authorized domain matches
         if (window.location.hostname === '127.0.0.1') {
@@ -1102,7 +1409,10 @@
         let editingId = null;
         let slugManuallyEdited = false;
         let liveItems = [];
+        let inquiries = [];
+        let activeInboxFilter = 'all';
         let pendingDeleteId = null;
+        let pendingDeleteInquiryId = null;
         let toastTimer = null;
 
         const views = {
@@ -1120,6 +1430,12 @@
             btnDeniedSignOut: document.getElementById('btn-denied-signout'),
             btnSignOut: document.getElementById('btn-signout'),
             adminEmailLabel: document.getElementById('admin-email-label'),
+            tabProducts: document.getElementById('tab-products'),
+            tabInbox: document.getElementById('tab-inbox'),
+            tabBtnProducts: document.getElementById('tab-btn-products'),
+            tabBtnInbox: document.getElementById('tab-btn-inbox'),
+            tabProductsCount: document.getElementById('tab-products-count'),
+            tabInboxCount: document.getElementById('tab-inbox-count'),
             form: document.getElementById('product-form'),
             formHeading: document.getElementById('form-heading'),
             modePill: document.getElementById('form-mode-pill'),
@@ -1127,6 +1443,9 @@
             id: document.getElementById('prod-id'),
             category: document.getElementById('prod-category'),
             tag: document.getElementById('prod-tag'),
+            price: document.getElementById('prod-price'),
+            inStock: document.getElementById('prod-instock'),
+            hidden: document.getElementById('prod-hidden'),
             highlight: document.getElementById('prod-highlight'),
             highlightCount: document.getElementById('highlight-count'),
             specsEditor: document.getElementById('specs-editor'),
@@ -1153,12 +1472,19 @@
             btnResetForm: document.getElementById('btn-reset-form'),
             feedback: document.getElementById('form-feedback'),
             prevTag: document.getElementById('prev-tag'),
+            prevOos: document.getElementById('prev-oos'),
+            prevPrice: document.getElementById('prev-price'),
             prevImg: document.getElementById('prev-img'),
             prevSpecs: document.getElementById('prev-specs'),
             prevTitle: document.getElementById('prev-title'),
             prevHighlight: document.getElementById('prev-highlight'),
             liveList: document.getElementById('live-products-list'),
             liveCountPill: document.getElementById('live-count-pill'),
+            builtinList: document.getElementById('builtin-products-list'),
+            btnImportAll: document.getElementById('btn-import-all'),
+            inboxList: document.getElementById('inbox-list'),
+            inboxCountPill: document.getElementById('inbox-count-pill'),
+            btnRefreshInbox: document.getElementById('btn-refresh-inbox'),
             toast: document.getElementById('admin-toast'),
             toastText: document.getElementById('admin-toast-text')
         };
@@ -1168,6 +1494,19 @@
                 node.classList.toggle('hidden', k !== name);
             });
         }
+
+        function switchTab(tab) {
+            const isProducts = tab === 'products';
+            els.tabProducts.classList.toggle('hidden', !isProducts);
+            els.tabInbox.classList.toggle('hidden', isProducts);
+            els.tabBtnProducts.classList.toggle('active', isProducts);
+            els.tabBtnProducts.setAttribute('aria-selected', String(isProducts));
+            els.tabBtnInbox.classList.toggle('active', !isProducts);
+            els.tabBtnInbox.setAttribute('aria-selected', String(!isProducts));
+        }
+
+        els.tabBtnProducts.addEventListener('click', () => switchTab('products'));
+        els.tabBtnInbox.addEventListener('click', () => switchTab('inbox'));
 
         function showToast(message) {
             els.toastText.textContent = message;
@@ -1192,6 +1531,21 @@
                 .replace(/[^a-z0-9]+/g, '-')
                 .replace(/^-+|-+$/g, '')
                 .slice(0, 64);
+        }
+
+        function formatTimestamp(ts) {
+            if (!ts || typeof ts.toDate !== 'function') return 'Just now';
+            try {
+                return ts.toDate().toLocaleString('en-IN', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            } catch {
+                return 'Recently';
+            }
         }
 
         function getSpecValues() {
@@ -1265,12 +1619,16 @@
             const nameVal = els.name.value.trim() || '4MP SMART COLOR BULLET';
             const tagVal = els.tag.value.trim() || DEFAULT_TAGS[els.category.value] || 'New';
             const hlVal = els.highlight.value.trim() || 'Add a crisp summary line for this product';
+            const priceVal = els.price.value.trim();
             const imgVal = els.prodImgUrl.value.trim();
 
             els.highlightCount.textContent = `${els.highlight.value.length} / 140`;
             els.prevTitle.textContent = nameVal;
             els.prevTag.textContent = tagVal;
             els.prevHighlight.textContent = hlVal;
+            els.prevOos.classList.toggle('hidden', els.inStock.checked);
+            els.prevPrice.classList.toggle('hidden', !priceVal);
+            els.prevPrice.textContent = priceVal;
             els.prevImg.src = isSafeImageUrl(imgVal) ? imgVal : FALLBACK_PREVIEW_IMG;
 
             els.prevSpecs.innerHTML = '';
@@ -1346,6 +1704,9 @@
             els.id.readOnly = false;
             els.category.value = 'outdoor';
             els.tag.value = DEFAULT_TAGS.outdoor;
+            els.price.value = '';
+            els.inStock.checked = true;
+            els.hidden.checked = false;
             setSpecRows(['', '', '']);
             els.formHeading.innerHTML = '<i class="fa-solid fa-circle-plus"></i> Add New Product';
             els.modePill.textContent = 'New Item';
@@ -1357,25 +1718,33 @@
             updatePreview();
         }
 
-        function startEdit(item) {
-            editingId = item.id;
+        function startEdit(item, isOverrideCreate = false) {
+            editingId = isOverrideCreate ? null : item.id;
             slugManuallyEdited = true;
             els.name.value = item.name;
             els.id.value = item.id;
-            els.id.readOnly = true;
+            els.id.readOnly = !isOverrideCreate;
             els.category.value = item.category;
             els.tag.value = item.tag;
+            els.price.value = item.priceLabel || '';
+            els.inStock.checked = item.inStock !== false;
+            els.hidden.checked = item.hidden === true;
             els.highlight.value = item.highlight;
             setSpecRows(item.specs);
             els.prodImgUrl.value = item.imageUrl;
             els.bannerUrl.value = item.bannerUrl || '';
 
-            els.formHeading.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Edit Product';
-            els.modePill.textContent = `Editing: ${item.id}`;
+            els.formHeading.innerHTML = isOverrideCreate
+                ? '<i class="fa-solid fa-pen-to-square"></i> Override Built-In Product'
+                : '<i class="fa-solid fa-pen-to-square"></i> Edit Product';
+            els.modePill.textContent = isOverrideCreate ? `Override: ${item.id}` : `Editing: ${item.id}`;
             els.modePill.classList.add('editing');
-            els.btnSave.innerHTML = '<i class="fa-solid fa-check"></i> Update Product';
+            els.btnSave.innerHTML = isOverrideCreate
+                ? '<i class="fa-solid fa-floppy-disk"></i> Save Override to Firestore'
+                : '<i class="fa-solid fa-check"></i> Update Product';
             els.btnCancelEdit.classList.remove('hidden');
             setFeedback('', '');
+            switchTab('products');
             updatePreview();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -1391,6 +1760,7 @@
                     liveItems.push({ id: docSnap.id, ...d });
                 });
                 renderLiveProducts();
+                renderBuiltinProducts();
             } catch (err) {
                 els.liveList.innerHTML = '<div class="empty-live"><i class="fa-solid fa-triangle-exclamation"></i><p>Unable to load products from Firestore.</p></div>';
                 console.error(err);
@@ -1399,12 +1769,13 @@
 
         function renderLiveProducts() {
             els.liveCountPill.textContent = liveItems.length === 1 ? '1 Live Item' : `${liveItems.length} Live Items`;
+            els.tabProductsCount.textContent = String(liveItems.length);
             els.liveList.innerHTML = '';
 
             if (liveItems.length === 0) {
                 const empty = document.createElement('div');
                 empty.className = 'empty-live';
-                empty.innerHTML = '<i class="fa-solid fa-box-open"></i><p style="margin:6px 0 0;">No products added yet. Use the form above to add your first live product!</p>';
+                empty.innerHTML = '<i class="fa-solid fa-box-open"></i><p style="margin:6px 0 0;">No products saved in Firestore yet. Add a new product above or import the 20 built-in items below!</p>';
                 els.liveList.appendChild(empty);
                 return;
             }
@@ -1437,7 +1808,29 @@
                 const specCount = Array.isArray(item.specs) ? item.specs.length : 0;
                 meta.textContent = `ID: ${item.id} • ${specCount} spec${specCount === 1 ? '' : 's'}`;
 
-                info.append(tag, title, meta);
+                const badges = document.createElement('div');
+                badges.className = 'badge-row';
+
+                const stockBadge = document.createElement('span');
+                stockBadge.className = item.inStock === false ? 'mini-badge out-stock' : 'mini-badge in-stock';
+                stockBadge.textContent = item.inStock === false ? 'Out of Stock' : 'In Stock';
+                badges.appendChild(stockBadge);
+
+                if (item.hidden === true) {
+                    const hid = document.createElement('span');
+                    hid.className = 'mini-badge hidden-item';
+                    hid.textContent = 'Hidden';
+                    badges.appendChild(hid);
+                }
+
+                if (item.priceLabel) {
+                    const pr = document.createElement('span');
+                    pr.className = 'mini-badge price';
+                    pr.textContent = item.priceLabel;
+                    badges.appendChild(pr);
+                }
+
+                info.append(tag, title, meta, badges);
                 top.append(thumb, info);
 
                 const actions = document.createElement('div');
@@ -1447,21 +1840,21 @@
                 editBtn.type = 'button';
                 editBtn.className = 'btn-outline btn-sm';
                 editBtn.innerHTML = '<i class="fa-solid fa-pen"></i> Edit';
-                editBtn.addEventListener('click', () => startEdit(item));
+                editBtn.addEventListener('click', () => startEdit(item, false));
 
                 const viewLink = document.createElement('a');
                 viewLink.className = 'btn-outline btn-sm';
                 viewLink.href = `product.html?id=${encodeURIComponent(item.id)}`;
                 viewLink.target = '_blank';
                 viewLink.rel = 'noopener noreferrer';
-                viewLink.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> View Page';
+                viewLink.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> View';
 
                 const isConfirming = pendingDeleteId === item.id;
                 const delBtn = document.createElement('button');
                 delBtn.type = 'button';
                 delBtn.className = isConfirming ? 'btn-danger confirm' : 'btn-danger';
                 delBtn.innerHTML = isConfirming
-                    ? '<i class="fa-solid fa-trash"></i> Confirm Delete'
+                    ? '<i class="fa-solid fa-trash"></i> Confirm'
                     : '<i class="fa-solid fa-trash-can"></i> Delete';
                 delBtn.addEventListener('click', async () => {
                     if (pendingDeleteId !== item.id) {
@@ -1502,6 +1895,307 @@
                 els.liveList.appendChild(card);
             });
         }
+
+        function findMatchingLive(builtinItem) {
+            const norm = builtinItem.name.trim().toLowerCase();
+            return liveItems.find((lv) => lv.id === builtinItem.id || String(lv.name || '').trim().toLowerCase() === norm) || null;
+        }
+
+        function renderBuiltinProducts() {
+            els.builtinList.innerHTML = '';
+            let missingCount = 0;
+
+            BUILTIN_PRODUCTS.forEach((bp) => {
+                const match = findMatchingLive(bp);
+                if (!match) missingCount++;
+
+                const card = document.createElement('div');
+                card.className = 'live-item';
+
+                const top = document.createElement('div');
+                top.className = 'live-item-top';
+
+                const thumb = document.createElement('img');
+                thumb.className = 'live-item-thumb';
+                thumb.src = bp.imageUrl;
+                thumb.alt = bp.name;
+
+                const info = document.createElement('div');
+                info.className = 'live-item-info';
+
+                const tag = document.createElement('span');
+                tag.className = 'live-item-tag';
+                tag.textContent = bp.tag;
+
+                const title = document.createElement('h3');
+                title.className = 'live-item-title';
+                title.textContent = bp.name;
+
+                const badges = document.createElement('div');
+                badges.className = 'badge-row';
+                const statusBadge = document.createElement('span');
+                statusBadge.className = match ? 'mini-badge synced' : 'mini-badge hidden-item';
+                statusBadge.textContent = match ? 'Synced in Firestore' : 'Static Only';
+                badges.appendChild(statusBadge);
+
+                info.append(tag, title, badges);
+                top.append(thumb, info);
+
+                const actions = document.createElement('div');
+                actions.className = 'live-item-actions';
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-outline btn-sm';
+                btn.innerHTML = match
+                    ? '<i class="fa-solid fa-pen"></i> Edit Live Version'
+                    : '<i class="fa-solid fa-sliders"></i> Edit / Override';
+                btn.addEventListener('click', () => {
+                    if (match) {
+                        startEdit(match, false);
+                    } else {
+                        startEdit(bp, true);
+                    }
+                });
+
+                const legacyLink = document.createElement('a');
+                legacyLink.className = 'btn-outline btn-sm';
+                legacyLink.href = bp.legacyUrl;
+                legacyLink.target = '_blank';
+                legacyLink.rel = 'noopener noreferrer';
+                legacyLink.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> Static Page';
+
+                actions.append(btn, legacyLink);
+                card.append(top, actions);
+                els.builtinList.appendChild(card);
+            });
+
+            els.btnImportAll.disabled = missingCount === 0;
+            els.btnImportAll.innerHTML = missingCount === 0
+                ? '<i class="fa-solid fa-check"></i> All 20 Synced'
+                : `<i class="fa-solid fa-cloud-arrow-up"></i> Import ${missingCount} Missing to Firestore`;
+        }
+
+        els.btnImportAll.addEventListener('click', async () => {
+            if (!isAuthorizedAdmin(currentUser)) return;
+            const missing = BUILTIN_PRODUCTS.filter((bp) => !findMatchingLive(bp));
+            if (missing.length === 0) return;
+
+            els.btnImportAll.disabled = true;
+            els.btnImportAll.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Importing...';
+            try {
+                const batch = writeBatch(db);
+                missing.forEach((bp) => {
+                    const ref = doc(db, 'products', bp.id);
+                    batch.set(ref, {
+                        name: bp.name,
+                        category: bp.category,
+                        tag: bp.tag,
+                        highlight: bp.highlight,
+                        specs: bp.specs,
+                        imageUrl: bp.imageUrl,
+                        bannerUrl: '',
+                        inStock: true,
+                        priceLabel: '',
+                        hidden: false,
+                        createdBy: currentUser.uid,
+                        createdAt: serverTimestamp(),
+                        updatedAt: serverTimestamp()
+                    });
+                });
+                await batch.commit();
+                showToast(`Imported ${missing.length} built-in products to Firestore`);
+                await loadLiveProducts();
+            } catch (err) {
+                setFeedback('error', `Import failed: ${err && err.message ? err.message : 'Unknown error'}`);
+                handleFirestoreError(err, OperationType.WRITE, 'products');
+            }
+        });
+
+        // Quote Inbox
+        async function loadInquiries() {
+            els.inboxList.innerHTML = '<div class="empty-live"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading customer inquiries...</p></div>';
+            try {
+                const q = query(collection(db, 'inquiries'), orderBy('createdAt', 'desc'));
+                const snap = await getDocs(q);
+                inquiries = [];
+                snap.forEach((docSnap) => {
+                    inquiries.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                renderInquiries();
+            } catch (err) {
+                els.inboxList.innerHTML = '<div class="empty-live"><i class="fa-solid fa-triangle-exclamation"></i><p>Unable to load inquiries right now.</p></div>';
+                console.error(err);
+            }
+        }
+
+        function renderInquiries() {
+            const newCount = inquiries.filter((q) => (q.status || 'new') === 'new').length;
+            els.tabInboxCount.textContent = String(newCount);
+            els.tabInboxCount.classList.toggle('alert', newCount > 0);
+
+            const filtered = activeInboxFilter === 'all'
+                ? inquiries
+                : inquiries.filter((q) => (q.status || 'new') === activeInboxFilter);
+
+            els.inboxCountPill.textContent = filtered.length === 1 ? '1 Lead' : `${filtered.length} Leads`;
+            els.inboxList.innerHTML = '';
+
+            if (filtered.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-live';
+                empty.innerHTML = '<i class="fa-solid fa-inbox"></i><p style="margin:6px 0 0;">No inquiries in this view yet. Leads from contactus.html and cart.html will appear here automatically.</p>';
+                els.inboxList.appendChild(empty);
+                return;
+            }
+
+            filtered.forEach((lead) => {
+                const status = lead.status || 'new';
+                const card = document.createElement('article');
+                card.className = `inbox-card status-${status}`;
+
+                const top = document.createElement('div');
+                top.className = 'inbox-card-top';
+
+                const left = document.createElement('div');
+                const h3 = document.createElement('h3');
+                h3.className = 'inbox-name';
+                h3.textContent = lead.name || 'Customer';
+
+                const meta = document.createElement('div');
+                meta.className = 'inbox-meta';
+
+                const cleanDigits = String(lead.phone || '').replace(/[^\d+]/g, '');
+                const waDigits = cleanDigits.replace(/[^\d]/g, '');
+                const phoneA = document.createElement('a');
+                phoneA.href = `tel:${cleanDigits}`;
+                phoneA.textContent = `Call ${lead.phone || ''}`;
+                meta.appendChild(phoneA);
+
+                if (waDigits.length >= 10) {
+                    const waNum = waDigits.length === 10 ? `91${waDigits}` : waDigits;
+                    const waA = document.createElement('a');
+                    waA.href = `https://wa.me/${waNum}?text=${encodeURIComponent(`Hello ${lead.name || ''}, this is KR IT SOLUTIONS following up on your CCTV inquiry.`)}`;
+                    waA.target = '_blank';
+                    waA.rel = 'noopener noreferrer';
+                    waA.textContent = 'WhatsApp Reply';
+                    meta.appendChild(waA);
+                }
+
+                if (lead.email) {
+                    const mailA = document.createElement('a');
+                    mailA.href = `mailto:${lead.email}`;
+                    mailA.textContent = lead.email;
+                    meta.appendChild(mailA);
+                }
+
+                const timeSpan = document.createElement('span');
+                timeSpan.textContent = formatTimestamp(lead.createdAt);
+                meta.appendChild(timeSpan);
+
+                left.append(h3, meta);
+
+                const right = document.createElement('div');
+                right.className = 'badge-row';
+
+                const srcBadge = document.createElement('span');
+                srcBadge.className = 'mini-badge synced';
+                srcBadge.textContent = lead.source === 'cart' ? 'Cart Quote' : 'Contact Form';
+                right.appendChild(srcBadge);
+
+                const stBadge = document.createElement('span');
+                stBadge.className = `mini-badge ${status === 'new' ? 'out-stock' : status === 'done' ? 'in-stock' : 'price'}`;
+                stBadge.textContent = status.toUpperCase();
+                right.appendChild(stBadge);
+
+                top.append(left, right);
+
+                const body = document.createElement('div');
+                body.className = 'inbox-message';
+                body.textContent = lead.subject
+                    ? `${lead.subject}\n\n${lead.message || ''}`
+                    : (lead.message || '');
+
+                const controls = document.createElement('div');
+                controls.className = 'inbox-controls';
+
+                const statusSelect = document.createElement('select');
+                statusSelect.className = 'inbox-status-select';
+                ['new', 'called', 'quoted', 'done'].forEach((s) => {
+                    const opt = document.createElement('option');
+                    opt.value = s;
+                    opt.textContent = s.charAt(0).toUpperCase() + s.slice(1);
+                    opt.selected = s === status;
+                    statusSelect.appendChild(opt);
+                });
+
+                const noteInput = document.createElement('input');
+                noteInput.type = 'text';
+                noteInput.className = 'inbox-note-input';
+                noteInput.maxLength = 1000;
+                noteInput.placeholder = 'Internal follow-up note (only visible to you)...';
+                noteInput.value = lead.notes || '';
+
+                const saveBtn = document.createElement('button');
+                saveBtn.type = 'button';
+                saveBtn.className = 'btn-dark btn-sm';
+                saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save';
+                saveBtn.addEventListener('click', async () => {
+                    saveBtn.disabled = true;
+                    try {
+                        await updateDoc(doc(db, 'inquiries', lead.id), {
+                            status: statusSelect.value,
+                            notes: noteInput.value.trim(),
+                            updatedAt: serverTimestamp()
+                        });
+                        showToast(`Updated inquiry from ${lead.name}`);
+                        await loadInquiries();
+                    } catch (err) {
+                        saveBtn.disabled = false;
+                        showToast('Failed to update inquiry');
+                        handleFirestoreError(err, OperationType.UPDATE, `inquiries/${lead.id}`);
+                    }
+                });
+
+                const isDelConfirm = pendingDeleteInquiryId === lead.id;
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = isDelConfirm ? 'btn-danger confirm' : 'btn-danger';
+                delBtn.textContent = isDelConfirm ? 'Confirm Delete' : 'Delete';
+                delBtn.addEventListener('click', async () => {
+                    if (pendingDeleteInquiryId !== lead.id) {
+                        pendingDeleteInquiryId = lead.id;
+                        renderInquiries();
+                        return;
+                    }
+                    delBtn.disabled = true;
+                    try {
+                        await deleteDoc(doc(db, 'inquiries', lead.id));
+                        pendingDeleteInquiryId = null;
+                        showToast('Inquiry deleted');
+                        await loadInquiries();
+                    } catch (err) {
+                        pendingDeleteInquiryId = null;
+                        showToast('Failed to delete inquiry');
+                        handleFirestoreError(err, OperationType.DELETE, `inquiries/${lead.id}`);
+                    }
+                });
+
+                controls.append(statusSelect, noteInput, saveBtn, delBtn);
+                card.append(top, body, controls);
+                els.inboxList.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll('.inbox-filter').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.inbox-filter').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeInboxFilter = btn.getAttribute('data-status') || 'all';
+                renderInquiries();
+            });
+        });
+        els.btnRefreshInbox.addEventListener('click', loadInquiries);
 
         // Auth listeners
         els.btnSignIn.addEventListener('click', async () => {
@@ -1547,7 +2241,7 @@
             }
             els.adminEmailLabel.textContent = `Signed in as ${user.email}`;
             showView('dashboard');
-            await loadLiveProducts();
+            await Promise.all([loadLiveProducts(), loadInquiries()]);
         });
 
         // Form events
@@ -1569,6 +2263,9 @@
             updatePreview();
         });
         els.tag.addEventListener('input', updatePreview);
+        els.price.addEventListener('input', updatePreview);
+        els.inStock.addEventListener('change', updatePreview);
+        els.hidden.addEventListener('change', updatePreview);
         els.highlight.addEventListener('input', updatePreview);
         els.prodImgUrl.addEventListener('input', updatePreview);
         els.bannerUrl.addEventListener('input', updatePreview);
@@ -1650,6 +2347,9 @@
             const name = els.name.value.trim();
             const category = els.category.value;
             const tag = els.tag.value.trim();
+            const priceLabel = els.price.value.trim();
+            const inStock = els.inStock.checked;
+            const hidden = els.hidden.checked;
             const highlight = els.highlight.value.trim();
             const specs = getSpecValues().map((s) => s.slice(0, 260));
             const imageUrl = els.prodImgUrl.value.trim();
@@ -1665,6 +2365,10 @@
             }
             if (!tag || tag.length > 32) {
                 setFeedback('error', 'Please enter a card tag pill (1–32 characters).');
+                return;
+            }
+            if (priceLabel.length > 40) {
+                setFeedback('error', 'Price label must be 40 characters or fewer.');
                 return;
             }
             if (!highlight || highlight.length > 140) {
@@ -1696,6 +2400,9 @@
                         name,
                         category,
                         tag,
+                        priceLabel,
+                        inStock,
+                        hidden,
                         highlight,
                         specs,
                         imageUrl,
@@ -1713,6 +2420,9 @@
                         name,
                         category,
                         tag,
+                        priceLabel,
+                        inStock,
+                        hidden,
                         highlight,
                         specs,
                         imageUrl,
@@ -1721,8 +2431,8 @@
                         createdAt: serverTimestamp(),
                         updatedAt: serverTimestamp()
                     });
-                    successMsg = `Added "${name}"! It is now live on products.html.`;
-                    showToast(`Added "${name}"`);
+                    successMsg = `Saved "${name}"! It is now live on products.html.`;
+                    showToast(`Saved "${name}"`);
                 }
                 resetForm();
                 setFeedback('success', successMsg);
@@ -1741,6 +2451,7 @@
         // Init default form
         els.tag.value = DEFAULT_TAGS.outdoor;
         setSpecRows(['', '', '']);
+        renderBuiltinProducts();
         updatePreview();
     </script>
     <script src="/pwa.js" defer></script>
