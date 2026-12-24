@@ -1000,6 +1000,110 @@
             updateCartCount();
         });
     </script>
+    <script type="module">
+        import { fetchFeaturedIds, fetchLiveProducts } from './firebase-client.js';
+        import { BUILTIN_PRODUCTS } from './catalog-data.js';
+
+        function buildFeaturedCard(p) {
+            const link = document.createElement('a');
+            link.href = p.url;
+            link.className = 'camera-card-link';
+
+            const card = document.createElement('div');
+            card.className = 'camera-card';
+
+            const box = document.createElement('div');
+            box.className = 'camera-box';
+            const img = document.createElement('img');
+            img.src = p.img;
+            img.alt = p.name;
+            img.loading = 'lazy';
+            box.appendChild(img);
+
+            const title = document.createElement('h3');
+            title.textContent = p.name;
+
+            card.append(box, title);
+
+            if (p.priceLabel) {
+                const pr = document.createElement('div');
+                pr.style.cssText = 'font-size:0.84rem;font-weight:700;color:#8f6514;margin:-2px 0 4px;';
+                pr.textContent = p.priceLabel;
+                card.appendChild(pr);
+            }
+            if (p.inStock === false) {
+                const oos = document.createElement('span');
+                oos.style.cssText = 'display:inline-block;align-self:flex-start;background:#8c1d18;color:#fff;font-size:0.68rem;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin:2px 0 4px;';
+                oos.textContent = 'Out of Stock';
+                card.appendChild(oos);
+            }
+
+            const bottom = document.createElement('div');
+            bottom.className = 'card-bottom';
+            const cta = document.createElement('span');
+            cta.style.cssText = 'font-size:0.84rem;font-weight:600;color:#8f6514;';
+            cta.textContent = 'View Details →';
+            bottom.appendChild(cta);
+            card.appendChild(bottom);
+
+            link.appendChild(card);
+            return link;
+        }
+
+        async function hydrateFeaturedGrid() {
+            const grid = document.querySelector('.camera-grid');
+            if (!grid) return;
+
+            const [featuredIds, liveItems] = await Promise.all([
+                fetchFeaturedIds(),
+                fetchLiveProducts()
+            ]);
+
+            if (!featuredIds.length) return;
+
+            const liveById = new Map();
+            const liveByName = new Map();
+            liveItems.forEach((lv) => {
+                liveById.set(lv.id, lv);
+                liveByName.set(String(lv.name || '').trim().toLowerCase(), lv);
+            });
+
+            const builtinById = new Map(BUILTIN_PRODUCTS.map((bp) => [bp.id, bp]));
+            const resolved = [];
+
+            featuredIds.forEach((id) => {
+                const liveMatch = liveById.get(id);
+                if (liveMatch) {
+                    if (liveMatch.hidden === true) return;
+                    resolved.push(liveMatch);
+                    return;
+                }
+                const bp = builtinById.get(id);
+                if (!bp) return;
+                const liveNameOverride = liveByName.get(String(bp.name || '').trim().toLowerCase());
+                if (liveNameOverride) {
+                    if (liveNameOverride.hidden === true) return;
+                    resolved.push(liveNameOverride);
+                    return;
+                }
+                resolved.push({
+                    id: bp.id,
+                    name: bp.name,
+                    img: bp.imageUrl,
+                    url: bp.legacyUrl,
+                    priceLabel: '',
+                    inStock: true
+                });
+            });
+
+            if (resolved.length === 0) return;
+
+            grid.innerHTML = '';
+            resolved.slice(0, 4).forEach((p) => grid.appendChild(buildFeaturedCard(p)));
+        }
+
+        hydrateFeaturedGrid().catch(() => {});
+    </script>
     <script src="/pwa.js" defer></script>
 </body>
 </html>

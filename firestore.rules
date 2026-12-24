@@ -28,6 +28,11 @@ rules_version = '2';
 //   - createdAt: timestamp (required, immutable, == request.time on create)
 //   - updatedAt: timestamp (required, == request.time on create/update)
 //
+// Document: settings/home (featured cameras shown on index.html)
+//   - featuredIds: list of 1..4 slug strings (each ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$)
+//   - updatedBy: string (required, == request.auth.uid)
+//   - updatedAt: timestamp (required, == request.time)
+//
 // Access Matrix:
 // Collection: products
 //   - get, list: public (intentionally public storefront catalog; contains zero PII)
@@ -39,6 +44,9 @@ rules_version = '2';
 //   - create: public (anonymous storefront lead submission) + strict schema + status == 'new' + no notes + request.time
 //   - update: admin only + valid status/notes + immutable customer fields + request.time
 //   - delete: admin only
+// Document: settings/home
+//   - get: public (non-PII storefront featured IDs; list denied)
+//   - create, update, delete: admin only + valid featuredIds (1..4 slugs) + updatedBy == uid + request.time
 // All other paths: denied by default.
 
 service cloud.firestore {
@@ -213,6 +221,37 @@ service cloud.firestore {
         && isValidInquiryStatus(request.resource.data.status)
         && (!('notes' in request.resource.data) || isValidOptionalString(request.resource.data.notes, 1000))
         && areImmutableFieldsUnchanged(['source', 'name', 'phone', 'email', 'subject', 'message', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if isAdmin();
+    }
+
+    function isValidSlugId(val) {
+      return val is string && val.matches('^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$');
+    }
+
+    function isValidFeaturedAt(ids, idx) {
+      return ids.size() <= idx || isValidSlugId(ids[idx]);
+    }
+
+    function isValidFeaturedIds(ids) {
+      return ids is list
+        && ids.size() >= 1
+        && ids.size() <= 4
+        && isValidFeaturedAt(ids, 0)
+        && isValidFeaturedAt(ids, 1)
+        && isValidFeaturedAt(ids, 2)
+        && isValidFeaturedAt(ids, 3);
+    }
+
+    match /settings/home {
+      allow get: if true;
+
+      allow create, update: if isAdmin()
+        && hasRequiredFields(['featuredIds', 'updatedBy', 'updatedAt'])
+        && hasOnlyAllowedFields(['featuredIds', 'updatedBy', 'updatedAt'])
+        && isValidFeaturedIds(request.resource.data.featuredIds)
+        && request.resource.data.updatedBy == request.auth.uid
         && request.resource.data.updatedAt == request.time;
 
       allow delete: if isAdmin();

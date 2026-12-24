@@ -140,6 +140,30 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "HomeSettings": {
+      "title": "HomeSettings",
+      "description": "Public storefront configuration selecting up to 4 featured cameras displayed on index.html.",
+      "type": "object",
+      "properties": {
+        "featuredIds": {
+          "type": "array",
+          "description": "Ordered list of 1 to 4 product slugs/IDs (built-in or Firestore live products)"
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Admin Firebase Auth UID that last updated the home settings"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Firestore server timestamp when home settings were last updated"
+        }
+      },
+      "required": [
+        "featuredIds",
+        "updatedBy",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -150,6 +174,10 @@
     "/inquiries/{inquiryId}": {
       "schema": "Inquiry",
       "description": "Customer leads and quote requests; public create with strict validation, admin-only read/update/delete."
+    },
+    "/settings/home": {
+      "schema": "HomeSettings",
+      "description": "Public read, admin-only write config storing the 4 featured cameras shown on index.html."
     }
   }
 }

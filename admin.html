@@ -996,6 +996,93 @@
             background: #ffffff;
             color: #1a110b;
         }
+        /* Home Featured Picker */
+        .featured-slots {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .slot-card {
+            background: #faf7f2;
+            border: 1.5px solid #e6dfd5;
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+        .slot-card.empty {
+            border-style: dashed;
+            justify-content: center;
+            min-height: 190px;
+            color: #6e645c;
+            font-size: 0.82rem;
+        }
+        .slot-num {
+            display: inline-block;
+            align-self: center;
+            background: #1a110b;
+            color: #dfb15b;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+        .slot-img {
+            width: 100%;
+            height: 92px;
+            object-fit: contain;
+            background: #ffffff;
+            border: 1px solid #efe9df;
+            border-radius: 10px;
+            padding: 6px;
+        }
+        .slot-name {
+            margin: 0;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #1a110b;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+        .slot-actions {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: auto;
+            padding-top: 4px;
+        }
+        .slot-btn {
+            border: 1px solid #d6cab8;
+            background: #ffffff;
+            color: #1a110b;
+            border-radius: 7px;
+            padding: 4px 8px;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+        .slot-btn:hover:not(:disabled) { border-color: #8f6514; color: #8f6514; }
+        .slot-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .slot-btn.remove { color: #a61b1b; }
+        .slot-btn.remove:hover { background: #fdf2f2; border-color: #f5c2c2; }
+        .featured-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+        @media (max-width: 960px) {
+            .featured-slots { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 520px) {
+            .featured-slots { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -1079,6 +1166,10 @@
                 <button id="tab-btn-inbox" type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="inbox">
                     <i class="fa-solid fa-inbox"></i> Quote Inbox
                     <span id="tab-inbox-count" class="tab-count alert">0</span>
+                </button>
+                <button id="tab-btn-home" type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="home">
+                    <i class="fa-solid fa-star"></i> Home Page
+                    <span id="tab-home-count" class="tab-count">4/4</span>
                 </button>
             </div>
 
@@ -1317,6 +1408,44 @@
                     <div id="inbox-list" class="inbox-list"></div>
                 </div>
             </div>
+
+            <!-- Home Page Featured Cameras Tab -->
+            <div id="tab-home" class="hidden" role="tabpanel">
+                <div class="panel-card" style="margin-bottom:24px;">
+                    <div class="section-head" style="flex-wrap:wrap;">
+                        <h2><i class="fa-solid fa-star"></i> Featured 4 Cameras on Home Page</h2>
+                        <span id="featured-status-pill" class="mode-pill">Default 4</span>
+                    </div>
+                    <p style="margin:-8px 0 18px;font-size:0.86rem;color:#5c534c;">
+                        These 4 cameras appear in exact order under <strong>"Cameras Available at Our Store"</strong> on <strong>index.html</strong>. Use the arrow buttons to reorder, remove, or pick replacements below.
+                    </p>
+
+                    <div id="featured-slots" class="featured-slots"></div>
+
+                    <div class="form-actions" style="margin-top:8px;">
+                        <button id="btn-save-featured" type="button" class="btn-gold">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Home Page
+                        </button>
+                        <button id="btn-reset-featured" type="button" class="btn-outline">
+                            <i class="fa-solid fa-rotate-left"></i> Reset to Default 4
+                        </button>
+                        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Preview Home Page
+                        </a>
+                    </div>
+                    <div id="featured-feedback" class="status-banner hidden" role="status"></div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="featured-toolbar">
+                        <h2 style="margin:0;font-size:1.15rem;color:#1a110b;display:flex;align-items:center;gap:8px;">
+                            <i class="fa-solid fa-video" style="color:#8f6514;"></i> Choose From Catalog
+                        </h2>
+                        <input id="featured-search" class="input" type="search" placeholder="Search cameras or NVRs..." style="max-width:280px;" aria-label="Search catalog for featured cameras">
+                    </div>
+                    <div id="featured-catalog-list" class="products-list"></div>
+                </div>
+            </div>
         </section>
     </main>
 
@@ -1383,7 +1512,8 @@
             OperationType,
             isAuthorizedAdmin,
             handleFirestoreError,
-            isSafeImageUrl
+            isSafeImageUrl,
+            fetchFeaturedIds
         } from './firebase-client.js';
         import { BUILTIN_PRODUCTS } from './catalog-data.js';
 
@@ -1402,6 +1532,12 @@
             ptz: 'PTZ',
             nvr: 'NVR'
         };
+        const DEFAULT_FEATURED_IDS = [
+            '3mp-solar-camera',
+            '2mp-smart-robot-camera',
+            '2mp-dual-light-hd-bullet',
+            '2mp-dual-light-hd-dome'
+        ];
         const MAX_DATA_URI_CHARS = 340000;
         const FALLBACK_PREVIEW_IMG = 'images/2-MP-DUAL-LIGHT-HD-BULLET.png';
 
@@ -1410,6 +1546,7 @@
         let slugManuallyEdited = false;
         let liveItems = [];
         let inquiries = [];
+        let featuredIds = [...DEFAULT_FEATURED_IDS];
         let activeInboxFilter = 'all';
         let pendingDeleteId = null;
         let pendingDeleteInquiryId = null;
@@ -1432,10 +1569,20 @@
             adminEmailLabel: document.getElementById('admin-email-label'),
             tabProducts: document.getElementById('tab-products'),
             tabInbox: document.getElementById('tab-inbox'),
+            tabHome: document.getElementById('tab-home'),
             tabBtnProducts: document.getElementById('tab-btn-products'),
             tabBtnInbox: document.getElementById('tab-btn-inbox'),
+            tabBtnHome: document.getElementById('tab-btn-home'),
             tabProductsCount: document.getElementById('tab-products-count'),
             tabInboxCount: document.getElementById('tab-inbox-count'),
+            tabHomeCount: document.getElementById('tab-home-count'),
+            featuredSlots: document.getElementById('featured-slots'),
+            featuredCatalogList: document.getElementById('featured-catalog-list'),
+            featuredSearch: document.getElementById('featured-search'),
+            featuredStatusPill: document.getElementById('featured-status-pill'),
+            featuredFeedback: document.getElementById('featured-feedback'),
+            btnSaveFeatured: document.getElementById('btn-save-featured'),
+            btnResetFeatured: document.getElementById('btn-reset-featured'),
             form: document.getElementById('product-form'),
             formHeading: document.getElementById('form-heading'),
             modePill: document.getElementById('form-mode-pill'),
@@ -1497,16 +1644,22 @@
 
         function switchTab(tab) {
             const isProducts = tab === 'products';
+            const isInbox = tab === 'inbox';
+            const isHome = tab === 'home';
             els.tabProducts.classList.toggle('hidden', !isProducts);
-            els.tabInbox.classList.toggle('hidden', isProducts);
+            els.tabInbox.classList.toggle('hidden', !isInbox);
+            els.tabHome.classList.toggle('hidden', !isHome);
             els.tabBtnProducts.classList.toggle('active', isProducts);
             els.tabBtnProducts.setAttribute('aria-selected', String(isProducts));
-            els.tabBtnInbox.classList.toggle('active', !isProducts);
-            els.tabBtnInbox.setAttribute('aria-selected', String(!isProducts));
+            els.tabBtnInbox.classList.toggle('active', isInbox);
+            els.tabBtnInbox.setAttribute('aria-selected', String(isInbox));
+            els.tabBtnHome.classList.toggle('active', isHome);
+            els.tabBtnHome.setAttribute('aria-selected', String(isHome));
         }
 
         els.tabBtnProducts.addEventListener('click', () => switchTab('products'));
         els.tabBtnInbox.addEventListener('click', () => switchTab('inbox'));
+        els.tabBtnHome.addEventListener('click', () => switchTab('home'));
 
         function showToast(message) {
             els.toastText.textContent = message;
@@ -1761,6 +1914,7 @@
                 });
                 renderLiveProducts();
                 renderBuiltinProducts();
+                renderFeaturedTab();
             } catch (err) {
                 els.liveList.innerHTML = '<div class="empty-live"><i class="fa-solid fa-triangle-exclamation"></i><p>Unable to load products from Firestore.</p></div>';
                 console.error(err);
@@ -2241,7 +2395,7 @@
             }
             els.adminEmailLabel.textContent = `Signed in as ${user.email}`;
             showView('dashboard');
-            await Promise.all([loadLiveProducts(), loadInquiries()]);
+            await Promise.all([loadLiveProducts(), loadInquiries(), loadFeaturedSettings()]);
         });
 
         // Form events
@@ -2448,10 +2602,302 @@
             }
         });
 
+        function setFeaturedFeedback(type, message) {
+            if (!message) {
+                els.featuredFeedback.classList.add('hidden');
+                els.featuredFeedback.textContent = '';
+                return;
+            }
+            els.featuredFeedback.className = `status-banner ${type}`;
+            els.featuredFeedback.textContent = message;
+        }
+
+        function getAllCatalogItems() {
+            const seenNames = new Set();
+            const seenIds = new Set();
+            const combined = [];
+
+            liveItems.forEach((lv) => {
+                if (lv.hidden === true) return;
+                const nm = String(lv.name || '').trim().toLowerCase();
+                seenNames.add(nm);
+                seenIds.add(lv.id);
+                combined.push({
+                    id: lv.id,
+                    name: lv.name,
+                    tag: lv.tag || lv.category || 'Product',
+                    category: lv.category || 'outdoor',
+                    imageUrl: isSafeImageUrl(lv.imageUrl) ? lv.imageUrl : FALLBACK_PREVIEW_IMG,
+                    source: 'live'
+                });
+            });
+
+            BUILTIN_PRODUCTS.forEach((bp) => {
+                const nm = String(bp.name || '').trim().toLowerCase();
+                if (seenIds.has(bp.id) || seenNames.has(nm)) return;
+                // Also skip if a hidden live override exists
+                const hiddenOverride = liveItems.some((lv) => lv.hidden === true && (lv.id === bp.id || String(lv.name || '').trim().toLowerCase() === nm));
+                if (hiddenOverride) return;
+                combined.push({
+                    id: bp.id,
+                    name: bp.name,
+                    tag: bp.tag,
+                    category: bp.category,
+                    imageUrl: bp.imageUrl,
+                    source: 'builtin'
+                });
+            });
+
+            return combined;
+        }
+
+        async function loadFeaturedSettings() {
+            try {
+                const ids = await fetchFeaturedIds();
+                if (ids.length > 0) {
+                    featuredIds = ids;
+                    els.featuredStatusPill.textContent = 'Custom Selection';
+                } else {
+                    featuredIds = [...DEFAULT_FEATURED_IDS];
+                    els.featuredStatusPill.textContent = 'Default 4';
+                }
+            } catch {
+                featuredIds = [...DEFAULT_FEATURED_IDS];
+            }
+            renderFeaturedTab();
+        }
+
+        function renderFeaturedTab() {
+            const allItems = getAllCatalogItems();
+            const byId = new Map(allItems.map((it) => [it.id, it]));
+            const isDefault = featuredIds.length === DEFAULT_FEATURED_IDS.length
+                && featuredIds.every((id, i) => id === DEFAULT_FEATURED_IDS[i]);
+
+            els.tabHomeCount.textContent = `${featuredIds.length}/4`;
+            els.featuredStatusPill.textContent = isDefault ? 'Default 4' : `Custom (${featuredIds.length}/4)`;
+
+            // Render 4 slots
+            els.featuredSlots.innerHTML = '';
+            for (let i = 0; i < 4; i++) {
+                const id = featuredIds[i];
+                const item = id ? byId.get(id) : null;
+                const slot = document.createElement('div');
+
+                if (!id || !item) {
+                    slot.className = 'slot-card empty';
+                    const num = document.createElement('span');
+                    num.className = 'slot-num';
+                    num.textContent = `Slot ${i + 1}`;
+                    const txt = document.createElement('div');
+                    txt.textContent = id ? `Unavailable (${id})` : 'Pick a camera below';
+                    slot.append(num, txt);
+                    if (id) {
+                        const rmBtn = document.createElement('button');
+                        rmBtn.type = 'button';
+                        rmBtn.className = 'slot-btn remove';
+                        rmBtn.textContent = 'Remove';
+                        rmBtn.addEventListener('click', () => {
+                            featuredIds.splice(i, 1);
+                            renderFeaturedTab();
+                        });
+                        slot.appendChild(rmBtn);
+                    }
+                    els.featuredSlots.appendChild(slot);
+                    continue;
+                }
+
+                slot.className = 'slot-card';
+                const num = document.createElement('span');
+                num.className = 'slot-num';
+                num.textContent = `Slot ${i + 1}`;
+
+                const img = document.createElement('img');
+                img.className = 'slot-img';
+                img.src = item.imageUrl;
+                img.alt = item.name;
+
+                const name = document.createElement('h3');
+                name.className = 'slot-name';
+                name.textContent = item.name;
+
+                const actions = document.createElement('div');
+                actions.className = 'slot-actions';
+
+                const leftBtn = document.createElement('button');
+                leftBtn.type = 'button';
+                leftBtn.className = 'slot-btn';
+                leftBtn.title = 'Move left';
+                leftBtn.setAttribute('aria-label', `Move ${item.name} left`);
+                leftBtn.disabled = i === 0;
+                leftBtn.innerHTML = '<i class="fa-solid fa-arrow-left"></i>';
+                leftBtn.addEventListener('click', () => {
+                    if (i === 0) return;
+                    [featuredIds[i - 1], featuredIds[i]] = [featuredIds[i], featuredIds[i - 1]];
+                    renderFeaturedTab();
+                });
+
+                const rightBtn = document.createElement('button');
+                rightBtn.type = 'button';
+                rightBtn.className = 'slot-btn';
+                rightBtn.title = 'Move right';
+                rightBtn.setAttribute('aria-label', `Move ${item.name} right`);
+                rightBtn.disabled = i >= featuredIds.length - 1;
+                rightBtn.innerHTML = '<i class="fa-solid fa-arrow-right"></i>';
+                rightBtn.addEventListener('click', () => {
+                    if (i >= featuredIds.length - 1) return;
+                    [featuredIds[i], featuredIds[i + 1]] = [featuredIds[i + 1], featuredIds[i]];
+                    renderFeaturedTab();
+                });
+
+                const rmBtn = document.createElement('button');
+                rmBtn.type = 'button';
+                rmBtn.className = 'slot-btn remove';
+                rmBtn.title = 'Remove from home page';
+                rmBtn.setAttribute('aria-label', `Remove ${item.name}`);
+                rmBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                rmBtn.addEventListener('click', () => {
+                    featuredIds.splice(i, 1);
+                    renderFeaturedTab();
+                });
+
+                actions.append(leftBtn, rightBtn, rmBtn);
+                slot.append(num, img, name, actions);
+                els.featuredSlots.appendChild(slot);
+            }
+
+            // Render catalog picker
+            const q = (els.featuredSearch.value || '').trim().toLowerCase();
+            const filtered = allItems.filter((it) => {
+                if (!q) return true;
+                return `${it.name} ${it.tag} ${it.category} ${it.id}`.toLowerCase().includes(q);
+            });
+
+            els.featuredCatalogList.innerHTML = '';
+            if (filtered.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-live';
+                empty.textContent = 'No matching cameras found.';
+                els.featuredCatalogList.appendChild(empty);
+                return;
+            }
+
+            filtered.forEach((item) => {
+                const idx = featuredIds.indexOf(item.id);
+                const isSelected = idx > -1;
+
+                const card = document.createElement('div');
+                card.className = 'live-item';
+
+                const top = document.createElement('div');
+                top.className = 'live-item-top';
+
+                const thumb = document.createElement('img');
+                thumb.className = 'live-item-thumb';
+                thumb.src = item.imageUrl;
+                thumb.alt = item.name;
+
+                const info = document.createElement('div');
+                info.className = 'live-item-info';
+
+                const tag = document.createElement('span');
+                tag.className = 'live-item-tag';
+                tag.textContent = item.tag;
+
+                const title = document.createElement('h3');
+                title.className = 'live-item-title';
+                title.textContent = item.name;
+
+                const badges = document.createElement('div');
+                badges.className = 'badge-row';
+                const srcBadge = document.createElement('span');
+                srcBadge.className = item.source === 'live' ? 'mini-badge synced' : 'mini-badge hidden-item';
+                srcBadge.textContent = item.source === 'live' ? 'Firestore Live' : 'Built-In';
+                badges.appendChild(srcBadge);
+                if (isSelected) {
+                    const posBadge = document.createElement('span');
+                    posBadge.className = 'mini-badge price';
+                    posBadge.textContent = `Slot ${idx + 1}`;
+                    badges.appendChild(posBadge);
+                }
+
+                info.append(tag, title, badges);
+                top.append(thumb, info);
+
+                const actions = document.createElement('div');
+                actions.className = 'live-item-actions';
+                const toggleBtn = document.createElement('button');
+                toggleBtn.type = 'button';
+                toggleBtn.className = isSelected ? 'btn-danger' : 'btn-dark btn-sm';
+                toggleBtn.innerHTML = isSelected
+                    ? '<i class="fa-solid fa-xmark"></i> Remove'
+                    : '<i class="fa-solid fa-star"></i> Feature on Home';
+                toggleBtn.disabled = !isSelected && featuredIds.length >= 4;
+                toggleBtn.addEventListener('click', () => {
+                    setFeaturedFeedback('', '');
+                    if (isSelected) {
+                        featuredIds.splice(idx, 1);
+                    } else if (featuredIds.length >= 4) {
+                        showToast('Remove one camera first (max 4 on Home Page)');
+                        return;
+                    } else {
+                        featuredIds.push(item.id);
+                    }
+                    renderFeaturedTab();
+                });
+                actions.appendChild(toggleBtn);
+
+                card.append(top, actions);
+                els.featuredCatalogList.appendChild(card);
+            });
+        }
+
+        els.featuredSearch.addEventListener('input', renderFeaturedTab);
+        els.btnResetFeatured.addEventListener('click', () => {
+            featuredIds = [...DEFAULT_FEATURED_IDS];
+            setFeaturedFeedback('', '');
+            renderFeaturedTab();
+            showToast('Reset to default 4 cameras — click Save Home Page to publish');
+        });
+        els.btnSaveFeatured.addEventListener('click', async () => {
+            setFeaturedFeedback('', '');
+            if (!isAuthorizedAdmin(currentUser)) {
+                setFeaturedFeedback('error', 'You are not authorized to update Home Page settings.');
+                return;
+            }
+            const cleanIds = [...new Set(
+                featuredIds.filter((id) => typeof id === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(id))
+            )].slice(0, 4);
+            if (cleanIds.length < 1) {
+                setFeaturedFeedback('error', 'Please select at least 1 camera (recommended: 4) before saving.');
+                return;
+            }
+
+            els.btnSaveFeatured.disabled = true;
+            els.btnSaveFeatured.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+            try {
+                await setDoc(doc(db, 'settings', 'home'), {
+                    featuredIds: cleanIds,
+                    updatedBy: currentUser.uid,
+                    updatedAt: serverTimestamp()
+                });
+                featuredIds = cleanIds;
+                setFeaturedFeedback('success', `Saved! ${cleanIds.length} featured camera${cleanIds.length === 1 ? '' : 's'} are now live on index.html.`);
+                showToast('Home Page featured cameras updated!');
+                renderFeaturedTab();
+            } catch (err) {
+                setFeaturedFeedback('error', `Save failed: ${err && err.message ? err.message : 'Unknown error'}`);
+                handleFirestoreError(err, OperationType.WRITE, 'settings/home');
+            } finally {
+                els.btnSaveFeatured.disabled = false;
+                els.btnSaveFeatured.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Home Page';
+            }
+        });
+
         // Init default form
         els.tag.value = DEFAULT_TAGS.outdoor;
         setSpecRows(['', '', '']);
         renderBuiltinProducts();
+        renderFeaturedTab();
         updatePreview();
     </script>
     <script src="/pwa.js" defer></script>

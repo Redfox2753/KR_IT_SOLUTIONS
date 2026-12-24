@@ -171,3 +171,18 @@ export async function submitInquiry({ source, name, phone, email = '', subject =
         return false;
     }
 }
+
+export async function fetchFeaturedIds() {
+    try {
+        const snap = await getDoc(doc(db, 'settings', 'home'));
+        if (!snap.exists()) return [];
+        const d = snap.data();
+        if (!d || !Array.isArray(d.featuredIds)) return [];
+        return d.featuredIds
+            .filter((id) => typeof id === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(id))
+            .slice(0, 4);
+    } catch (err) {
+        console.warn('Could not load featured home settings:', err && err.message ? err.message : err);
+        return [];
+    }
+}
