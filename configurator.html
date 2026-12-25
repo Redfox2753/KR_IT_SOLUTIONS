@@ -190,7 +190,7 @@
             padding: 4px 10px; font-size: 0.7rem; font-weight: 700; white-space: nowrap; flex-shrink: 0;
         }
         .pip-label {
-            position: absolute; right: 14px; bottom: 14px; z-index: 5; pointer-events: none;
+            position: absolute; left: 14px; bottom: 14px; z-index: 5; pointer-events: none;
             border: 2px solid #dfb15b; border-radius: 8px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
             display: none;
         }
@@ -1496,8 +1496,8 @@
                     camGroup.visible = false;
                     if (heatMesh) heatMesh.visible = false;
                     renderer.setScissorTest(true);
-                    renderer.setScissor(w - pipW - pad, pad, pipW, pipH);
-                    renderer.setViewport(w - pipW - pad, pad, pipW, pipH);
+                    renderer.setScissor(pad, pad, pipW, pipH);
+                    renderer.setViewport(pad, pad, pipW, pipH);
                     renderer.clearDepth();
                     renderer.render(scene, povCamera);
                     renderer.setScissorTest(false);
