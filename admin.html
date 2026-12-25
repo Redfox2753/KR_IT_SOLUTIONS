@@ -1171,6 +1171,10 @@
                     <i class="fa-solid fa-star"></i> Home Page
                     <span id="tab-home-count" class="tab-count">4/4</span>
                 </button>
+                <button id="tab-btn-invoices" type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="invoices">
+                    <i class="fa-solid fa-file-invoice"></i> Invoices &amp; AMC
+                    <span id="tab-invoices-count" class="tab-count">0</span>
+                </button>
             </div>
 
             <div id="tab-products" role="tabpanel">
@@ -1446,6 +1450,94 @@
                     <div id="featured-catalog-list" class="products-list"></div>
                 </div>
             </div>
+
+            <!-- Customer Invoices & AMC Tab -->
+            <div id="tab-invoices" class="hidden" role="tabpanel">
+                <div class="panel-card" style="margin-bottom:24px;">
+                    <div class="section-head" style="flex-wrap:wrap;">
+                        <h2 id="inv-form-heading"><i class="fa-solid fa-file-invoice"></i> Add Customer Invoice &amp; AMC</h2>
+                        <a href="portal.html" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Customer Portal
+                        </a>
+                    </div>
+                    <p style="margin:-8px 0 16px;font-size:0.86rem;color:#5c534c;">
+                        Homeowners who sign in to <strong>portal.html</strong> with the exact email below see only their own invoices, live warranty countdown timers, AMC calendar, and printable PDFs.
+                    </p>
+
+                    <form id="invoice-form" novalidate>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="inv-number">Invoice Number *</label>
+                                <input id="inv-number" class="input" type="text" maxlength="40" required placeholder="e.g. KR-2026-001">
+                            </div>
+                            <div class="field">
+                                <label for="inv-email">Homeowner Email * <span class="field-hint">used for login</span></label>
+                                <input id="inv-email" class="input" type="email" maxlength="120" required placeholder="customer@gmail.com">
+                            </div>
+                            <div class="field">
+                                <label for="inv-name">Customer Name *</label>
+                                <input id="inv-name" class="input" type="text" maxlength="100" required placeholder="e.g. Rajesh Kumar">
+                            </div>
+                            <div class="field">
+                                <label for="inv-phone">Phone (Optional)</label>
+                                <input id="inv-phone" class="input" type="tel" maxlength="24" placeholder="+91 98XXXXXX10">
+                            </div>
+                            <div class="field">
+                                <label for="inv-date">Install Date *</label>
+                                <input id="inv-date" class="input" type="date" required>
+                            </div>
+                            <div class="field">
+                                <label for="inv-warranty">Warranty Months *</label>
+                                <input id="inv-warranty" class="input" type="number" min="0" max="120" value="12" required>
+                            </div>
+                            <div class="field">
+                                <label for="inv-amount">Amount Label (Optional)</label>
+                                <input id="inv-amount" class="input" type="text" maxlength="40" placeholder="e.g. ₹18,500">
+                            </div>
+                            <div class="field">
+                                <label for="inv-status">Status *</label>
+                                <select id="inv-status" class="select">
+                                    <option value="paid">Paid</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="amc_active">AMC Active</option>
+                                </select>
+                            </div>
+                            <div class="field full">
+                                <label for="inv-address">Site Address (Optional)</label>
+                                <input id="inv-address" class="input" type="text" maxlength="240" placeholder="e.g. Prashant Nagar, Kalaburagi">
+                            </div>
+                            <div class="field full">
+                                <label for="inv-items">Equipment / Line Items (1 per line, 1–20 lines) *</label>
+                                <textarea id="inv-items" class="textarea" required placeholder="4 × 5MP Warm Metal Bullet&#10;1 × 16ch SMART NVR&#10;1 × 2TB Surveillance HDD"></textarea>
+                            </div>
+                            <div class="field full">
+                                <label for="inv-amc">AMC Visit Dates (Optional, 1 per line: <code>YYYY-MM-DD|Label</code>)</label>
+                                <textarea id="inv-amc" class="textarea" placeholder="2027-03-15|Q1 Cleaning &amp; Check&#10;2027-09-15|Q3 Full AMC Inspection"></textarea>
+                            </div>
+                            <div class="field full">
+                                <label for="inv-notes">Notes (Optional)</label>
+                                <input id="inv-notes" class="input" type="text" maxlength="600" placeholder="e.g. 1-year on-site support included">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="btn-save-invoice" type="submit" class="btn-gold">
+                                <i class="fa-solid fa-floppy-disk"></i> Save Invoice
+                            </button>
+                            <button id="btn-cancel-inv-edit" type="button" class="btn-outline hidden">Cancel Edit</button>
+                        </div>
+                        <div id="invoice-feedback" class="status-banner hidden" role="status"></div>
+                    </form>
+                </div>
+
+                <div class="panel-card">
+                    <div class="section-head">
+                        <h2><i class="fa-solid fa-folder-open"></i> Saved Customer Invoices</h2>
+                        <span id="inv-count-pill" class="mode-pill">0 Records</span>
+                    </div>
+                    <div id="admin-invoices-list" class="inbox-list"></div>
+                </div>
+            </div>
         </section>
     </main>
 
@@ -1570,12 +1662,15 @@
             tabProducts: document.getElementById('tab-products'),
             tabInbox: document.getElementById('tab-inbox'),
             tabHome: document.getElementById('tab-home'),
+            tabInvoices: document.getElementById('tab-invoices'),
             tabBtnProducts: document.getElementById('tab-btn-products'),
             tabBtnInbox: document.getElementById('tab-btn-inbox'),
             tabBtnHome: document.getElementById('tab-btn-home'),
+            tabBtnInvoices: document.getElementById('tab-btn-invoices'),
             tabProductsCount: document.getElementById('tab-products-count'),
             tabInboxCount: document.getElementById('tab-inbox-count'),
             tabHomeCount: document.getElementById('tab-home-count'),
+            tabInvoicesCount: document.getElementById('tab-invoices-count'),
             featuredSlots: document.getElementById('featured-slots'),
             featuredCatalogList: document.getElementById('featured-catalog-list'),
             featuredSearch: document.getElementById('featured-search'),
@@ -1646,20 +1741,25 @@
             const isProducts = tab === 'products';
             const isInbox = tab === 'inbox';
             const isHome = tab === 'home';
+            const isInv = tab === 'invoices';
             els.tabProducts.classList.toggle('hidden', !isProducts);
             els.tabInbox.classList.toggle('hidden', !isInbox);
             els.tabHome.classList.toggle('hidden', !isHome);
+            els.tabInvoices.classList.toggle('hidden', !isInv);
             els.tabBtnProducts.classList.toggle('active', isProducts);
             els.tabBtnProducts.setAttribute('aria-selected', String(isProducts));
             els.tabBtnInbox.classList.toggle('active', isInbox);
             els.tabBtnInbox.setAttribute('aria-selected', String(isInbox));
             els.tabBtnHome.classList.toggle('active', isHome);
             els.tabBtnHome.setAttribute('aria-selected', String(isHome));
+            els.tabBtnInvoices.classList.toggle('active', isInv);
+            els.tabBtnInvoices.setAttribute('aria-selected', String(isInv));
         }
 
         els.tabBtnProducts.addEventListener('click', () => switchTab('products'));
         els.tabBtnInbox.addEventListener('click', () => switchTab('inbox'));
         els.tabBtnHome.addEventListener('click', () => switchTab('home'));
+        els.tabBtnInvoices.addEventListener('click', () => switchTab('invoices'));
 
         function showToast(message) {
             els.toastText.textContent = message;
@@ -2395,7 +2495,7 @@
             }
             els.adminEmailLabel.textContent = `Signed in as ${user.email}`;
             showView('dashboard');
-            await Promise.all([loadLiveProducts(), loadInquiries(), loadFeaturedSettings()]);
+            await Promise.all([loadLiveProducts(), loadInquiries(), loadFeaturedSettings(), loadAdminInvoices()]);
         });
 
         // Form events
@@ -2892,6 +2992,224 @@
                 els.btnSaveFeatured.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Home Page';
             }
         });
+
+        // Customer Invoices & AMC Management
+        let adminInvoices = [];
+        let editingInvoiceId = null;
+        let pendingDeleteInvId = null;
+        const invForm = document.getElementById('invoice-form');
+        const invFeedback = document.getElementById('invoice-feedback');
+        const invListEl = document.getElementById('admin-invoices-list');
+        const invCountPill = document.getElementById('inv-count-pill');
+        const invHeading = document.getElementById('inv-form-heading');
+        const btnSaveInv = document.getElementById('btn-save-invoice');
+        const btnCancelInvEdit = document.getElementById('btn-cancel-inv-edit');
+
+        function setInvFeedback(type, msg) {
+            if (!msg) {
+                invFeedback.classList.add('hidden');
+                invFeedback.textContent = '';
+                return;
+            }
+            invFeedback.className = `status-banner ${type}`;
+            invFeedback.textContent = msg;
+        }
+
+        function resetInvoiceForm() {
+            editingInvoiceId = null;
+            invForm.reset();
+            document.getElementById('inv-warranty').value = 12;
+            document.getElementById('inv-date').value = new Date().toISOString().slice(0, 10);
+            invHeading.innerHTML = '<i class="fa-solid fa-file-invoice"></i> Add Customer Invoice &amp; AMC';
+            btnSaveInv.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Invoice';
+            btnCancelInvEdit.classList.add('hidden');
+            setInvFeedback('', '');
+        }
+
+        async function loadAdminInvoices() {
+            invListEl.innerHTML = '<div class="empty-live"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading customer invoices...</p></div>';
+            try {
+                const q = query(collection(db, 'customerInvoices'), orderBy('createdAt', 'desc'));
+                const snap = await getDocs(q);
+                adminInvoices = [];
+                snap.forEach((d) => adminInvoices.push({ id: d.id, ...d.data() }));
+                renderAdminInvoices();
+            } catch (err) {
+                invListEl.innerHTML = '<div class="empty-live"><p>Unable to load customer invoices right now.</p></div>';
+                console.error(err);
+            }
+        }
+
+        function renderAdminInvoices() {
+            els.tabInvoicesCount.textContent = String(adminInvoices.length);
+            invCountPill.textContent = adminInvoices.length === 1 ? '1 Record' : `${adminInvoices.length} Records`;
+            invListEl.innerHTML = '';
+
+            if (!adminInvoices.length) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-live';
+                empty.innerHTML = '<i class="fa-solid fa-file-invoice"></i><p style="margin:6px 0 0;">No customer invoices created yet. Add one above so the homeowner can view it in portal.html.</p>';
+                invListEl.appendChild(empty);
+                return;
+            }
+
+            adminInvoices.forEach((inv) => {
+                const card = document.createElement('article');
+                card.className = `inbox-card ${inv.status === 'paid' ? 'status-done' : inv.status === 'amc_active' ? 'status-called' : 'status-quoted'}`;
+                const top = document.createElement('div');
+                top.className = 'inbox-card-top';
+                const left = document.createElement('div');
+                const h3 = document.createElement('h3');
+                h3.className = 'inbox-name';
+                h3.textContent = `${inv.invoiceNumber} — ${inv.customerName}`;
+                const meta = document.createElement('div');
+                meta.className = 'inbox-meta';
+                meta.textContent = `${inv.customerEmail} · Installed ${inv.installDate} · ${inv.warrantyMonths} mo warranty${inv.amountLabel ? ` · ${inv.amountLabel}` : ''}`;
+                left.append(h3, meta);
+
+                const right = document.createElement('span');
+                right.className = 'mini-badge price';
+                right.textContent = (inv.status || 'paid').replace('_', ' ').toUpperCase();
+                top.append(left, right);
+
+                const body = document.createElement('div');
+                body.className = 'inbox-message';
+                const amcLines = Array.isArray(inv.amcVisits) && inv.amcVisits.length
+                    ? `\n\nAMC Visits:\n${inv.amcVisits.map((v) => `• ${v.replace('|', ' — ')}`).join('\n')}`
+                    : '';
+                body.textContent = `${(inv.items || []).map((i) => `• ${i}`).join('\n')}${amcLines}`;
+
+                const controls = document.createElement('div');
+                controls.className = 'inbox-controls';
+
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'btn-outline btn-sm';
+                editBtn.innerHTML = '<i class="fa-solid fa-pen"></i> Edit';
+                editBtn.addEventListener('click', () => {
+                    editingInvoiceId = inv.id;
+                    document.getElementById('inv-number').value = inv.invoiceNumber || '';
+                    document.getElementById('inv-email').value = inv.customerEmail || '';
+                    document.getElementById('inv-name').value = inv.customerName || '';
+                    document.getElementById('inv-phone').value = inv.customerPhone || '';
+                    document.getElementById('inv-date').value = inv.installDate || '';
+                    document.getElementById('inv-warranty').value = Number(inv.warrantyMonths || 0);
+                    document.getElementById('inv-amount').value = inv.amountLabel || '';
+                    document.getElementById('inv-status').value = inv.status || 'paid';
+                    document.getElementById('inv-address').value = inv.siteAddress || '';
+                    document.getElementById('inv-items').value = (inv.items || []).join('\n');
+                    document.getElementById('inv-amc').value = (inv.amcVisits || []).join('\n');
+                    document.getElementById('inv-notes').value = inv.notes || '';
+                    invHeading.innerHTML = `<i class="fa-solid fa-pen"></i> Editing ${inv.invoiceNumber}`;
+                    btnSaveInv.innerHTML = '<i class="fa-solid fa-check"></i> Update Invoice';
+                    btnCancelInvEdit.classList.remove('hidden');
+                    switchTab('invoices');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+
+                const isDel = pendingDeleteInvId === inv.id;
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = isDel ? 'btn-danger confirm' : 'btn-danger';
+                delBtn.textContent = isDel ? 'Confirm Delete' : 'Delete';
+                delBtn.addEventListener('click', async () => {
+                    if (pendingDeleteInvId !== inv.id) {
+                        pendingDeleteInvId = inv.id;
+                        renderAdminInvoices();
+                        return;
+                    }
+                    delBtn.disabled = true;
+                    try {
+                        await deleteDoc(doc(db, 'customerInvoices', inv.id));
+                        pendingDeleteInvId = null;
+                        if (editingInvoiceId === inv.id) resetInvoiceForm();
+                        showToast('Invoice deleted');
+                        await loadAdminInvoices();
+                    } catch (err) {
+                        pendingDeleteInvId = null;
+                        showToast('Failed to delete invoice');
+                        handleFirestoreError(err, OperationType.DELETE, `customerInvoices/${inv.id}`);
+                    }
+                });
+
+                controls.append(editBtn, delBtn);
+                card.append(top, body, controls);
+                invListEl.appendChild(card);
+            });
+        }
+
+        btnCancelInvEdit.addEventListener('click', resetInvoiceForm);
+
+        invForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            setInvFeedback('', '');
+            if (!isAuthorizedAdmin(currentUser)) return;
+
+            const invoiceNumber = document.getElementById('inv-number').value.trim();
+            const customerEmail = document.getElementById('inv-email').value.trim().toLowerCase();
+            const customerName = document.getElementById('inv-name').value.trim();
+            const customerPhone = document.getElementById('inv-phone').value.trim();
+            const installDate = document.getElementById('inv-date').value.trim();
+            const warrantyMonths = Math.max(0, Math.min(120, Math.round(Number(document.getElementById('inv-warranty').value || 0))));
+            const amountLabel = document.getElementById('inv-amount').value.trim();
+            const status = document.getElementById('inv-status').value;
+            const siteAddress = document.getElementById('inv-address').value.trim();
+            const items = document.getElementById('inv-items').value
+                .split('\n').map((s) => s.trim().slice(0, 200)).filter(Boolean).slice(0, 20);
+            const rawAmcLines = document.getElementById('inv-amc').value
+                .split('\n').map((s) => s.trim().slice(0, 120)).filter(Boolean);
+            const invalidAmc = rawAmcLines.filter((s) => !/^\d{4}-\d{2}-\d{2}\|.+$/.test(s));
+            if (invalidAmc.length > 0) {
+                setInvFeedback('error', 'Each AMC visit line must follow YYYY-MM-DD|Label (e.g. 2027-03-15|Q1 Cleaning).');
+                return;
+            }
+            const amcVisits = rawAmcLines.slice(0, 12);
+            const notes = document.getElementById('inv-notes').value.trim();
+
+            if (!invoiceNumber || !customerName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail) || !/^\d{4}-\d{2}-\d{2}$/.test(installDate) || !items.length) {
+                setInvFeedback('error', 'Please fill invoice number, customer name, valid email, install date, and at least 1 item.');
+                return;
+            }
+
+            const docId = editingInvoiceId || (slugify(invoiceNumber) || `inv-${Date.now()}`);
+            if (!editingInvoiceId && adminInvoices.some((i) => i.id === docId)) {
+                setInvFeedback('error', `An invoice with ID "${docId}" already exists. Edit it below or use a different invoice number.`);
+                return;
+            }
+            btnSaveInv.disabled = true;
+            try {
+                if (editingInvoiceId) {
+                    await updateDoc(doc(db, 'customerInvoices', docId), {
+                        invoiceNumber, customerName, customerEmail, customerPhone,
+                        siteAddress, installDate, warrantyMonths, amountLabel,
+                        status, items, amcVisits, notes,
+                        updatedAt: serverTimestamp()
+                    });
+                    resetInvoiceForm();
+                    setInvFeedback('success', `Updated invoice ${invoiceNumber}!`);
+                } else {
+                    await setDoc(doc(db, 'customerInvoices', docId), {
+                        invoiceNumber, customerName, customerEmail, customerPhone,
+                        siteAddress, installDate, warrantyMonths, amountLabel,
+                        status, items, amcVisits, notes,
+                        createdBy: currentUser.uid,
+                        createdAt: serverTimestamp(),
+                        updatedAt: serverTimestamp()
+                    });
+                    resetInvoiceForm();
+                    setInvFeedback('success', `Saved invoice ${invoiceNumber}! Assigned homeowner can view it in portal.html.`);
+                }
+                showToast(`Saved ${invoiceNumber}`);
+                await loadAdminInvoices();
+            } catch (err) {
+                setInvFeedback('error', `Save failed: ${err && err.message ? err.message : 'Unknown error'}`);
+                handleFirestoreError(err, editingInvoiceId ? OperationType.UPDATE : OperationType.CREATE, `customerInvoices/${docId}`);
+            } finally {
+                btnSaveInv.disabled = false;
+            }
+        });
+
+        document.getElementById('inv-date').value = new Date().toISOString().slice(0, 10);
 
         // Init default form
         els.tag.value = DEFAULT_TAGS.outdoor;

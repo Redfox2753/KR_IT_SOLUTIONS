@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live HDD Storage Telemetry Simulator | KR IT SOLUTIONS</title>
+    <meta name="description" content="Simulate real-time CCTV bitrate spikes from birds, wind, dogs, and vehicles eating up a 1TB–16TB surveillance hard drive day by day.">
+    <link rel="canonical" href="https://kritsolutions.vercel.app/storage-simulator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KR IT SOLUTIONS">
+    <meta property="og:title" content="Live HDD Storage Telemetry Simulator | KR IT SOLUTIONS">
+    <meta property="og:description" content="Watch how camera resolution, H.265+, motion mode, birds, wind, and dogs affect your CCTV recording retention days in real time.">
+    <meta property="og:url" content="https://kritsolutions.vercel.app/storage-simulator.html">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1a110b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="KR IT">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #faf7f2;
+            background-image: url("images/doddle1.webp");
+            background-repeat: repeat;
+            background-size: 480px auto;
+            color: #1a110b;
+            margin: 0;
+            line-height: 1.55;
+        }
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            padding: 12px 24px;
+            box-shadow: 0 2px 8px rgba(26, 17, 11, 0.08);
+        }
+        .brand-logo { font-weight: 700; font-size: 1.05rem; color: #1a110b; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .brand-logo i { color: #dfb15b; }
+        .nav-links { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+        .nav-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 8px; font-size: 0.92rem; font-weight: 500; color: #1a110b; text-decoration: none; }
+        .nav-link:hover, .nav-link.active { color: #8f6514; background: #faf7f2; }
+        .nav-link.active { font-weight: 600; }
+        .cart-badge { background: #dfb15b; color: #1a110b; font-size: 0.76rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+
+        .hero-strip {
+            background: linear-gradient(110deg, #1a110b 0%, #2d1e14 100%);
+            color: #ffffff;
+            padding: 28px 20px;
+        }
+        .hero-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .hero-kicker { color: #dfb15b; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
+        .hero-inner h1 { margin: 2px 0 4px; font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 800; }
+        .hero-inner p { margin: 0; font-size: 0.92rem; color: #f3ede4; max-width: 660px; }
+
+        .kpi-grid {
+            max-width: 1240px;
+            margin: 22px auto 0;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+        .kpi-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 14px;
+            padding: 16px 18px;
+            box-shadow: 0 6px 18px rgba(26, 17, 11, 0.05);
+        }
+        .kpi-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #8f6514; }
+        .kpi-val { font-size: 1.55rem; font-weight: 800; color: #1a110b; margin-top: 2px; line-height: 1.2; }
+        .kpi-sub { font-size: 0.78rem; color: #5c534c; margin-top: 2px; }
+
+        .main-grid {
+            max-width: 1240px;
+            margin: 20px auto 48px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 330px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+        .panel {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(26, 17, 11, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .sec-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #8f6514; }
+        .slider-row { display: flex; flex-direction: column; gap: 3px; }
+        .slider-row label { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 500; }
+        .slider-row input[type="range"] { width: 100%; accent-color: #8f6514; }
+        .select {
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            padding: 8px 11px;
+            border-radius: 9px;
+            border: 1.5px solid #e6dfd5;
+            background: #faf7f2;
+            color: #1a110b;
+        }
+        .pill-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+        }
+        .event-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 10px;
+            border-radius: 9px;
+            border: 1.5px solid #e6dfd5;
+            background: #faf7f2;
+            color: #1a110b;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.79rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .event-pill.on { background: #fdf6e7; border-color: #8f6514; color: #1a110b; }
+        .trigger-btn {
+            border: none;
+            background: #1a110b;
+            color: #dfb15b;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: 9px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .trigger-btn:hover { opacity: 0.9; }
+
+        .btn-gold {
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            background: #dfb15b; color: #1a110b; border: none; border-radius: 10px;
+            padding: 10px 16px; font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 700;
+            cursor: pointer; text-decoration: none;
+        }
+        .btn-dark {
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            background: #1a110b; color: #ffffff; border: none; border-radius: 10px;
+            padding: 10px 16px; font-family: 'Poppins', sans-serif; font-size: 0.88rem; font-weight: 600;
+            cursor: pointer; text-decoration: none;
+        }
+        .btn-outline {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            background: #ffffff; color: #1a110b; border: 1.5px solid #e6dfd5; border-radius: 9px;
+            padding: 7px 12px; font-family: 'Poppins', sans-serif; font-size: 0.82rem; font-weight: 600;
+            cursor: pointer; text-decoration: none;
+        }
+        .btn-outline.active { background: #1a110b; color: #dfb15b; border-color: #1a110b; }
+
+        .telemetry-stack { display: flex; flex-direction: column; gap: 18px; }
+        .scope-card {
+            background: #13110f;
+            border: 1px solid #382c21;
+            border-radius: 16px;
+            padding: 18px;
+            color: #f3ede4;
+            box-shadow: 0 12px 30px rgba(26, 17, 11, 0.16);
+        }
+        .scope-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .scope-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .live-dot {
+            width: 9px; height: 9px; border-radius: 50%; background: #3dd68c;
+            box-shadow: 0 0 8px #3dd68c;
+            animation: blink 1.2s infinite;
+        }
+        .live-dot.paused { background: #dfb15b; box-shadow: none; animation: none; }
+        @keyframes blink { 50% { opacity: 0.35; } }
+        #scope-canvas { width: 100%; height: 220px; display: block; border-radius: 10px; background: #0c0a09; }
+
+        .drive-bar-wrap {
+            background: #231b15;
+            border: 1px solid #3e3126;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-top: 14px;
+        }
+        .drive-bar-head {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.84rem;
+            margin-bottom: 8px;
+        }
+        .drive-track {
+            width: 100%;
+            height: 22px;
+            border-radius: 999px;
+            background: #0f0d0b;
+            overflow: hidden;
+            display: flex;
+            border: 1px solid #44372c;
+        }
+        .seg-base { height: 100%; background: #dfb15b; transition: width 0.2s linear; }
+        .seg-spike { height: 100%; background: #e85d5d; transition: width 0.2s linear; }
+        .drive-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.76rem;
+            color: #c8bcb0;
+            margin-top: 8px;
+        }
+
+        .timeline-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+            gap: 5px;
+            margin-top: 12px;
+        }
+        .day-cell {
+            background: #1e1813;
+            border: 1px solid #382c21;
+            border-radius: 7px;
+            padding: 5px 4px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #bfb2a4;
+        }
+        .day-cell.filled { background: #3b2d18; border-color: #dfb15b; color: #ffffff; }
+        .day-cell.heavy { background: #4a2020; border-color: #e85d5d; color: #ffe3e3; }
+        .day-cell.overwrite { background: #6b1d1d; border-color: #ff6b6b; color: #ffffff; font-weight: 700; }
+
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .log-list {
+            max-height: 220px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .log-item {
+            background: #faf7f2;
+            border: 1px solid #efe9df;
+            border-left: 3px solid #8f6514;
+            border-radius: 0 9px 9px 0;
+            padding: 7px 11px;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .log-item.spike { border-left-color: #c73b3b; background: #fdf5f5; }
+        .log-item.overwrite { border-left-color: #1a110b; background: #f2ece3; font-weight: 600; }
+
+        .site-footer { max-width: 1240px; margin: 40px auto 30px; padding: 0 20px; }
+        .footer-grid {
+            background: #ffffff; border: 1px solid #e6dfd5; border-radius: 16px; padding: 26px 28px 18px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05); display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 24px;
+        }
+        .footer-brand { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .footer-brand i { color: #dfb15b; }
+        .footer-grid p { margin: 0 0 8px; font-size: 0.9rem; color: #4a423b; }
+        .footer-grid h3 { color: #8f6514; margin: 0 0 10px; font-size: 1rem; }
+        .footer-links-list { display: flex; flex-direction: column; gap: 6px; }
+        .footer-links-list a, .footer-contact-link { font-size: 0.92rem; color: #1a110b; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; }
+        .footer-links-list a:hover, .footer-contact-link:hover { color: #8f6514; }
+        .footer-contact-link i { color: #8f6514; width: 16px; text-align: center; }
+        .footer-bottom {
+            grid-column: 1 / -1; border-top: 1px solid #efe9df; padding-top: 12px;
+            font-size: 0.84rem; color: #5c534c; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+        }
+
+        @media (max-width: 980px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .main-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .navbar { flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
+            .nav-links { margin-left: 0; width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 2px; }
+            .nav-link { padding: 6px 8px; font-size: 0.82rem; white-space: nowrap; }
+            .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .kpi-val { font-size: 1.25rem; }
+            #scope-canvas { height: 185px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="brand-logo"><i class="fa-solid fa-shield-halved"></i><span>KR IT SOLUTIONS</span></a>
+        <nav class="nav-links" aria-label="Main Navigation">
+            <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="services.html" class="nav-link active" aria-current="page">Services</a>
+            <a href="portal.html" class="nav-link"><i class="fa-solid fa-user-shield"></i> Portal</a>
+            <a href="cart.html" class="nav-link"><i class="fa-solid fa-cart-shopping"></i> Cart <span id="cart-count" class="cart-badge">0</span></a>
+        </nav>
+    </header>
+
+    <section class="hero-strip">
+        <div class="hero-inner">
+            <div>
+                <span class="hero-kicker">Interactive Telemetry Lab</span>
+                <h1>Live HDD Storage Telemetry Simulator</h1>
+                <p>Watch real-time bitrate spikes from birds, wind, stray dogs, and night vehicles chew through a surveillance hard drive day by day — and size your NVR drive properly before buying.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <a href="configurator.html" class="btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.5);">
+                    <i class="fa-solid fa-cube"></i> 3D Floor Plan
+                </a>
+                <a id="hero-wa-btn" href="https://wa.me/917019163991" target="_blank" rel="noopener noreferrer" class="btn-gold">
+                    <i class="fa-brands fa-whatsapp"></i> Get HDD Quote
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">Live Bitrate</div>
+            <div id="kpi-bitrate" class="kpi-val">0.0 Mbps</div>
+            <div id="kpi-bitrate-sub" class="kpi-sub">Base stream</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Est. Retention</div>
+            <div id="kpi-days" class="kpi-val">0 days</div>
+            <div id="kpi-days-sub" class="kpi-sub">Before loop overwrite</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Avg Usage / Day</div>
+            <div id="kpi-daily" class="kpi-val">0 GB</div>
+            <div id="kpi-overhead" class="kpi-sub">+0% spike overhead</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Simulated Clock</div>
+            <div id="kpi-clock" class="kpi-val">Day 1</div>
+            <div id="kpi-drive-pct" class="kpi-sub">0.0% drive full</div>
+        </div>
+    </section>
+
+    <main class="main-grid">
+        <!-- Controls -->
+        <aside class="panel">
+            <div class="sec-label">System Configuration</div>
+
+            <div class="slider-row">
+                <label><span>Cameras</span><span id="val-cams">4 cameras</span></label>
+                <input id="sim-cams" type="range" min="1" max="32" value="4">
+            </div>
+
+            <div>
+                <div style="font-size:0.82rem;font-weight:500;margin-bottom:4px;">Resolution</div>
+                <select id="sim-res" class="select">
+                    <option value="2">2MP Full HD (1080p)</option>
+                    <option value="3">3MP Color / 4G</option>
+                    <option value="5" selected>5MP HD (2560×1920)</option>
+                    <option value="8">4K Ultra HD (8MP)</option>
+                </select>
+            </div>
+
+            <div>
+                <div style="font-size:0.82rem;font-weight:500;margin-bottom:4px;">Compression Codec</div>
+                <select id="sim-codec" class="select">
+                    <option value="1.0">H.264 (Higher Storage)</option>
+                    <option value="0.62">H.265 (Efficient)</option>
+                    <option value="0.44" selected>H.265+ / Smart AI Codec</option>
+                </select>
+            </div>
+
+            <div>
+                <div style="font-size:0.82rem;font-weight:500;margin-bottom:4px;">Recording Mode</div>
+                <select id="sim-mode" class="select">
+                    <option value="continuous" selected>24×7 Continuous + Spikes</option>
+                    <option value="motion">Smart Motion / Event Only</option>
+                </select>
+            </div>
+
+            <div>
+                <div style="font-size:0.82rem;font-weight:500;margin-bottom:4px;">Surveillance HDD Size</div>
+                <select id="sim-hdd" class="select">
+                    <option value="1">1 TB (~930 GB usable)</option>
+                    <option value="2" selected>2 TB (~1,860 GB usable)</option>
+                    <option value="4">4 TB (~3,720 GB usable)</option>
+                    <option value="6">6 TB (~5,580 GB usable)</option>
+                    <option value="8">8 TB (~7,450 GB usable)</option>
+                    <option value="16">16 TB (~14,900 GB usable)</option>
+                </select>
+            </div>
+
+            <div class="sec-label" style="margin-top:6px;">Ambient Noise Sources (Auto)</div>
+            <div class="pill-grid">
+                <button type="button" class="event-pill on" data-ev="birds"><i class="fa-solid fa-dove"></i> Birds</button>
+                <button type="button" class="event-pill on" data-ev="wind"><i class="fa-solid fa-wind"></i> Wind &amp; Trees</button>
+                <button type="button" class="event-pill on" data-ev="dogs"><i class="fa-solid fa-dog"></i> Stray Dogs</button>
+                <button type="button" class="event-pill on" data-ev="vehicles"><i class="fa-solid fa-car"></i> Rain/Traffic</button>
+            </div>
+
+            <div class="sec-label" style="margin-top:6px;">Trigger Live Spike Now</div>
+            <div class="pill-grid">
+                <button type="button" class="trigger-btn" data-trigger="birds"><i class="fa-solid fa-bolt"></i> Flock of Birds</button>
+                <button type="button" class="trigger-btn" data-trigger="wind"><i class="fa-solid fa-bolt"></i> Monsoon Gust</button>
+                <button type="button" class="trigger-btn" data-trigger="dogs"><i class="fa-solid fa-bolt"></i> Gate Dog Bark</button>
+                <button type="button" class="trigger-btn" data-trigger="vehicles"><i class="fa-solid fa-bolt"></i> Night Truck</button>
+            </div>
+
+            <a href="services.html#package-builder" class="btn-gold" style="margin-top:6px;">
+                <i class="fa-solid fa-sliders"></i> Build Matching CCTV Kit
+            </a>
+        </aside>
+
+        <!-- Right Telemetry Stage -->
+        <section class="telemetry-stack">
+            <div class="scope-card">
+                <div class="scope-head">
+                    <div class="scope-title">
+                        <span id="live-dot" class="live-dot"></span>
+                        <span>Real-Time Bitrate Oscilloscope (Mbps)</span>
+                    </div>
+                    <div class="controls-bar">
+                        <button id="btn-play" type="button" class="btn-outline active"><i class="fa-solid fa-pause"></i> Pause</button>
+                        <button type="button" class="btn-outline" data-speed="1">1×</button>
+                        <button type="button" class="btn-outline active" data-speed="10">10×</button>
+                        <button type="button" class="btn-outline" data-speed="60">60×</button>
+                        <button id="btn-reset" type="button" class="btn-outline"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                    </div>
+                </div>
+
+                <canvas id="scope-canvas"></canvas>
+
+                <div class="drive-bar-wrap">
+                    <div class="drive-bar-head">
+                        <strong id="drive-label">2 TB Surveillance HDD Fill</strong>
+                        <span id="drive-stats">0 GB / 1,860 GB usable</span>
+                    </div>
+                    <div class="drive-track">
+                        <div id="seg-base" class="seg-base" style="width:0%;"></div>
+                        <div id="seg-spike" class="seg-spike" style="width:0%;"></div>
+                    </div>
+                    <div class="drive-legend">
+                        <span><strong style="color:#dfb15b;">■</strong> Baseline Video Stream</span>
+                        <span><strong style="color:#e85d5d;">■</strong> Motion / Noise Spike Overhead</span>
+                        <span id="overwrite-flag" style="margin-left:auto;color:#dfb15b;font-weight:600;"></span>
+                    </div>
+                </div>
+
+                <div id="timeline-strip" class="timeline-strip" aria-label="Day-by-day drive fill timeline"></div>
+            </div>
+
+            <div class="panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <h2 style="margin:0;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+                        <i class="fa-solid fa-terminal" style="color:#8f6514;"></i> Telemetry Event Log
+                    </h2>
+                    <span id="rec-nvr-badge" style="font-size:0.78rem;font-weight:700;background:#fdf6e7;border:1px solid #e6cfa0;color:#8f6514;padding:3px 10px;border-radius:999px;">Recommended: 16ch SMART NVR</span>
+                </div>
+                <div id="log-list" class="log-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand"><i class="fa-solid fa-shield-halved"></i><span>KR IT SOLUTIONS</span></div>
+                <p>CCTV cameras, 4G solar setups, and expert installation across Kalaburagi — 7+ years of experience and 1,000+ completed installations.</p>
+                <p><strong>Hours:</strong> Mon – Sat: 9:30 AM – 7:30 PM<br>Sunday: By Appointment</p>
+            </div>
+            <div>
+                <h3>Company</h3>
+                <div class="footer-links-list">
+                    <a href="about_us.html">About Us</a>
+                    <a href="products.html">Products</a>
+                    <a href="services.html">Services</a>
+                    <a href="configurator.html">3D Floor Plan Configurator</a>
+                    <a href="portal.html">Customer Portal</a>
+                    <a href="contactus.html">Contact Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <div class="footer-links-list">
+                    <p><i class="fa-solid fa-location-dot" style="color:#8f6514;margin-right:6px;"></i>Prashant Nagar 'B', Kalaburagi, Karnataka</p>
+                    <a class="footer-contact-link" href="tel:+917019163991"><i class="fa-solid fa-phone"></i> +91 7019163991</a>
+                    <a class="footer-contact-link" href="https://wa.me/917019163991" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp Support</a>
+                    <a class="footer-contact-link" href="mailto:connect@kritsolutions.in"><i class="fa-solid fa-envelope"></i> connect@kritsolutions.in</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 KR IT SOLUTIONS. All rights reserved.<sub style="display:block;font-size:0.75rem;line-height:1.4;vertical-align:baseline;margin-top:2px;color:#6e645c;">made by Kiran Patange</sub></span>
+                <span>Safety &bull; Trust &bull; Technology</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const BASE_MBPS_PER_CAM = { 2: 2.2, 3: 3.1, 5: 4.5, 8: 7.8 };
+        const EVENT_TYPES = {
+            birds: { label: 'Birds crossed lens', boost: 0.35, duration: 5, prob: 0.045 },
+            wind: { label: 'Wind & moving trees', boost: 0.58, duration: 12, prob: 0.032 },
+            dogs: { label: 'Stray dog triggered IR', boost: 0.48, duration: 8, prob: 0.030 },
+            vehicles: { label: 'Rain / vehicle headlights', boost: 0.85, duration: 10, prob: 0.025 }
+        };
+
+        const els = {
+            cams: document.getElementById('sim-cams'),
+            valCams: document.getElementById('val-cams'),
+            res: document.getElementById('sim-res'),
+            codec: document.getElementById('sim-codec'),
+            mode: document.getElementById('sim-mode'),
+            hdd: document.getElementById('sim-hdd'),
+            kpiBitrate: document.getElementById('kpi-bitrate'),
+            kpiBitrateSub: document.getElementById('kpi-bitrate-sub'),
+            kpiDays: document.getElementById('kpi-days'),
+            kpiDaysSub: document.getElementById('kpi-days-sub'),
+            kpiDaily: document.getElementById('kpi-daily'),
+            kpiOverhead: document.getElementById('kpi-overhead'),
+            kpiClock: document.getElementById('kpi-clock'),
+            kpiPct: document.getElementById('kpi-drive-pct'),
+            btnPlay: document.getElementById('btn-play'),
+            btnReset: document.getElementById('btn-reset'),
+            liveDot: document.getElementById('live-dot'),
+            scope: document.getElementById('scope-canvas'),
+            driveLabel: document.getElementById('drive-label'),
+            driveStats: document.getElementById('drive-stats'),
+            segBase: document.getElementById('seg-base'),
+            segSpike: document.getElementById('seg-spike'),
+            overwriteFlag: document.getElementById('overwrite-flag'),
+            timeline: document.getElementById('timeline-strip'),
+            logList: document.getElementById('log-list'),
+            nvrBadge: document.getElementById('rec-nvr-badge'),
+            waBtn: document.getElementById('hero-wa-btn')
+        };
+
+        const ctx = els.scope.getContext('2d');
+        const state = {
+            running: true,
+            speed: 10,
+            enabled: { birds: true, wind: true, dogs: true, vehicles: true },
+            samples: Array(90).fill(0),
+            spikeSamples: Array(90).fill(0),
+            activeSpikes: [],
+            simMinutes: 0,
+            baseGB: 0,
+            spikeGB: 0,
+            overwrites: 0,
+            dayLog: []
+        };
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+
+        function getConfig() {
+            const cams = Number(els.cams.value);
+            const res = Number(els.res.value);
+            const codec = Number(els.codec.value);
+            const mode = els.mode.value;
+            const hddTb = Number(els.hdd.value);
+            const usableGB = Math.round(hddTb * 931);
+            const baseMbps = cams * BASE_MBPS_PER_CAM[res] * codec * (mode === 'motion' ? 0.28 : 1.0);
+            return { cams, res, codec, mode, hddTb, usableGB, baseMbps };
+        }
+
+        function addLog(text, cls = '') {
+            const div = document.createElement('div');
+            div.className = `log-item ${cls}`;
+            const day = Math.floor(state.simMinutes / 1440) + 1;
+            const hr = Math.floor((state.simMinutes % 1440) / 60);
+            const min = Math.floor(state.simMinutes % 60);
+            const stamp = `Day ${day} · ${String(hr).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+            const left = document.createElement('span');
+            left.textContent = text;
+            const right = document.createElement('span');
+            right.style.cssText = 'color:#6e645c;white-space:nowrap;font-size:0.74rem;';
+            right.textContent = stamp;
+            div.append(left, right);
+            els.logList.prepend(div);
+            while (els.logList.children.length > 25) els.logList.lastChild.remove();
+        }
+
+        function triggerSpike(key, manual = false) {
+            const cfg = getConfig();
+            const ev = EVENT_TYPES[key];
+            if (!ev) return;
+            const mult = cfg.mode === 'motion' ? 2.4 : 1.0;
+            const extraMbps = cfg.baseMbps * ev.boost * mult * (0.8 + Math.random() * 0.45);
+            state.activeSpikes.push({ key, extraMbps, remaining: ev.duration });
+            addLog(`${manual ? 'Manual: ' : ''}${ev.label} (+${extraMbps.toFixed(1)} Mbps)`, 'spike');
+        }
+
+        function renderTimeline(usableGB) {
+            els.timeline.innerHTML = '';
+            const recent = state.dayLog.slice(-18);
+            recent.forEach((d) => {
+                const cell = document.createElement('div');
+                const cls = d.overwrite ? 'day-cell overwrite' : d.heavy ? 'day-cell heavy' : 'day-cell filled';
+                cell.className = cls;
+                cell.textContent = `D${d.day}\n${Math.round(d.gb)}G`;
+                cell.title = `Day ${d.day}: ${d.gb.toFixed(1)} GB written`;
+                els.timeline.appendChild(cell);
+            });
+            const pct = usableGB ? Math.min(100, ((state.baseGB + state.spikeGB) / usableGB) * 100) : 0;
+            els.kpiPct.textContent = `${pct.toFixed(1)}% drive full`;
+        }
+
+        function updateMeta() {
+            const cfg = getConfig();
+            els.valCams.textContent = `${cfg.cams} camera${cfg.cams === 1 ? '' : 's'}`;
+            els.driveLabel.textContent = `${cfg.hddTb} TB Surveillance HDD Fill`;
+            const nvr = cfg.cams <= 16 ? '16ch SMART NVR' : cfg.cams <= 64 ? 'CORE GUARD 64ch AI NVR' : '128CH 8SATA AI NVR';
+            els.nvrBadge.textContent = `Recommended: ${nvr}`;
+            const avgDailyBaseGB = (cfg.baseMbps * 86400) / 8000;
+            const activeNoiseFactor = Object.entries(state.enabled).reduce((sum, [k, on]) => sum + (on ? EVENT_TYPES[k].boost * 0.25 : 0), 0);
+            const estDailyGB = avgDailyBaseGB * (1 + activeNoiseFactor * (cfg.mode === 'motion' ? 1.8 : 1.0));
+            const estDays = estDailyGB > 0 ? cfg.usableGB / estDailyGB : 0;
+            els.kpiDays.textContent = `${Math.max(1, Math.floor(estDays))} days`;
+            els.kpiDaysSub.textContent = `With ${cfg.hddTb} TB (${cfg.usableGB} GB usable)`;
+            els.kpiDaily.textContent = `${estDailyGB.toFixed(0)} GB`;
+            els.kpiOverhead.textContent = `+${Math.round(activeNoiseFactor * 100)}% noise/event overhead`;
+
+            const waMsg = `Hello KR IT SOLUTIONS, I tested your Storage Simulator:\n- ${cfg.cams} × ${cfg.res}MP cameras (${cfg.mode === 'motion' ? 'Motion' : '24×7'})\n- Target HDD: ${cfg.hddTb} TB (~${Math.floor(estDays)} days retention)\n- Recommended: ${nvr}\nPlease share a quote.`;
+            els.waBtn.href = `https://wa.me/917019163991?text=${encodeURIComponent(waMsg)}`;
+        }
+
+        function resetSim() {
+            state.baseGB = 0;
+            state.spikeGB = 0;
+            state.simMinutes = 0;
+            state.overwrites = 0;
+            state.activeSpikes = [];
+            state.dayLog = [{ day: 1, gb: 0, heavy: false, overwrite: false }];
+            state.samples = Array(90).fill(0);
+            state.spikeSamples = Array(90).fill(0);
+            els.logList.innerHTML = '';
+            els.overwriteFlag.textContent = '';
+            addLog('Telemetry simulator started — drive freshly formatted.');
+            updateMeta();
+            renderTimeline(getConfig().usableGB);
+        }
+
+        function stepSim() {
+            const cfg = getConfig();
+            if (!state.running) return;
+
+            // Random natural event bursts
+            Object.entries(EVENT_TYPES).forEach(([key, ev]) => {
+                if (state.enabled[key] && Math.random() < ev.prob * (state.speed / 12)) {
+                    triggerSpike(key, false);
+                }
+            });
+
+            let spikeMbps = 0;
+            state.activeSpikes = state.activeSpikes.filter((sp) => {
+                spikeMbps += sp.extraMbps * (0.7 + Math.random() * 0.5);
+                sp.remaining -= 1;
+                return sp.remaining > 0;
+            });
+
+            const jitter = 0.94 + Math.random() * 0.12;
+            const liveBase = cfg.baseMbps * jitter;
+            const totalMbps = liveBase + spikeMbps;
+
+            state.samples.push(totalMbps);
+            state.samples.shift();
+            state.spikeSamples.push(spikeMbps);
+            state.spikeSamples.shift();
+
+            // Advance simulated time (minutes per 250ms tick)
+            const dtMin = state.speed * 18;
+            const prevDay = Math.floor(state.simMinutes / 1440) + 1;
+            state.simMinutes += dtMin;
+            const curDay = Math.floor(state.simMinutes / 1440) + 1;
+
+            const dtSec = dtMin * 60;
+            const dBaseGB = (liveBase * dtSec) / 8000;
+            const dSpikeGB = (spikeMbps * dtSec) / 8000;
+            state.baseGB += dBaseGB;
+            state.spikeGB += dSpikeGB;
+
+            if (curDay !== prevDay) {
+                state.dayLog.push({ day: curDay, gb: 0, heavy: false, overwrite: false });
+            }
+            const curEntry = state.dayLog[state.dayLog.length - 1];
+            curEntry.gb += dBaseGB + dSpikeGB;
+            if (dSpikeGB > dBaseGB * 0.25) curEntry.heavy = true;
+
+            if (state.baseGB + state.spikeGB >= cfg.usableGB) {
+                state.overwrites++;
+                curEntry.overwrite = true;
+                els.overwriteFlag.textContent = `Loop Overwrite #${state.overwrites} active`;
+                addLog(`Drive reached 100% — oldest footage overwritten (Cycle #${state.overwrites})`, 'overwrite');
+                state.baseGB = state.baseGB * 0.92;
+                state.spikeGB = state.spikeGB * 0.92;
+            }
+
+            els.kpiBitrate.textContent = `${totalMbps.toFixed(1)} Mbps`;
+            els.kpiBitrateSub.textContent = spikeMbps > 0.2 ? `Base ${liveBase.toFixed(1)} + ${spikeMbps.toFixed(1)} spike` : 'Steady baseline stream';
+            els.kpiClock.textContent = `Day ${curDay}`;
+            const totalUsed = Math.min(cfg.usableGB, state.baseGB + state.spikeGB);
+            els.driveStats.textContent = `${totalUsed.toFixed(0)} GB / ${cfg.usableGB.toLocaleString()} GB usable`;
+            els.segBase.style.width = `${Math.min(100, (state.baseGB / cfg.usableGB) * 100)}%`;
+            els.segSpike.style.width = `${Math.min(100, (state.spikeGB / cfg.usableGB) * 100)}%`;
+
+            renderTimeline(cfg.usableGB);
+            drawScope(cfg.baseMbps);
+        }
+
+        function drawScope(baseMbps) {
+            const w = els.scope.clientWidth || 700;
+            const h = els.scope.clientHeight || 220;
+            els.scope.width = w;
+            els.scope.height = h;
+            ctx.fillStyle = '#0c0a09';
+            ctx.fillRect(0, 0, w, h);
+
+            // Grid lines
+            ctx.strokeStyle = 'rgba(223,177,91,0.12)';
+            ctx.lineWidth = 1;
+            for (let i = 1; i < 4; i++) {
+                const y = (h / 4) * i;
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+
+            const maxVal = Math.max(baseMbps * 2.5, ...state.samples, 5);
+            const stepX = w / (state.samples.length - 1);
+
+            // Total bitrate line
+            ctx.beginPath();
+            state.samples.forEach((v, i) => {
+                const x = i * stepX;
+                const y = h - 18 - (v / maxVal) * (h - 34);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.strokeStyle = '#dfb15b';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Fill under curve
+            ctx.lineTo(w, h);
+            ctx.lineTo(0, h);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(223,177,91,0.14)';
+            ctx.fill();
+
+            // Spike overlay bars
+            ctx.fillStyle = 'rgba(232,93,93,0.75)';
+            state.spikeSamples.forEach((sp, i) => {
+                if (sp <= 0.05) return;
+                const x = i * stepX;
+                const barH = (sp / maxVal) * (h - 34);
+                ctx.fillRect(x - 1.5, h - 18 - barH, 3, barH);
+            });
+
+            ctx.fillStyle = '#9f9387';
+            ctx.font = '11px Poppins, sans-serif';
+            ctx.fillText(`Peak scale: ${maxVal.toFixed(0)} Mbps`, 10, 16);
+        }
+
+        [els.cams, els.res, els.codec, els.mode, els.hdd].forEach((el) => {
+            el.addEventListener('input', updateMeta);
+            el.addEventListener('change', () => { updateMeta(); resetSim(); });
+        });
+
+        document.querySelectorAll('.event-pill[data-ev]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const ev = btn.dataset.ev;
+                state.enabled[ev] = !state.enabled[ev];
+                btn.classList.toggle('on', state.enabled[ev]);
+                updateMeta();
+            });
+        });
+        document.querySelectorAll('[data-trigger]').forEach((btn) => {
+            btn.addEventListener('click', () => triggerSpike(btn.dataset.trigger, true));
+        });
+        document.querySelectorAll('[data-speed]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-speed]').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.speed = Number(btn.dataset.speed);
+            });
+        });
+        els.btnPlay.addEventListener('click', () => {
+            state.running = !state.running;
+            els.btnPlay.classList.toggle('active', state.running);
+            els.liveDot.classList.toggle('paused', !state.running);
+            els.btnPlay.innerHTML = state.running
+                ? '<i class="fa-solid fa-pause"></i> Pause'
+                : '<i class="fa-solid fa-play"></i> Play';
+        });
+        els.btnReset.addEventListener('click', resetSim);
+
+        updateCartCount();
+        resetSim();
+        setInterval(stepSim, 260);
+    </script>
+    <script src="/pwa.js" defer></script>
+</body>
+</html>

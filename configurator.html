@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D CCTV Floor Plan Configurator | KR IT SOLUTIONS</title>
+    <meta name="description" content="Upload your floor plan, place 3D CCTV cameras on walls, simulate blind spots, day/night lighting, and IR cones in WebGL before you buy.">
+    <link rel="canonical" href="https://kritsolutions.vercel.app/configurator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KR IT SOLUTIONS">
+    <meta property="og:title" content="3D CCTV Floor Plan Configurator | KR IT SOLUTIONS">
+    <meta property="og:description" content="Design your home, shop, or office CCTV layout in interactive 3D with live blind-spot heatmaps, day/night lighting, and IR cones.">
+    <meta property="og:url" content="https://kritsolutions.vercel.app/configurator.html">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1a110b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="KR IT">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #faf7f2;
+            background-image: url("images/doddle1.webp");
+            background-repeat: repeat;
+            background-size: 480px auto;
+            color: #1a110b;
+            margin: 0;
+            line-height: 1.55;
+        }
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            padding: 12px 24px;
+            box-shadow: 0 2px 8px rgba(26, 17, 11, 0.08);
+        }
+        .brand-logo {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #1a110b;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .brand-logo i { color: #dfb15b; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+        }
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: #1a110b;
+            text-decoration: none;
+        }
+        .nav-link:hover, .nav-link.active { color: #8f6514; background: #faf7f2; }
+        .nav-link.active { font-weight: 600; }
+        .cart-badge {
+            background: #dfb15b;
+            color: #1a110b;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+
+        .hero-strip {
+            background: linear-gradient(110deg, #1a110b 0%, #2d1e14 100%);
+            color: #ffffff;
+            padding: 26px 20px;
+        }
+        .hero-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .hero-kicker {
+            display: inline-block;
+            color: #dfb15b;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .hero-inner h1 {
+            margin: 2px 0 4px;
+            font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+            font-weight: 800;
+        }
+        .hero-inner p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #f3ede4;
+            max-width: 680px;
+        }
+        .stat-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .stat-chip {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(223, 177, 91, 0.45);
+            border-radius: 12px;
+            padding: 8px 14px;
+            min-width: 105px;
+        }
+        .stat-chip .label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            color: #dfb15b;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .stat-chip .val {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .workspace {
+            max-width: 1320px;
+            margin: 22px auto 48px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 330px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+        .panel {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 8px 24px rgba(26, 17, 11, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .panel-section {
+            border-bottom: 1px solid #efe9df;
+            padding-bottom: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .panel-section:last-child { border-bottom: none; padding-bottom: 0; }
+        .sec-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #8f6514;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .preset-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+        .pill-btn {
+            border: 1.5px solid #e6dfd5;
+            background: #faf7f2;
+            color: #1a110b;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 6px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .pill-btn:hover { border-color: #8f6514; color: #8f6514; }
+        .pill-btn.active { background: #1a110b; border-color: #1a110b; color: #dfb15b; }
+
+        .file-upload-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: #faf7f2;
+            border: 1.5px dashed #c9bca8;
+            color: #1a110b;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 9px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .file-upload-btn:hover { border-color: #8f6514; color: #8f6514; }
+        .select, .input-range {
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+        }
+        .select {
+            font-size: 0.84rem;
+            padding: 8px 10px;
+            border-radius: 9px;
+            border: 1.5px solid #e6dfd5;
+            background: #faf7f2;
+            color: #1a110b;
+        }
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .slider-row label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.79rem;
+            font-weight: 500;
+            color: #2b2623;
+        }
+        .slider-row input[type="range"] {
+            width: 100%;
+            accent-color: #8f6514;
+        }
+        .toggle-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .toggle-pill {
+            flex: 1;
+            min-width: 120px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 7px 10px;
+            border-radius: 9px;
+            border: 1.5px solid #e6dfd5;
+            background: #faf7f2;
+            color: #1a110b;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .toggle-pill.on { background: #fdf6e7; border-color: #8f6514; color: #8f6514; }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: #dfb15b;
+            color: #1a110b;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-gold:hover { background: #cfa045; }
+        .btn-dark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: #1a110b;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-danger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #fdf2f2;
+            color: #a61b1b;
+            border: 1px solid #f5c2c2;
+            border-radius: 9px;
+            padding: 7px 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.79rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-place-active {
+            background: #1f5c30 !important;
+            color: #ffffff !important;
+        }
+
+        /* Viewport */
+        .stage-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(26, 17, 11, 0.06);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .stage-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 16px;
+            background: #faf7f2;
+            border-bottom: 1px solid #e6dfd5;
+            font-size: 0.82rem;
+            color: #4a423b;
+        }
+        .stage-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 4px;
+        }
+        #viewport-3d {
+            position: relative;
+            width: 100%;
+            height: 540px;
+            background: #1a110b;
+            overflow: hidden;
+            touch-action: none;
+        }
+        #viewport-3d canvas { display: block; width: 100%; height: 100%; }
+        .stage-hint {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(26, 17, 11, 0.8);
+            color: #f3ede4;
+            border: 1px solid rgba(223, 177, 91, 0.45);
+            border-radius: 10px;
+            padding: 6px 11px;
+            font-size: 0.76rem;
+            pointer-events: none;
+            z-index: 4;
+        }
+        .mode-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(223, 177, 91, 0.94);
+            color: #1a110b;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            z-index: 4;
+        }
+        .cam-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 190px;
+            overflow-y: auto;
+        }
+        .cam-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 7px 10px;
+            border-radius: 9px;
+            border: 1px solid #e6dfd5;
+            background: #faf7f2;
+            font-size: 0.79rem;
+            cursor: pointer;
+        }
+        .cam-item.selected {
+            background: #fdf6e7;
+            border-color: #8f6514;
+            font-weight: 600;
+        }
+        .cam-summary-bar {
+            padding: 14px 18px;
+            border-top: 1px solid #e6dfd5;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #ffffff;
+        }
+        .cam-summary-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 999;
+            background: #1a110b;
+            color: #ffffff;
+            border: 1px solid #dfb15b;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.88rem;
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .toast a { color: #dfb15b; font-weight: 600; margin-left: 8px; text-decoration: none; }
+
+        /* Footer */
+        .site-footer { max-width: 1320px; margin: 40px auto 30px; padding: 0 20px; }
+        .footer-grid {
+            background: #ffffff;
+            border: 1px solid #e6dfd5;
+            border-radius: 16px;
+            padding: 26px 28px 18px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05);
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1.2fr;
+            gap: 24px;
+        }
+        .footer-brand { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .footer-brand i { color: #dfb15b; }
+        .footer-grid p { margin: 0 0 8px; font-size: 0.9rem; color: #4a423b; }
+        .footer-grid h3 { color: #8f6514; margin: 0 0 10px; font-size: 1rem; }
+        .footer-links-list { display: flex; flex-direction: column; gap: 6px; }
+        .footer-links-list a, .footer-contact-link { font-size: 0.92rem; color: #1a110b; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; }
+        .footer-links-list a:hover, .footer-contact-link:hover { color: #8f6514; }
+        .footer-contact-link i { color: #8f6514; width: 16px; text-align: center; }
+        .footer-bottom {
+            grid-column: 1 / -1;
+            border-top: 1px solid #efe9df;
+            padding-top: 12px;
+            font-size: 0.84rem;
+            color: #5c534c;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        @media (max-width: 960px) {
+            .workspace { grid-template-columns: 1fr; }
+            #viewport-3d { height: 400px; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .navbar { flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
+            .nav-links { margin-left: 0; width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 2px; }
+            .nav-link { padding: 6px 8px; font-size: 0.82rem; white-space: nowrap; }
+            #viewport-3d { height: 340px; }
+            .cam-summary-actions { width: 100%; }
+            .cam-summary-actions > * { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="brand-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>KR IT SOLUTIONS</span>
+        </a>
+        <nav class="nav-links" aria-label="Main Navigation">
+            <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="services.html" class="nav-link active" aria-current="page">Services</a>
+            <a href="portal.html" class="nav-link"><i class="fa-solid fa-user-shield"></i> Portal</a>
+            <a href="cart.html" class="nav-link"><i class="fa-solid fa-cart-shopping"></i> Cart <span id="cart-count" class="cart-badge">0</span></a>
+        </nav>
+    </header>
+
+    <section class="hero-strip">
+        <div class="hero-inner">
+            <div>
+                <span class="hero-kicker">WebGL Interactive Planner</span>
+                <h1>3D CCTV Floor Plan Configurator</h1>
+                <p>Upload your house blueprint (or pick a preset), place 3D cameras on walls, rotate pan/tilt angles, toggle day/night lighting, and inspect real-time blind spots before you buy.</p>
+            </div>
+            <div class="stat-chips">
+                <div class="stat-chip">
+                    <div class="label">Coverage</div>
+                    <div id="stat-coverage" class="val">0%</div>
+                </div>
+                <div class="stat-chip">
+                    <div class="label">Blind Spot</div>
+                    <div id="stat-blind" class="val">100%</div>
+                </div>
+                <div class="stat-chip">
+                    <div class="label">Cameras</div>
+                    <div id="stat-cams" class="val">0</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="workspace">
+        <!-- Left Controls Panel -->
+        <aside class="panel">
+            <div class="panel-section">
+                <div class="sec-label"><span>1. Floor Plan Layout</span></div>
+                <div class="preset-row">
+                    <button type="button" class="pill-btn active" data-preset="home">Home</button>
+                    <button type="button" class="pill-btn" data-preset="shop">Shop</button>
+                    <button type="button" class="pill-btn" data-preset="office">Office</button>
+                </div>
+                <label class="file-upload-btn" for="blueprint-upload">
+                    <i class="fa-solid fa-upload"></i> Upload Blueprint Image
+                </label>
+                <input id="blueprint-upload" type="file" accept="image/png,image/jpeg,image/webp" style="display:none;">
+                <button id="btn-clear-blueprint" type="button" class="pill-btn" style="display:none;">Clear Uploaded Blueprint</button>
+                <div class="slider-row">
+                    <label><span>Floor Width</span><span id="val-width">12 m</span></label>
+                    <input id="floor-width" type="range" min="6" max="26" step="1" value="12">
+                </div>
+                <div class="slider-row">
+                    <label><span>Floor Depth</span><span id="val-depth">10 m</span></label>
+                    <input id="floor-depth" type="range" min="6" max="22" step="1" value="10">
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <div class="sec-label"><span>2. Add 3D Camera</span></div>
+                <select id="camera-model" class="select" aria-label="Camera model">
+                    <option value="2MP DUAL LIGHT HD Dome">2MP Dual Light Dome (FOV 92° · IR 10m)</option>
+                    <option value="2MP DUAL LIGHT HD BULLET">2MP Dual Light Bullet (FOV 85° · IR 14m)</option>
+                    <option value="5MP WARM METAL BULLET CAMERA">5MP Warm Metal Bullet (FOV 90° · IR 16m)</option>
+                    <option value="5MP SMART AI CAMERA">5MP Smart AI Camera (FOV 96° · IR 18m)</option>
+                    <option value="3MP SOLAR CAMERA">3MP Solar Camera (FOV 110° · IR 12m)</option>
+                    <option value="5MP 36x ZOOM PTZ">5MP 36x Zoom PTZ (FOV 65° · IR 24m)</option>
+                </select>
+                <button id="btn-place-mode" type="button" class="btn-gold">
+                    <i class="fa-solid fa-plus-circle"></i> Click Floor/Wall to Place Camera
+                </button>
+            </div>
+
+            <div class="panel-section">
+                <div class="sec-label"><span>3. Selected Camera</span></div>
+                <div id="cam-list" class="cam-list"></div>
+                <div id="selected-controls" style="display:none;flex-direction:column;gap:8px;margin-top:4px;">
+                    <div class="slider-row">
+                        <label><span>Pan Angle</span><span id="val-pan">0°</span></label>
+                        <input id="cam-pan" type="range" min="0" max="359" value="0">
+                    </div>
+                    <div class="slider-row">
+                        <label><span>Mount Height</span><span id="val-height">2.6 m</span></label>
+                        <input id="cam-height" type="range" min="1.6" max="4.5" step="0.1" value="2.6">
+                    </div>
+                    <div class="slider-row">
+                        <label><span>Lens FOV Angle</span><span id="val-fov">92°</span></label>
+                        <input id="cam-fov" type="range" min="40" max="135" value="92">
+                    </div>
+                    <div class="slider-row">
+                        <label><span>IR Cone Range</span><span id="val-range">10 m</span></label>
+                        <input id="cam-range" type="range" min="4" max="26" step="0.5" value="10">
+                    </div>
+                    <button id="btn-delete-cam" type="button" class="btn-danger">
+                        <i class="fa-solid fa-trash-can"></i> Remove Selected Camera
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <div class="sec-label"><span>4. Lighting &amp; Simulation</span></div>
+                <div class="slider-row">
+                    <label><span>Time of Day (Day → Night IR)</span><span id="val-light">Day</span></label>
+                    <input id="time-of-day" type="range" min="0" max="100" value="20">
+                </div>
+                <div class="toggle-row">
+                    <button id="btn-toggle-cones" type="button" class="toggle-pill on"><i class="fa-solid fa-wifi"></i> IR Cones</button>
+                    <button id="btn-toggle-heatmap" type="button" class="toggle-pill on"><i class="fa-solid fa-border-all"></i> Blind Spots</button>
+                </div>
+                <div class="toggle-row">
+                    <button id="btn-top-view" type="button" class="pill-btn" style="flex:1;">Top View</button>
+                    <button id="btn-iso-view" type="button" class="pill-btn" style="flex:1;">3D Orbit View</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right 3D Canvas Stage -->
+        <section class="stage-card">
+            <div class="stage-bar">
+                <div class="stage-legend">
+                    <span><i class="dot" style="background:#2ca85d;"></i>Covered Area</span>
+                    <span><i class="dot" style="background:#c73b3b;"></i>Blind Spot</span>
+                    <span><i class="dot" style="background:#dfb15b;"></i>Day FOV Cone</span>
+                    <span><i class="dot" style="background:#43d4c4;"></i>Night IR Cone</span>
+                </div>
+                <span id="renderer-status">Initializing WebGL...</span>
+            </div>
+
+            <div id="viewport-3d">
+                <div id="stage-hint" class="stage-hint">Drag to orbit · Scroll to zoom · Drag any camera to reposition</div>
+                <span id="mode-badge" class="mode-badge">WebGL 3D</span>
+            </div>
+
+            <div class="cam-summary-bar">
+                <div style="font-size:0.86rem;color:#4a423b;">
+                    <strong id="kit-rec-text">Recommended: Add cameras to calculate coverage</strong>
+                </div>
+                <div class="cam-summary-actions">
+                    <button id="btn-add-plan-cart" type="button" class="btn-gold">
+                        <i class="fa-solid fa-cart-shopping"></i> Add Layout Kit to Cart
+                    </button>
+                    <a id="btn-wa-plan" class="btn-dark" href="https://wa.me/917019163991" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp"></i> Send Plan on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand"><i class="fa-solid fa-shield-halved"></i><span>KR IT SOLUTIONS</span></div>
+                <p>CCTV cameras, 4G solar setups, and expert installation across Kalaburagi — 7+ years of experience and 1,000+ completed installations.</p>
+                <p><strong>Hours:</strong> Mon – Sat: 9:30 AM – 7:30 PM<br>Sunday: By Appointment</p>
+            </div>
+            <div>
+                <h3>Company</h3>
+                <div class="footer-links-list">
+                    <a href="about_us.html">About Us</a>
+                    <a href="products.html">Products</a>
+                    <a href="services.html">Services</a>
+                    <a href="storage-simulator.html">HDD Storage Simulator</a>
+                    <a href="portal.html">Customer Portal</a>
+                    <a href="contactus.html">Contact Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <div class="footer-links-list">
+                    <p><i class="fa-solid fa-location-dot" style="color:#8f6514;margin-right:6px;"></i>Prashant Nagar 'B', Kalaburagi, Karnataka</p>
+                    <a class="footer-contact-link" href="tel:+917019163991"><i class="fa-solid fa-phone"></i> +91 7019163991</a>
+                    <a class="footer-contact-link" href="https://wa.me/917019163991" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp Support</a>
+                    <a class="footer-contact-link" href="mailto:connect@kritsolutions.in"><i class="fa-solid fa-envelope"></i> connect@kritsolutions.in</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 KR IT SOLUTIONS. All rights reserved.<sub style="display:block;font-size:0.75rem;line-height:1.4;vertical-align:baseline;margin-top:2px;color:#6e645c;">made by Kiran Patange</sub></span>
+                <span>Safety &bull; Trust &bull; Technology</span>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cfg-toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module">
+        const MODEL_SPECS = {
+            '2MP DUAL LIGHT HD Dome': { fov: 92, range: 10, height: 2.6 },
+            '2MP DUAL LIGHT HD BULLET': { fov: 85, range: 14, height: 2.9 },
+            '5MP WARM METAL BULLET CAMERA': { fov: 90, range: 16, height: 3.0 },
+            '5MP SMART AI CAMERA': { fov: 96, range: 18, height: 2.8 },
+            '3MP SOLAR CAMERA': { fov: 110, range: 12, height: 3.2 },
+            '5MP 36x ZOOM PTZ': { fov: 65, range: 24, height: 3.6 }
+        };
+
+        // Walls defined as normalized [x1, z1, x2, z2] in [-0.5..0.5]
+        const PRESETS = {
+            home: {
+                width: 12, depth: 10,
+                walls: [
+                    [-0.5, -0.5, 0.5, -0.5], [0.5, -0.5, 0.5, 0.5], [0.5, 0.5, -0.1, 0.5],
+                    [-0.26, 0.5, -0.5, 0.5], [-0.5, 0.5, -0.5, -0.5],
+                    [-0.08, -0.5, -0.08, 0.0], [0.06, 0.0, 0.5, 0.0], [-0.5, 0.05, -0.22, 0.05]
+                ],
+                cameras: [
+                    { model: '2MP DUAL LIGHT HD Dome', nx: -0.45, nz: -0.45, pan: 42 },
+                    { model: '2MP DUAL LIGHT HD BULLET', nx: 0.45, nz: 0.45, pan: 225 }
+                ]
+            },
+            shop: {
+                width: 14, depth: 9,
+                walls: [
+                    [-0.5, -0.5, 0.5, -0.5], [0.5, -0.5, 0.5, 0.5],
+                    [0.5, 0.5, 0.16, 0.5], [-0.16, 0.5, -0.5, 0.5], [-0.5, 0.5, -0.5, -0.5],
+                    [-0.18, -0.12, 0.18, -0.12], [0.18, -0.12, 0.18, 0.12]
+                ],
+                cameras: [
+                    { model: '5MP WARM METAL BULLET CAMERA', nx: -0.46, nz: 0.44, pan: 35 },
+                    { model: '2MP DUAL LIGHT HD Dome', nx: 0.46, nz: -0.44, pan: 215 },
+                    { model: '5MP SMART AI CAMERA', nx: 0.0, nz: -0.45, pan: 90 }
+                ]
+            },
+            office: {
+                width: 16, depth: 12,
+                walls: [
+                    [-0.5, -0.5, 0.5, -0.5], [0.5, -0.5, 0.5, 0.5], [0.5, 0.5, -0.5, 0.5], [-0.5, 0.5, -0.5, -0.5],
+                    [-0.12, -0.5, -0.12, -0.05], [-0.12, 0.12, -0.12, 0.5],
+                    [0.18, -0.5, 0.18, -0.12], [0.18, 0.12, 0.5, 0.12]
+                ],
+                cameras: [
+                    { model: '5MP SMART AI CAMERA', nx: -0.46, nz: -0.45, pan: 40 },
+                    { model: '2MP DUAL LIGHT HD Dome', nx: 0.45, nz: -0.45, pan: 145 },
+                    { model: '2MP DUAL LIGHT HD Dome', nx: -0.08, nz: 0.45, pan: 300 },
+                    { model: '5MP WARM METAL BULLET CAMERA', nx: 0.46, nz: 0.44, pan: 220 }
+                ]
+            }
+        };
+
+        const state = {
+            preset: 'home',
+            width: 12,
+            depth: 10,
+            walls: [],
+            cameras: [],
+            selectedId: null,
+            placeMode: false,
+            showCones: true,
+            showHeatmap: true,
+            nightFactor: 0.2,
+            blueprintDataUrl: null,
+            coveragePct: 0
+        };
+        let nextCamId = 1;
+        let toastTimer = null;
+
+        const els = {
+            viewport: document.getElementById('viewport-3d'),
+            status: document.getElementById('renderer-status'),
+            badge: document.getElementById('mode-badge'),
+            hint: document.getElementById('stage-hint'),
+            cov: document.getElementById('stat-coverage'),
+            blind: document.getElementById('stat-blind'),
+            camsStat: document.getElementById('stat-cams'),
+            floorW: document.getElementById('floor-width'),
+            floorD: document.getElementById('floor-depth'),
+            valW: document.getElementById('val-width'),
+            valD: document.getElementById('val-depth'),
+            modelSel: document.getElementById('camera-model'),
+            btnPlace: document.getElementById('btn-place-mode'),
+            camList: document.getElementById('cam-list'),
+            selControls: document.getElementById('selected-controls'),
+            pan: document.getElementById('cam-pan'),
+            height: document.getElementById('cam-height'),
+            fov: document.getElementById('cam-fov'),
+            range: document.getElementById('cam-range'),
+            valPan: document.getElementById('val-pan'),
+            valHeight: document.getElementById('val-height'),
+            valFov: document.getElementById('val-fov'),
+            valRange: document.getElementById('val-range'),
+            btnDelCam: document.getElementById('btn-delete-cam'),
+            tod: document.getElementById('time-of-day'),
+            valLight: document.getElementById('val-light'),
+            btnCones: document.getElementById('btn-toggle-cones'),
+            btnHeat: document.getElementById('btn-toggle-heatmap'),
+            btnTop: document.getElementById('btn-top-view'),
+            btnIso: document.getElementById('btn-iso-view'),
+            bpUpload: document.getElementById('blueprint-upload'),
+            btnClearBp: document.getElementById('btn-clear-blueprint'),
+            kitRec: document.getElementById('kit-rec-text'),
+            btnCart: document.getElementById('btn-add-plan-cart'),
+            btnWa: document.getElementById('btn-wa-plan'),
+            toast: document.getElementById('cfg-toast')
+        };
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+        function showToast(html) {
+            els.toast.innerHTML = html;
+            els.toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => els.toast.classList.remove('show'), 3200);
+        }
+
+        function segIntersect(ax, az, bx, bz, cx, cz, dx, dz) {
+            const rdx = bx - ax, rdz = bz - az;
+            const sdx = dx - cx, sdz = dz - cz;
+            const denom = rdx * sdz - rdz * sdx;
+            if (Math.abs(denom) < 1e-6) return false;
+            const t = ((cx - ax) * sdz - (cz - az) * sdx) / denom;
+            const u = ((cx - ax) * rdz - (cz - az) * rdx) / denom;
+            return t > 0.02 && t < 0.98 && u > 0.0 && u < 1.0;
+        }
+
+        function getWorldWalls() {
+            return state.walls.map(([x1, z1, x2, z2]) => [
+                x1 * state.width, z1 * state.depth,
+                x2 * state.width, z2 * state.depth
+            ]);
+        }
+
+        function isPointCovered(px, pz, walls) {
+            for (const cam of state.cameras) {
+                const dx = px - cam.x;
+                const dz = pz - cam.z;
+                const dist = Math.hypot(dx, dz);
+                if (dist > cam.range || dist < 0.15) continue;
+                const angleDeg = (Math.atan2(dz, dx) * 180 / Math.PI + 360) % 360;
+                let diff = Math.abs(angleDeg - cam.pan);
+                if (diff > 180) diff = 360 - diff;
+                if (diff > cam.fov / 2) continue;
+                let blocked = false;
+                for (let i = 0; i < walls.length; i++) {
+                    const [wx1, wz1, wx2, wz2] = walls[i];
+                    if (segIntersect(cam.x, cam.z, px, pz, wx1, wz1, wx2, wz2)) {
+                        blocked = true;
+                        break;
+                    }
+                }
+                if (!blocked) return true;
+            }
+            return false;
+        }
+
+        function computeCoverageCanvas(cols = 42, rows = 36) {
+            const walls = getWorldWalls();
+            const cvs = document.createElement('canvas');
+            cvs.width = 512;
+            cvs.height = 512;
+            const ctx = cvs.getContext('2d');
+            ctx.clearRect(0, 0, 512, 512);
+            const cw = 512 / cols, ch = 512 / rows;
+            let covered = 0;
+            const total = cols * rows;
+
+            for (let r = 0; r < rows; r++) {
+                const pz = ((r + 0.5) / rows - 0.5) * state.depth;
+                for (let c = 0; c < cols; c++) {
+                    const px = ((c + 0.5) / cols - 0.5) * state.width;
+                    const hit = isPointCovered(px, pz, walls);
+                    if (hit) {
+                        covered++;
+                        ctx.fillStyle = state.nightFactor > 0.55
+                            ? 'rgba(67, 212, 196, 0.30)'
+                            : 'rgba(44, 168, 93, 0.30)';
+                    } else {
+                        ctx.fillStyle = 'rgba(199, 59, 59, 0.22)';
+                    }
+                    ctx.fillRect(c * cw, r * ch, cw + 0.5, ch + 0.5);
+                }
+            }
+            state.coveragePct = Math.round((covered / total) * 100);
+            return cvs;
+        }
+
+        function loadPreset(key) {
+            const p = PRESETS[key] || PRESETS.home;
+            state.preset = key;
+            state.width = p.width;
+            state.depth = p.depth;
+            state.walls = p.walls.map((w) => [...w]);
+            els.floorW.value = state.width;
+            els.floorD.value = state.depth;
+            els.valW.textContent = `${state.width} m`;
+            els.valD.textContent = `${state.depth} m`;
+            state.cameras = p.cameras.map((c) => {
+                const spec = MODEL_SPECS[c.model];
+                return {
+                    id: nextCamId++,
+                    model: c.model,
+                    x: c.nx * state.width,
+                    z: c.nz * state.depth,
+                    height: spec.height,
+                    pan: c.pan,
+                    fov: spec.fov,
+                    range: spec.range
+                };
+            });
+            state.selectedId = state.cameras.length ? state.cameras[0].id : null;
+            syncUI();
+            if (rendererAPI) rendererAPI.rebuildAll();
+        }
+
+        function syncUI() {
+            els.camsStat.textContent = state.cameras.length;
+            els.cov.textContent = `${state.coveragePct}%`;
+            els.blind.textContent = `${100 - state.coveragePct}%`;
+
+            els.camList.innerHTML = '';
+            if (!state.cameras.length) {
+                const empty = document.createElement('div');
+                empty.style.cssText = 'font-size:0.79rem;color:#6e645c;text-align:center;padding:8px;';
+                empty.textContent = 'No cameras placed yet.';
+                els.camList.appendChild(empty);
+            } else {
+                state.cameras.forEach((cam, idx) => {
+                    const row = document.createElement('div');
+                    row.className = cam.id === state.selectedId ? 'cam-item selected' : 'cam-item';
+                    const left = document.createElement('span');
+                    left.textContent = `CAM ${idx + 1}: ${cam.model.replace('CAMERA', '').trim()}`;
+                    const right = document.createElement('span');
+                    right.style.cssText = 'color:#8f6514;font-size:0.72rem;white-space:nowrap;';
+                    right.textContent = `${Math.round(cam.pan)}°`;
+                    row.append(left, right);
+                    row.addEventListener('click', () => {
+                        state.selectedId = cam.id;
+                        syncUI();
+                        if (rendererAPI) rendererAPI.refreshSelection();
+                    });
+                    els.camList.appendChild(row);
+                });
+            }
+
+            const sel = state.cameras.find((c) => c.id === state.selectedId);
+            if (sel) {
+                els.selControls.style.display = 'flex';
+                els.pan.value = Math.round(sel.pan);
+                els.height.value = sel.height;
+                els.fov.value = sel.fov;
+                els.range.value = sel.range;
+                els.valPan.textContent = `${Math.round(sel.pan)}°`;
+                els.valHeight.textContent = `${sel.height.toFixed(1)} m`;
+                els.valFov.textContent = `${sel.fov}°`;
+                els.valRange.textContent = `${sel.range} m`;
+            } else {
+                els.selControls.style.display = 'none';
+            }
+
+            if (state.cameras.length === 0) {
+                els.kitRec.textContent = 'Add cameras to calculate live coverage and NVR recommendation';
+            } else {
+                const nvr = state.cameras.length <= 16 ? '16ch SMART NVR' : 'CORE GUARD 64ch AI NVR';
+                els.kitRec.textContent = `${state.cameras.length} camera${state.cameras.length === 1 ? '' : 's'} + 1 × ${nvr} · ${state.coveragePct}% coverage`;
+            }
+
+            const counts = {};
+            state.cameras.forEach((c) => { counts[c.model] = (counts[c.model] || 0) + 1; });
+            const lines = [
+                'Hello KR IT SOLUTIONS, I designed this CCTV layout in your 3D Floor Plan Configurator:',
+                '',
+                `Floor Area: ${state.width}m × ${state.depth}m`,
+                `Simulated Coverage: ${state.coveragePct}% (Blind spots: ${100 - state.coveragePct}%)`,
+                '',
+                'Planned Cameras:'
+            ];
+            Object.entries(counts).forEach(([name, qty], i) => lines.push(`${i + 1}. ${name} (Qty: ${qty})`));
+            if (state.cameras.length > 0) lines.push(`${Object.keys(counts).length + 1}. 16ch SMART NVR (Qty: 1)`);
+            els.btnWa.href = `https://wa.me/917019163991?text=${encodeURIComponent(lines.join('\n'))}`;
+        }
+
+        function setPlaceMode(on) {
+            state.placeMode = on;
+            els.btnPlace.classList.toggle('btn-place-active', on);
+            els.btnPlace.innerHTML = on
+                ? '<i class="fa-solid fa-crosshairs"></i> Tap Floor to Drop Camera (Cancel)'
+                : '<i class="fa-solid fa-plus-circle"></i> Click Floor/Wall to Place Camera';
+            els.hint.textContent = on
+                ? 'Click anywhere on the floor plan to place the camera'
+                : 'Drag to orbit · Scroll to zoom · Drag any camera to reposition';
+        }
+
+        // --- Try WebGL Three.js first, fall back cleanly to interactive 2D Blueprint Canvas ---
+        let rendererAPI = null;
+
+        async function initThreeRenderer() {
+            const THREE = await import('three');
+            const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xece6dc);
+            const width = els.viewport.clientWidth || 800;
+            const height = els.viewport.clientHeight || 540;
+
+            const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 160);
+            camera.position.set(11, 12, 13);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            els.viewport.appendChild(renderer.domElement);
+
+            const controls = new OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.maxPolarAngle = Math.PI * 0.48;
+            controls.minDistance = 4;
+            controls.maxDistance = 45;
+
+            const hemi = new THREE.HemisphereLight(0xfff7e6, 0x5c4f42, 0.9);
+            scene.add(hemi);
+
+            const sun = new THREE.DirectionalLight(0xfff2d6, 1.35);
+            sun.position.set(14, 18, 10);
+            sun.castShadow = true;
+            sun.shadow.mapSize.set(1024, 1024);
+            scene.add(sun);
+
+            const floorGroup = new THREE.Group();
+            const wallGroup = new THREE.Group();
+            const camGroup = new THREE.Group();
+            scene.add(floorGroup, wallGroup, camGroup);
+
+            let heatMesh = null;
+            let floorMesh = null;
+            const bpLoader = new THREE.TextureLoader();
+            let bpTexture = null;
+            const raycaster = new THREE.Raycaster();
+            const pointer = new THREE.Vector2();
+            const dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+            let draggingCam = null;
+
+            function updateLighting() {
+                const n = state.nightFactor;
+                const bgDay = new THREE.Color(0xece6dc);
+                const bgNight = new THREE.Color(0x0c0e14);
+                scene.background = bgDay.clone().lerp(bgNight, n);
+                hemi.intensity = 0.95 - n * 0.78;
+                hemi.color.setHex(n > 0.5 ? 0x3b4d6b : 0xfff7e6);
+                sun.intensity = 1.4 - n * 1.15;
+                sun.color.setHex(n > 0.6 ? 0x6f8ec9 : 0xfff2d6);
+                if (heatMesh && state.showHeatmap) {
+                    const cvs = computeCoverageCanvas();
+                    heatMesh.material.map.dispose();
+                    heatMesh.material.map = new THREE.CanvasTexture(cvs);
+                    heatMesh.material.needsUpdate = true;
+                }
+            }
+
+            function buildConeMesh(cam) {
+                const rad = (cam.fov * Math.PI) / 180;
+                const r = cam.range;
+                const isNight = state.nightFactor > 0.5;
+                const color = isNight ? 0x43d4c4 : 0xdfb15b;
+
+                const shape = new THREE.Shape();
+                shape.moveTo(0, 0);
+                shape.absarc(0, 0, r, -rad / 2, rad / 2, false);
+                shape.closePath();
+                const geo = new THREE.ShapeGeometry(shape, 28);
+                geo.rotateX(Math.PI / 2);
+
+                const mat = new THREE.MeshBasicMaterial({
+                    color,
+                    transparent: true,
+                    opacity: isNight ? 0.28 : 0.20,
+                    side: THREE.DoubleSide,
+                    depthWrite: false
+                });
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.position.set(0, 0.06, 0);
+                mesh.rotation.y = -(cam.pan * Math.PI) / 180;
+
+                // Subtle 3D volumetric pyramid edges
+                const edgeGeo = new THREE.BufferGeometry();
+                const lx = Math.cos(((cam.pan - cam.fov / 2) * Math.PI) / 180) * r;
+                const lz = Math.sin(((cam.pan - cam.fov / 2) * Math.PI) / 180) * r;
+                const rx = Math.cos(((cam.pan + cam.fov / 2) * Math.PI) / 180) * r;
+                const rz = Math.sin(((cam.pan + cam.fov / 2) * Math.PI) / 180) * r;
+                edgeGeo.setAttribute('position', new THREE.Float32BufferAttribute([
+                    0, cam.height, 0, lx, 0.06, lz,
+                    0, cam.height, 0, rx, 0.06, rz
+                ], 3));
+                const edgeMat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.72 });
+                const lines = new THREE.LineSegments(edgeGeo, edgeMat);
+                const holder = new THREE.Group();
+                holder.add(mesh, lines);
+                return holder;
+            }
+
+            function rebuildCameras() {
+                camGroup.clear();
+                const walls = getWorldWalls();
+                state.cameras.forEach((cam) => {
+                    const g = new THREE.Group();
+                    g.position.set(cam.x, 0, cam.z);
+                    g.userData = { camId: cam.id };
+
+                    const isSel = cam.id === state.selectedId;
+                    const bodyMat = new THREE.MeshStandardMaterial({
+                        color: isSel ? 0xdfb15b : 0xf4f1eb,
+                        roughness: 0.35,
+                        metalness: 0.3
+                    });
+                    const head = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.28, 0.3), bodyMat);
+                    head.position.set(0, cam.height, 0);
+                    head.rotation.y = -(cam.pan * Math.PI) / 180;
+                    head.castShadow = true;
+                    head.userData = { camId: cam.id };
+
+                    const lens = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.09, 0.09, 0.14, 16),
+                        new THREE.MeshBasicMaterial({ color: state.nightFactor > 0.5 ? 0xff4242 : 0x1a110b })
+                    );
+                    lens.rotation.z = Math.PI / 2;
+                    lens.position.set(0.24, 0, 0);
+                    head.add(lens);
+
+                    const pole = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.04, 0.04, cam.height, 8),
+                        new THREE.MeshStandardMaterial({ color: 0x3b3530 })
+                    );
+                    pole.position.set(0, cam.height / 2, 0);
+
+                    const ring = new THREE.Mesh(
+                        new THREE.RingGeometry(0.32, 0.44, 24),
+                        new THREE.MeshBasicMaterial({ color: isSel ? 0xdfb15b : 0x1a110b, side: THREE.DoubleSide })
+                    );
+                    ring.rotation.x = -Math.PI / 2;
+                    ring.position.y = 0.04;
+
+                    g.add(pole, head, ring);
+
+                    if (state.showCones) {
+                        g.add(buildConeMesh(cam));
+                    }
+
+                    // Spot light simulating IR illumination at night
+                    if (state.nightFactor > 0.45) {
+                        const irLight = new THREE.PointLight(0x43d4c4, 1.8 * state.nightFactor, cam.range * 0.8);
+                        irLight.position.set(Math.cos(cam.pan * Math.PI / 180) * 1.4, cam.height - 0.3, Math.sin(cam.pan * Math.PI / 180) * 1.4);
+                        g.add(irLight);
+                    }
+
+                    camGroup.add(g);
+                });
+
+                const cvs = computeCoverageCanvas();
+                if (heatMesh) {
+                    heatMesh.visible = state.showHeatmap;
+                    heatMesh.material.map.dispose();
+                    heatMesh.material.map = new THREE.CanvasTexture(cvs);
+                    heatMesh.material.needsUpdate = true;
+                }
+                syncUI();
+            }
+
+            function rebuildAll() {
+                floorGroup.clear();
+                wallGroup.clear();
+
+                const floorMat = bpTexture
+                    ? new THREE.MeshStandardMaterial({ map: bpTexture, roughness: 0.92 })
+                    : new THREE.MeshStandardMaterial({ color: 0xf7f2ea, roughness: 0.95 });
+                floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(state.width, state.depth), floorMat);
+                floorMesh.rotation.x = -Math.PI / 2;
+                floorMesh.receiveShadow = true;
+                floorGroup.add(floorMesh);
+
+                const grid = new THREE.GridHelper(Math.max(state.width, state.depth), Math.max(state.width, state.depth), 0xc9bca8, 0xe0d6c6);
+                grid.position.y = 0.01;
+                floorGroup.add(grid);
+
+                const cvs = computeCoverageCanvas();
+                const heatTex = new THREE.CanvasTexture(cvs);
+                heatMesh = new THREE.Mesh(
+                    new THREE.PlaneGeometry(state.width, state.depth),
+                    new THREE.MeshBasicMaterial({ map: heatTex, transparent: true, depthWrite: false })
+                );
+                heatMesh.rotation.x = -Math.PI / 2;
+                heatMesh.position.y = 0.025;
+                heatMesh.visible = state.showHeatmap;
+                floorGroup.add(heatMesh);
+
+                const wallMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.78 });
+                getWorldWalls().forEach(([x1, z1, x2, z2]) => {
+                    const len = Math.hypot(x2 - x1, z2 - z1);
+                    const angle = Math.atan2(z2 - z1, x2 - x1);
+                    const mesh = new THREE.Mesh(new THREE.BoxGeometry(len, 2.8, 0.22), wallMat);
+                    mesh.position.set((x1 + x2) / 2, 1.4, (z1 + z2) / 2);
+                    mesh.rotation.y = -angle;
+                    mesh.castShadow = true;
+                    mesh.receiveShadow = true;
+                    wallGroup.add(mesh);
+                });
+
+                updateLighting();
+                rebuildCameras();
+            }
+
+            function getFloorPoint(clientX, clientY) {
+                const rect = renderer.domElement.getBoundingClientRect();
+                pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+                pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+                raycaster.setFromCamera(pointer, camera);
+                const pt = new THREE.Vector3();
+                return raycaster.ray.intersectPlane(dragPlane, pt) ? pt : null;
+            }
+
+            renderer.domElement.addEventListener('pointerdown', (e) => {
+                const rect = renderer.domElement.getBoundingClientRect();
+                pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                raycaster.setFromCamera(pointer, camera);
+
+                if (state.placeMode) {
+                    const pt = getFloorPoint(e.clientX, e.clientY);
+                    if (pt) {
+                        const model = els.modelSel.value;
+                        const spec = MODEL_SPECS[model];
+                        const cx = Math.max(-state.width / 2 + 0.3, Math.min(state.width / 2 - 0.3, pt.x));
+                        const cz = Math.max(-state.depth / 2 + 0.3, Math.min(state.depth / 2 - 0.3, pt.z));
+                        const pan = ((Math.atan2(-cz, -cx) * 180) / Math.PI + 360) % 360;
+                        const cam = { id: nextCamId++, model, x: cx, z: cz, height: spec.height, pan, fov: spec.fov, range: spec.range };
+                        state.cameras.push(cam);
+                        state.selectedId = cam.id;
+                        setPlaceMode(false);
+                        rebuildCameras();
+                    }
+                    return;
+                }
+
+                const hits = raycaster.intersectObjects(camGroup.children, true);
+                if (hits.length > 0) {
+                    let obj = hits[0].object;
+                    while (obj && !obj.userData.camId) obj = obj.parent;
+                    if (obj && obj.userData.camId) {
+                        const cam = state.cameras.find((c) => c.id === obj.userData.camId);
+                        if (cam) {
+                            state.selectedId = cam.id;
+                            draggingCam = cam;
+                            controls.enabled = false;
+                            rebuildCameras();
+                        }
+                    }
+                }
+            });
+
+            renderer.domElement.addEventListener('pointermove', (e) => {
+                if (!draggingCam) return;
+                const pt = getFloorPoint(e.clientX, e.clientY);
+                if (!pt) return;
+                draggingCam.x = Math.max(-state.width / 2 + 0.25, Math.min(state.width / 2 - 0.25, pt.x));
+                draggingCam.z = Math.max(-state.depth / 2 + 0.25, Math.min(state.depth / 2 - 0.25, pt.z));
+                rebuildCameras();
+            });
+
+            window.addEventListener('pointerup', () => {
+                if (draggingCam) {
+                    draggingCam = null;
+                    controls.enabled = true;
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                const w = els.viewport.clientWidth || 800;
+                const h = els.viewport.clientHeight || 540;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update();
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            els.status.textContent = 'WebGL 3D active — drag cameras or orbit freely';
+            els.badge.textContent = 'WebGL 3D';
+
+            return {
+                rebuildAll,
+                refreshSelection: rebuildCameras,
+                updateLighting,
+                setBlueprint(url) {
+                    if (!url) {
+                        if (bpTexture) bpTexture.dispose();
+                        bpTexture = null;
+                        rebuildAll();
+                        return;
+                    }
+                    bpLoader.load(url, (tex) => {
+                        if (bpTexture) bpTexture.dispose();
+                        bpTexture = tex;
+                        rebuildAll();
+                    });
+                },
+                setView(mode) {
+                    if (mode === 'top') {
+                        camera.position.set(0, Math.max(state.width, state.depth) * 1.45, 0.01);
+                    } else {
+                        camera.position.set(state.width * 0.85, Math.max(state.width, state.depth) * 0.95, state.depth * 1.15);
+                    }
+                    controls.target.set(0, 0, 0);
+                    controls.update();
+                }
+            };
+        }
+
+        function init2DFallback() {
+            const cvs = document.createElement('canvas');
+            els.viewport.appendChild(cvs);
+            const ctx = cvs.getContext('2d');
+            let bpImg = null;
+            let draggingCam = null;
+
+            function draw() {
+                const w = els.viewport.clientWidth || 800;
+                const h = els.viewport.clientHeight || 400;
+                cvs.width = w;
+                cvs.height = h;
+                const n = state.nightFactor;
+                ctx.fillStyle = n > 0.5 ? '#10141c' : '#ece6dc';
+                ctx.fillRect(0, 0, w, h);
+
+                const pad = 34;
+                const scale = Math.min((w - pad * 2) / state.width, (h - pad * 2) / state.depth);
+                const ox = w / 2, oy = h / 2;
+                const toPx = (x, z) => [ox + x * scale, oy + z * scale];
+
+                ctx.fillStyle = n > 0.5 ? '#1e2430' : '#f7f2ea';
+                ctx.fillRect(ox - state.width * scale / 2, oy - state.depth * scale / 2, state.width * scale, state.depth * scale);
+                if (bpImg) {
+                    ctx.drawImage(bpImg, ox - state.width * scale / 2, oy - state.depth * scale / 2, state.width * scale, state.depth * scale);
+                }
+
+                if (state.showHeatmap) {
+                    const heat = computeCoverageCanvas();
+                    ctx.drawImage(heat, ox - state.width * scale / 2, oy - state.depth * scale / 2, state.width * scale, state.depth * scale);
+                }
+
+                if (state.showCones) {
+                    state.cameras.forEach((cam) => {
+                        const [cx, cy] = toPx(cam.x, cam.z);
+                        const a1 = ((cam.pan - cam.fov / 2) * Math.PI) / 180;
+                        const a2 = ((cam.pan + cam.fov / 2) * Math.PI) / 180;
+                        ctx.beginPath();
+                        ctx.moveTo(cx, cy);
+                        ctx.arc(cx, cy, cam.range * scale, a1, a2);
+                        ctx.closePath();
+                        ctx.fillStyle = n > 0.5 ? 'rgba(67,212,196,0.28)' : 'rgba(223,177,91,0.24)';
+                        ctx.fill();
+                        ctx.strokeStyle = n > 0.5 ? '#43d4c4' : '#dfb15b';
+                        ctx.stroke();
+                    });
+                }
+
+                ctx.strokeStyle = n > 0.5 ? '#cfd6e4' : '#1a110b';
+                ctx.lineWidth = 4;
+                getWorldWalls().forEach(([x1, z1, x2, z2]) => {
+                    const [a, b] = toPx(x1, z1), [c, d] = toPx(x2, z2);
+                    ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke();
+                });
+
+                state.cameras.forEach((cam, idx) => {
+                    const [cx, cy] = toPx(cam.x, cam.z);
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, cam.id === state.selectedId ? 10 : 8, 0, Math.PI * 2);
+                    ctx.fillStyle = cam.id === state.selectedId ? '#dfb15b' : '#1a110b';
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 10px Poppins, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(String(idx + 1), cx, cy);
+                });
+                syncUI();
+            }
+
+            cvs.addEventListener('pointerdown', (e) => {
+                const rect = cvs.getBoundingClientRect();
+                const scale = Math.min((cvs.width - 68) / state.width, (cvs.height - 68) / state.depth);
+                const wx = (e.clientX - rect.left - cvs.width / 2) / scale;
+                const wz = (e.clientY - rect.top - cvs.height / 2) / scale;
+                if (state.placeMode) {
+                    const model = els.modelSel.value;
+                    const spec = MODEL_SPECS[model];
+                    const cam = { id: nextCamId++, model, x: wx, z: wz, height: spec.height, pan: 0, fov: spec.fov, range: spec.range };
+                    state.cameras.push(cam);
+                    state.selectedId = cam.id;
+                    setPlaceMode(false);
+                    draw();
+                    return;
+                }
+                const hit = state.cameras.find((c) => Math.hypot(c.x - wx, c.z - wz) < 1.1);
+                if (hit) {
+                    state.selectedId = hit.id;
+                    draggingCam = hit;
+                    draw();
+                }
+            });
+            cvs.addEventListener('pointermove', (e) => {
+                if (!draggingCam) return;
+                const rect = cvs.getBoundingClientRect();
+                const scale = Math.min((cvs.width - 68) / state.width, (cvs.height - 68) / state.depth);
+                draggingCam.x = (e.clientX - rect.left - cvs.width / 2) / scale;
+                draggingCam.z = (e.clientY - rect.top - cvs.height / 2) / scale;
+                draw();
+            });
+            window.addEventListener('pointerup', () => { draggingCam = null; });
+            window.addEventListener('resize', draw);
+
+            els.status.textContent = '2D blueprint fallback mode active (WebGL CDN unavailable)';
+            els.badge.textContent = '2D Plan';
+            return {
+                rebuildAll: draw,
+                refreshSelection: draw,
+                updateLighting: draw,
+                setBlueprint(url) {
+                    if (!url) { bpImg = null; draw(); return; }
+                    const im = new Image();
+                    im.onload = () => { bpImg = im; draw(); };
+                    im.src = url;
+                },
+                setView: draw
+            };
+        }
+
+        // Control Listeners
+        document.querySelectorAll('[data-preset]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-preset]').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                loadPreset(btn.dataset.preset);
+            });
+        });
+
+        els.floorW.addEventListener('input', () => {
+            state.width = Number(els.floorW.value);
+            els.valW.textContent = `${state.width} m`;
+            if (rendererAPI) rendererAPI.rebuildAll();
+        });
+        els.floorD.addEventListener('input', () => {
+            state.depth = Number(els.floorD.value);
+            els.valD.textContent = `${state.depth} m`;
+            if (rendererAPI) rendererAPI.rebuildAll();
+        });
+        els.btnPlace.addEventListener('click', () => setPlaceMode(!state.placeMode));
+
+        ['pan', 'height', 'fov', 'range'].forEach((prop) => {
+            els[prop].addEventListener('input', () => {
+                const sel = state.cameras.find((c) => c.id === state.selectedId);
+                if (!sel) return;
+                sel[prop] = Number(els[prop].value);
+                if (rendererAPI) rendererAPI.refreshSelection();
+            });
+        });
+
+        els.btnDelCam.addEventListener('click', () => {
+            state.cameras = state.cameras.filter((c) => c.id !== state.selectedId);
+            state.selectedId = state.cameras.length ? state.cameras[0].id : null;
+            if (rendererAPI) rendererAPI.refreshSelection();
+        });
+
+        els.tod.addEventListener('input', () => {
+            const v = Number(els.tod.value);
+            state.nightFactor = v / 100;
+            els.valLight.textContent = v < 35 ? 'Day' : v < 70 ? 'Dusk' : 'Night IR';
+            if (rendererAPI) {
+                rendererAPI.updateLighting();
+                rendererAPI.refreshSelection();
+            }
+        });
+        els.btnCones.addEventListener('click', () => {
+            state.showCones = !state.showCones;
+            els.btnCones.classList.toggle('on', state.showCones);
+            if (rendererAPI) rendererAPI.refreshSelection();
+        });
+        els.btnHeat.addEventListener('click', () => {
+            state.showHeatmap = !state.showHeatmap;
+            els.btnHeat.classList.toggle('on', state.showHeatmap);
+            if (rendererAPI) rendererAPI.rebuildAll();
+        });
+        els.btnTop.addEventListener('click', () => rendererAPI && rendererAPI.setView('top'));
+        els.btnIso.addEventListener('click', () => rendererAPI && rendererAPI.setView('iso'));
+
+        els.bpUpload.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                state.blueprintDataUrl = reader.result;
+                els.btnClearBp.style.display = 'inline-flex';
+                if (rendererAPI) rendererAPI.setBlueprint(reader.result);
+                showToast('Floor plan blueprint loaded onto 3D ground plane');
+            };
+            reader.readAsDataURL(file);
+        });
+        els.btnClearBp.addEventListener('click', () => {
+            state.blueprintDataUrl = null;
+            els.btnClearBp.style.display = 'none';
+            if (rendererAPI) rendererAPI.setBlueprint(null);
+        });
+
+        els.btnCart.addEventListener('click', () => {
+            if (!state.cameras.length) {
+                showToast('Place at least 1 camera first!');
+                return;
+            }
+            const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
+            state.cameras.forEach((c) => cart.push(c.model));
+            cart.push('16ch SMART NVR');
+            localStorage.setItem('kr_cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(`Added ${state.cameras.length} cameras + NVR <a href="cart.html">View Cart →</a>`);
+        });
+
+        updateCartCount();
+        loadPreset('home');
+        try {
+            rendererAPI = await initThreeRenderer();
+        } catch {
+            rendererAPI = init2DFallback();
+        }
+        rendererAPI.rebuildAll();
+    </script>
+    <script src="/pwa.js" defer></script>
+</body>
+</html>

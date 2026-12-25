@@ -33,6 +33,11 @@ rules_version = '2';
 //   - updatedBy: string (required, == request.auth.uid)
 //   - updatedAt: timestamp (required, == request.time)
 //
+// Collection: customerInvoices (homeowner invoices, warranty timers & AMC calendars)
+//   - invoiceNumber, customerName, customerEmail (lowercase), installDate (YYYY-MM-DD), warrantyMonths (0..120), status ('paid'|'pending'|'amc_active')
+//   - items (1..20 strings <= 200), amcVisits (0..12 'YYYY-MM-DD|label' strings <= 120), optional customerPhone/siteAddress/amountLabel/notes
+//   - createdBy (immutable admin uid), createdAt (immutable request.time), updatedAt (request.time)
+//
 // Access Matrix:
 // Collection: products
 //   - get, list: public (intentionally public storefront catalog; contains zero PII)
@@ -47,6 +52,9 @@ rules_version = '2';
 // Document: settings/home
 //   - get: public (non-PII storefront featured IDs; list denied)
 //   - create, update, delete: admin only + valid featuredIds (1..4 slugs) + updatedBy == uid + request.time
+// Collection: customerInvoices
+//   - get, list: admin OR verified homeowner whose lowercase email matches resource.data.customerEmail
+//   - create, update, delete: admin only + strict schema + immutability + request.time
 // All other paths: denied by default.
 
 service cloud.firestore {
@@ -252,6 +260,117 @@ service cloud.firestore {
         && hasOnlyAllowedFields(['featuredIds', 'updatedBy', 'updatedAt'])
         && isValidFeaturedIds(request.resource.data.featuredIds)
         && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if isAdmin();
+    }
+
+    function isValidInvoiceItemAt(items, idx) {
+      return items.size() <= idx
+        || (items[idx] is string && items[idx].size() >= 1 && items[idx].size() <= 200);
+    }
+
+    function isValidInvoiceItems(items) {
+      return items is list
+        && items.size() >= 1
+        && items.size() <= 20
+        && isValidInvoiceItemAt(items, 0)
+        && isValidInvoiceItemAt(items, 1)
+        && isValidInvoiceItemAt(items, 2)
+        && isValidInvoiceItemAt(items, 3)
+        && isValidInvoiceItemAt(items, 4)
+        && isValidInvoiceItemAt(items, 5)
+        && isValidInvoiceItemAt(items, 6)
+        && isValidInvoiceItemAt(items, 7)
+        && isValidInvoiceItemAt(items, 8)
+        && isValidInvoiceItemAt(items, 9)
+        && isValidInvoiceItemAt(items, 10)
+        && isValidInvoiceItemAt(items, 11)
+        && isValidInvoiceItemAt(items, 12)
+        && isValidInvoiceItemAt(items, 13)
+        && isValidInvoiceItemAt(items, 14)
+        && isValidInvoiceItemAt(items, 15)
+        && isValidInvoiceItemAt(items, 16)
+        && isValidInvoiceItemAt(items, 17)
+        && isValidInvoiceItemAt(items, 18)
+        && isValidInvoiceItemAt(items, 19);
+    }
+
+    function isValidAmcAt(visits, idx) {
+      return visits.size() <= idx
+        || (visits[idx] is string && visits[idx].size() <= 120 && visits[idx].matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}\\|.+$'));
+    }
+
+    function isValidAmcVisits(visits) {
+      return visits is list
+        && visits.size() <= 12
+        && isValidAmcAt(visits, 0)
+        && isValidAmcAt(visits, 1)
+        && isValidAmcAt(visits, 2)
+        && isValidAmcAt(visits, 3)
+        && isValidAmcAt(visits, 4)
+        && isValidAmcAt(visits, 5)
+        && isValidAmcAt(visits, 6)
+        && isValidAmcAt(visits, 7)
+        && isValidAmcAt(visits, 8)
+        && isValidAmcAt(visits, 9)
+        && isValidAmcAt(visits, 10)
+        && isValidAmcAt(visits, 11);
+    }
+
+    function isValidCustomerInvoice(data) {
+      return data.keys().hasAll([
+          'invoiceNumber', 'customerName', 'customerEmail', 'installDate',
+          'warrantyMonths', 'status', 'items', 'amcVisits',
+          'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'invoiceNumber', 'customerName', 'customerEmail', 'customerPhone',
+          'siteAddress', 'installDate', 'warrantyMonths', 'amountLabel',
+          'status', 'items', 'amcVisits', 'notes',
+          'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidNonEmptyString(data.invoiceNumber, 40)
+        && isValidNonEmptyString(data.customerName, 100)
+        && data.customerEmail is string
+        && data.customerEmail.size() >= 3
+        && data.customerEmail.size() <= 120
+        && data.customerEmail == data.customerEmail.lower()
+        && data.customerEmail.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && (!('customerPhone' in data) || isValidOptionalString(data.customerPhone, 24))
+        && (!('siteAddress' in data) || isValidOptionalString(data.siteAddress, 240))
+        && data.installDate is string
+        && data.installDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.warrantyMonths is int
+        && data.warrantyMonths >= 0
+        && data.warrantyMonths <= 120
+        && (!('amountLabel' in data) || isValidOptionalString(data.amountLabel, 40))
+        && data.status is string
+        && (data.status == 'paid' || data.status == 'pending' || data.status == 'amc_active')
+        && isValidInvoiceItems(data.items)
+        && isValidAmcVisits(data.amcVisits)
+        && (!('notes' in data) || isValidOptionalString(data.notes, 600))
+        && isValidNonEmptyString(data.createdBy, 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /customerInvoices/{invoiceId} {
+      allow get, list: if isAdmin()
+        || (isAuthenticated()
+          && request.auth.token.get('email_verified', false) == true
+          && resource.data.customerEmail == request.auth.token.get('email', '').lower());
+
+      allow create: if isAdmin()
+        && isValidSlugId(invoiceId)
+        && isValidCustomerInvoice(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidCustomerInvoice(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdBy', 'createdAt'])
         && request.resource.data.updatedAt == request.time;
 
       allow delete: if isAdmin();

@@ -8,6 +8,7 @@ import {
     getDoc,
     getDocs,
     query,
+    where,
     orderBy,
     serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
@@ -184,5 +185,26 @@ export async function fetchFeaturedIds() {
     } catch (err) {
         console.warn('Could not load featured home settings:', err && err.message ? err.message : err);
         return [];
+    }
+}
+
+export async function fetchMyInvoices(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail) return [];
+    const path = 'customerInvoices';
+    try {
+        const q = query(
+            collection(db, 'customerInvoices'),
+            where('customerEmail', '==', cleanEmail)
+        );
+        const snap = await getDocs(q);
+        const rows = [];
+        snap.forEach((docSnap) => {
+            rows.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        rows.sort((a, b) => String(b.installDate || '').localeCompare(String(a.installDate || '')));
+        return rows;
+    } catch (err) {
+        handleFirestoreError(err, OperationType.LIST, path);
     }
 }

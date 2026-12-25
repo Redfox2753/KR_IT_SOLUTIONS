@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Portal | KR IT SOLUTIONS</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Sign in with a passwordless magic link or Google to view your CCTV invoices, live warranty countdowns, AMC visit calendar, and downloadable PDFs.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1a110b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="KR IT">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #faf7f2;
+            background-image: url("images/doddle1.webp");
+            background-repeat: repeat;
+            background-size: 480px auto;
+            color: #1a110b;
+            margin: 0;
+            line-height: 1.6;
+        }
+        .hidden { display: none !important; }
+        .navbar {
+            position: sticky; top: 0; z-index: 100; display: flex; align-items: center;
+            background: #ffffff; padding: 12px 24px; box-shadow: 0 2px 8px rgba(26, 17, 11, 0.08);
+        }
+        .brand-logo { font-weight: 700; font-size: 1.05rem; color: #1a110b; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .brand-logo i { color: #dfb15b; }
+        .nav-links { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+        .nav-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 8px; font-size: 0.92rem; font-weight: 500; color: #1a110b; text-decoration: none; }
+        .nav-link:hover, .nav-link.active { color: #8f6514; background: #faf7f2; }
+        .nav-link.active { font-weight: 600; }
+        .cart-badge { background: #dfb15b; color: #1a110b; font-size: 0.76rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+
+        .page-wrap { max-width: 1200px; margin: 28px auto 48px; padding: 0 20px; }
+        .card {
+            background: #ffffff; border: 1px solid #e6dfd5; border-radius: 18px;
+            box-shadow: 0 8px 26px rgba(26, 17, 11, 0.06); padding: 26px;
+        }
+        .auth-shell { max-width: 500px; margin: 44px auto; text-align: center; padding: 36px 28px; }
+        .auth-icon {
+            width: 64px; height: 64px; border-radius: 16px; background: #1a110b; color: #dfb15b;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1.7rem; margin-bottom: 14px;
+        }
+        .auth-shell h1 { margin: 0 0 8px; font-size: 1.6rem; font-weight: 800; }
+        .auth-shell p { margin: 0 0 20px; font-size: 0.92rem; color: #5c534c; }
+        .input {
+            width: 100%; font-family: 'Poppins', sans-serif; font-size: 0.94rem;
+            padding: 11px 14px; border-radius: 10px; border: 1.5px solid #e6dfd5; background: #faf7f2; color: #1a110b;
+        }
+        .input:focus { outline: none; border-color: #8f6514; background: #ffffff; }
+        .divider {
+            display: flex; align-items: center; gap: 10px; margin: 16px 0;
+            color: #6e645c; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.6px;
+        }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #e6dfd5; }
+
+        .btn-gold {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: #dfb15b; color: #1a110b; border: none; border-radius: 10px;
+            padding: 11px 18px; font-family: 'Poppins', sans-serif; font-size: 0.92rem; font-weight: 700;
+            cursor: pointer; text-decoration: none;
+        }
+        .btn-gold:hover:not(:disabled) { background: #cfa045; }
+        .btn-gold:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-dark {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: #1a110b; color: #ffffff; border: none; border-radius: 10px;
+            padding: 10px 18px; font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; text-decoration: none;
+        }
+        .btn-outline {
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            background: #ffffff; color: #1a110b; border: 1.5px solid #e6dfd5; border-radius: 10px;
+            padding: 8px 14px; font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; text-decoration: none;
+        }
+        .btn-outline:hover { border-color: #8f6514; color: #8f6514; }
+        .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
+
+        .banner {
+            margin-top: 14px; border-radius: 10px; padding: 10px 14px; font-size: 0.84rem; text-align: left;
+        }
+        .banner.success { background: #f0f8f2; border: 1px solid #b9dfc2; color: #1f5c30; }
+        .banner.error { background: #fdf2f2; border: 1px solid #f5c2c2; color: #8c1d18; }
+
+        .dash-header {
+            background: #1a110b; color: #ffffff; border-radius: 18px; padding: 22px 26px;
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+            margin-bottom: 20px; box-shadow: 0 10px 28px rgba(26, 17, 11, 0.14);
+        }
+        .dash-kicker { color: #dfb15b; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
+        .dash-header h1 { margin: 2px 0; font-size: clamp(1.35rem, 2.5vw, 1.85rem); font-weight: 800; }
+        .dash-sub { font-size: 0.85rem; color: #f3ede4; }
+
+        .kpi-row {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px;
+        }
+        .kpi-card {
+            background: #ffffff; border: 1px solid #e6dfd5; border-radius: 14px; padding: 16px 20px;
+            box-shadow: 0 6px 18px rgba(26, 17, 11, 0.05);
+        }
+        .kpi-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #8f6514; }
+        .kpi-val { font-size: 1.65rem; font-weight: 800; color: #1a110b; margin-top: 2px; }
+
+        .portal-grid {
+            display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.9fr); gap: 20px; align-items: start;
+        }
+        .section-head {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            border-bottom: 1px solid #efe9df; padding-bottom: 12px; margin-bottom: 16px;
+        }
+        .section-head h2 { margin: 0; font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .section-head h2 i { color: #8f6514; }
+
+        /* Invoice Cards + Warranty Timer */
+        .inv-card {
+            background: #faf7f2; border: 1px solid #e6dfd5; border-radius: 14px; padding: 18px;
+            margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px;
+        }
+        .inv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .inv-title { margin: 0; font-size: 1.02rem; font-weight: 700; }
+        .inv-meta { font-size: 0.8rem; color: #5c534c; }
+        .pill {
+            display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+            padding: 3px 9px; border-radius: 999px;
+        }
+        .pill.paid { background: #f0f8f2; border: 1px solid #b9dfc2; color: #1f5c30; }
+        .pill.pending { background: #fdf6e7; border: 1px solid #e6cfa0; color: #8f6514; }
+        .pill.amc_active { background: #eef4fc; border: 1px solid #bdd4f2; color: #1c4e8a; }
+
+        .timer-box {
+            background: #1a110b; color: #f3ede4; border-radius: 12px; padding: 12px 14px;
+        }
+        .timer-head { display: flex; justify-content: space-between; font-size: 0.76rem; color: #dfb15b; font-weight: 600; margin-bottom: 6px; }
+        .timer-digits { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.4px; color: #ffffff; }
+        .timer-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; margin-top: 8px; }
+        .timer-fill { height: 100%; background: #dfb15b; border-radius: 999px; }
+        .timer-fill.expired { background: #e85d5d; }
+
+        .inv-items { margin: 0; padding: 0 0 0 18px; font-size: 0.86rem; color: #2b2623; }
+        .inv-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid #e6dfd5; }
+
+        /* AMC Calendar */
+        .cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .cal-month { font-size: 0.95rem; font-weight: 700; }
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+        .cal-dow { font-size: 0.7rem; font-weight: 700; color: #8f6514; padding: 4px 0; }
+        .cal-day {
+            aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+            border-radius: 8px; font-size: 0.78rem; color: #4a423b; background: #faf7f2;
+        }
+        .cal-day.empty { background: transparent; }
+        .cal-day.today { border: 1.5px solid #1a110b; font-weight: 700; }
+        .cal-day.visit { background: #dfb15b; color: #1a110b; font-weight: 800; }
+        .visit-list { margin-top: 16px; display: flex; flex-direction: column; gap: 9px; }
+        .visit-item {
+            background: #faf7f2; border: 1px solid #e6dfd5; border-left: 4px solid #dfb15b;
+            border-radius: 0 10px 10px 0; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        }
+        .visit-date { font-size: 0.78rem; font-weight: 700; color: #8f6514; }
+        .visit-label { font-size: 0.84rem; color: #1a110b; }
+
+        .site-footer { max-width: 1200px; margin: 44px auto 30px; padding: 0 20px; }
+        .footer-grid {
+            background: #ffffff; border: 1px solid #e6dfd5; border-radius: 16px; padding: 26px 28px 18px;
+            box-shadow: 0 6px 20px rgba(26, 17, 11, 0.05); display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 24px;
+        }
+        .footer-brand { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .footer-brand i { color: #dfb15b; }
+        .footer-grid p { margin: 0 0 8px; font-size: 0.9rem; color: #4a423b; }
+        .footer-grid h3 { color: #8f6514; margin: 0 0 10px; font-size: 1rem; }
+        .footer-links-list { display: flex; flex-direction: column; gap: 6px; }
+        .footer-links-list a, .footer-contact-link { font-size: 0.92rem; color: #1a110b; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; }
+        .footer-links-list a:hover, .footer-contact-link:hover { color: #8f6514; }
+        .footer-contact-link i { color: #8f6514; width: 16px; text-align: center; }
+        .footer-bottom {
+            grid-column: 1 / -1; border-top: 1px solid #efe9df; padding-top: 12px;
+            font-size: 0.84rem; color: #5c534c; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .portal-grid, .kpi-row, .footer-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .navbar { flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
+            .nav-links { margin-left: 0; width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 2px; }
+            .nav-link { padding: 6px 8px; font-size: 0.82rem; white-space: nowrap; }
+            .card { padding: 18px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="brand-logo"><i class="fa-solid fa-shield-halved"></i><span>KR IT SOLUTIONS</span></a>
+        <nav class="nav-links" aria-label="Main Navigation">
+            <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="portal.html" class="nav-link active" aria-current="page"><i class="fa-solid fa-user-shield"></i> Portal</a>
+            <a href="cart.html" class="nav-link"><i class="fa-solid fa-cart-shopping"></i> Cart <span id="cart-count" class="cart-badge">0</span></a>
+        </nav>
+    </header>
+
+    <main class="page-wrap">
+        <!-- Loading View -->
+        <section id="view-loading" class="card auth-shell">
+            <div class="auth-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
+            <h1>Loading Customer Portal...</h1>
+            <p>Checking your secure sign-in session.</p>
+        </section>
+
+        <!-- Login View -->
+        <section id="view-login" class="card auth-shell hidden">
+            <div class="auth-icon"><i class="fa-solid fa-key"></i></div>
+            <h1>Homeowner &amp; Client Portal</h1>
+            <p>View your CCTV invoices, live warranty countdown timers, AMC visit calendar, and downloadable PDFs — no password needed.</p>
+
+            <form id="magic-form" style="display:flex;flex-direction:column;gap:10px;text-align:left;">
+                <label for="magic-email" style="font-size:0.82rem;font-weight:600;color:#2b2623;">Email Address (on your invoice)</label>
+                <input id="magic-email" class="input" type="email" required maxlength="120" placeholder="you@example.com" autocomplete="email">
+                <button id="btn-send-magic" type="submit" class="btn-gold" style="width:100%;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Send Magic Sign-In Link
+                </button>
+            </form>
+
+            <div class="divider">or continue instantly</div>
+
+            <button id="btn-google-login" type="button" class="btn-dark" style="width:100%;">
+                <i class="fa-brands fa-google"></i> Sign in with Google
+            </button>
+
+            <div id="auth-feedback" class="banner hidden" role="status"></div>
+            <p style="margin:14px 0 0;font-size:0.78rem;color:#6e645c;">Use the same verified email registered on your KR IT SOLUTIONS invoice so only you can access your records.</p>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="view-dashboard" class="hidden">
+            <div class="dash-header">
+                <div>
+                    <span class="dash-kicker">Customer Portal</span>
+                    <h1>My CCTV Records &amp; AMC Schedule</h1>
+                    <div id="portal-email" class="dash-sub"></div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <a href="https://wa.me/917019163991?text=Hello%20KR%20IT%20SOLUTIONS%2C%20I%20need%20support%20for%20my%20installed%20CCTV%20system." target="_blank" rel="noopener noreferrer" class="btn-gold btn-sm">
+                        <i class="fa-brands fa-whatsapp"></i> Support
+                    </a>
+                    <button id="btn-portal-signout" type="button" class="btn-outline btn-sm">
+                        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                    </button>
+                </div>
+            </div>
+
+            <div class="kpi-row">
+                <div class="kpi-card">
+                    <div class="kpi-label">Invoices &amp; Jobs</div>
+                    <div id="kpi-inv-count" class="kpi-val">0</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Active Warranties</div>
+                    <div id="kpi-warr-count" class="kpi-val">0</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Scheduled AMC Visits</div>
+                    <div id="kpi-amc-count" class="kpi-val">0</div>
+                </div>
+            </div>
+
+            <div class="portal-grid">
+                <div class="card">
+                    <div class="section-head">
+                        <h2><i class="fa-solid fa-file-invoice"></i> Past Invoices &amp; Warranties</h2>
+                    </div>
+                    <div id="invoices-list"></div>
+                </div>
+
+                <aside class="card">
+                    <div class="section-head">
+                        <h2><i class="fa-solid fa-calendar-days"></i> AMC Visit Calendar</h2>
+                    </div>
+                    <div class="cal-nav">
+                        <button id="cal-prev" type="button" class="btn-outline btn-sm" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                        <span id="cal-month" class="cal-month"></span>
+                        <button id="cal-next" type="button" class="btn-outline btn-sm" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div id="cal-grid" class="cal-grid"></div>
+                    <div id="visit-list" class="visit-list"></div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand"><i class="fa-solid fa-shield-halved"></i><span>KR IT SOLUTIONS</span></div>
+                <p>CCTV cameras, 4G solar setups, and expert installation across Kalaburagi — 7+ years of experience and 1,000+ completed installations.</p>
+                <p><strong>Hours:</strong> Mon – Sat: 9:30 AM – 7:30 PM<br>Sunday: By Appointment</p>
+            </div>
+            <div>
+                <h3>Company</h3>
+                <div class="footer-links-list">
+                    <a href="about_us.html">About Us</a>
+                    <a href="products.html">Products</a>
+                    <a href="services.html">Services</a>
+                    <a href="configurator.html">3D Floor Plan Configurator</a>
+                    <a href="storage-simulator.html">HDD Storage Simulator</a>
+                    <a href="contactus.html">Contact Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <div class="footer-links-list">
+                    <p><i class="fa-solid fa-location-dot" style="color:#8f6514;margin-right:6px;"></i>Prashant Nagar 'B', Kalaburagi, Karnataka</p>
+                    <a class="footer-contact-link" href="tel:+917019163991"><i class="fa-solid fa-phone"></i> +91 7019163991</a>
+                    <a class="footer-contact-link" href="https://wa.me/917019163991" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp Support</a>
+                    <a class="footer-contact-link" href="mailto:connect@kritsolutions.in"><i class="fa-solid fa-envelope"></i> connect@kritsolutions.in</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 KR IT SOLUTIONS. All rights reserved.<sub style="display:block;font-size:0.75rem;line-height:1.4;vertical-align:baseline;margin-top:2px;color:#6e645c;">made by Kiran Patange</sub></span>
+                <span>Safety &bull; Trust &bull; Technology</span>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import {
+            GoogleAuthProvider,
+            onAuthStateChanged,
+            signInWithPopup,
+            sendSignInLinkToEmail,
+            isSignInWithEmailLink,
+            signInWithEmailLink,
+            signOut
+        } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+        import { auth, fetchMyInvoices } from './firebase-client.js';
+
+        if (window.location.hostname === '127.0.0.1') {
+            window.location.replace(
+                `${window.location.protocol}//localhost${window.location.port ? `:${window.location.port}` : ''}${window.location.pathname}${window.location.search}${window.location.hash}`
+            );
+        }
+
+        const MAGIC_EMAIL_KEY = 'kr_portal_magic_email';
+        let myInvoices = [];
+        let allVisits = [];
+        let calYear = new Date().getFullYear();
+        let calMonth = new Date().getMonth();
+        let timerInterval = null;
+
+        const views = {
+            loading: document.getElementById('view-loading'),
+            login: document.getElementById('view-login'),
+            dashboard: document.getElementById('view-dashboard')
+        };
+        const feedback = document.getElementById('auth-feedback');
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('kr_cart')) || [];
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+        function showView(name) {
+            Object.entries(views).forEach(([k, el]) => el.classList.toggle('hidden', k !== name));
+        }
+        function setFeedback(type, msg) {
+            feedback.className = `banner ${type}`;
+            feedback.textContent = msg;
+            feedback.classList.remove('hidden');
+        }
+
+        function computeWarrantyWindow(installDateStr, months) {
+            const start = new Date(`${installDateStr}T00:00:00`);
+            const end = new Date(start.getTime());
+            end.setMonth(end.getMonth() + Number(months || 0));
+            return { start, end };
+        }
+
+        function formatCountdown(ms) {
+            if (ms <= 0) return 'Expired';
+            const totalSec = Math.floor(ms / 1000);
+            const days = Math.floor(totalSec / 86400);
+            const hrs = Math.floor((totalSec % 86400) / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+            return `${days}d : ${String(hrs).padStart(2, '0')}h : ${String(mins).padStart(2, '0')}m : ${String(secs).padStart(2, '0')}s`;
+        }
+
+        function updateTimers() {
+            const now = Date.now();
+            document.querySelectorAll('[data-warr-end]').forEach((el) => {
+                const startMs = Number(el.dataset.warrStart);
+                const endMs = Number(el.dataset.warrEnd);
+                const remain = endMs - now;
+                el.textContent = formatCountdown(remain);
+                const bar = document.getElementById(el.dataset.barId);
+                if (bar && endMs > startMs) {
+                    const pct = Math.max(0, Math.min(100, (remain / (endMs - startMs)) * 100));
+                    bar.style.width = `${pct}%`;
+                    bar.classList.toggle('expired', remain <= 0);
+                }
+            });
+        }
+
+        function downloadIcs(dateStr, label, invNumber) {
+            const compact = dateStr.replace(/-/g, '');
+            const safeLabel = String(label).replace(/[\r\n,;]/g, ' ');
+            const ics = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//KR IT SOLUTIONS//Customer Portal//EN',
+                'BEGIN:VEVENT',
+                `UID:${compact}-${Date.now()}@kritsolutions.in`,
+                `DTSTART;VALUE=DATE:${compact}`,
+                `SUMMARY:KR IT SOLUTIONS AMC — ${safeLabel}`,
+                `DESCRIPTION:Scheduled CCTV maintenance visit for Invoice ${invNumber}. Store: +91 7019163991`,
+                'LOCATION:Prashant Nagar B, Kalaburagi, Karnataka',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `kr-it-amc-${dateStr}.ics`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function printInvoicePdf(inv) {
+            const win = window.open('', '_blank', 'width=820,height=900');
+            if (!win) return;
+            const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const { end } = computeWarrantyWindow(inv.installDate, inv.warrantyMonths);
+            const endLabel = inv.warrantyMonths > 0 ? end.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'N/A';
+            const rowsHtml = (inv.items || []).map((it, i) => `<tr><td style="padding:10px;border-bottom:1px solid #e6dfd5;">${i + 1}</td><td style="padding:10px;border-bottom:1px solid #e6dfd5;">${esc(it)}</td></tr>`).join('');
+            const amcHtml = (inv.amcVisits || []).length
+                ? `<h3>Scheduled AMC Visits</h3><ul>${inv.amcVisits.map((v) => { const [d, l] = v.split('|'); return `<li><strong>${esc(d)}</strong> — ${esc(l)}</li>`; }).join('')}</ul>`
+                : '';
+
+            win.document.write(`<!DOCTYPE html><html><head><title>Invoice ${esc(inv.invoiceNumber)}</title>
+                <style>
+                    body{font-family:'Segoe UI',Poppins,sans-serif;color:#1a110b;padding:34px;max-width:760px;margin:0 auto;}
+                    .head{display:flex;justify-content:space-between;border-bottom:3px solid #dfb15b;padding-bottom:16px;margin-bottom:22px;}
+                    h1{margin:0;font-size:22px;} .muted{color:#5c534c;font-size:13px;}
+                    table{width:100%;border-collapse:collapse;margin:16px 0;}
+                    th{background:#faf7f2;text-align:left;padding:10px;border-bottom:2px solid #e6dfd5;font-size:13px;}
+                    .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#faf7f2;padding:14px;border-radius:10px;margin-bottom:18px;font-size:13px;}
+                    @media print { .no-print{display:none;} }
+                </style></head><body>
+                <div class="head">
+                    <div><h1>KR IT SOLUTIONS</h1><div class="muted">Prashant Nagar 'B', Kalaburagi, Karnataka<br>+91 7019163991 · connect@kritsolutions.in</div></div>
+                    <div style="text-align:right;"><div style="font-weight:700;font-size:17px;">${esc(inv.invoiceNumber)}</div><div class="muted">Status: ${esc((inv.status || 'paid').replace('_', ' ').toUpperCase())}</div>${inv.amountLabel ? `<div style="font-weight:700;color:#8f6514;margin-top:4px;">${esc(inv.amountLabel)}</div>` : ''}</div>
+                </div>
+                <div class="meta-grid">
+                    <div><strong>Bill To:</strong><br>${esc(inv.customerName)}<br>${esc(inv.customerEmail)}${inv.customerPhone ? `<br>${esc(inv.customerPhone)}` : ''}${inv.siteAddress ? `<br>${esc(inv.siteAddress)}` : ''}</div>
+                    <div><strong>Installation Date:</strong> ${esc(inv.installDate)}<br><strong>Warranty Period:</strong> ${Number(inv.warrantyMonths || 0)} months<br><strong>Warranty Valid Until:</strong> ${esc(endLabel)}</div>
+                </div>
+                <table><thead><tr><th style="width:48px;">#</th><th>Equipment / Service Description</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+                ${amcHtml}
+                ${inv.notes ? `<p class="muted"><strong>Notes:</strong> ${esc(inv.notes)}</p>` : ''}
+                <p class="muted" style="margin-top:32px;border-top:1px solid #e6dfd5;padding-top:12px;">Thank you for choosing KR IT SOLUTIONS — Safety • Trust • Technology</p>
+                <button class="no-print" onclick="window.print()" style="margin-top:16px;padding:10px 18px;background:#dfb15b;border:none;border-radius:8px;font-weight:700;cursor:pointer;">Print / Save as PDF</button>
+                </body></html>`);
+            win.document.close();
+        }
+
+        function renderCalendar() {
+            const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+            document.getElementById('cal-month').textContent = `${monthNames[calMonth]} ${calYear}`;
+            const grid = document.getElementById('cal-grid');
+            grid.innerHTML = '';
+
+            ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach((d) => {
+                const hd = document.createElement('div');
+                hd.className = 'cal-dow';
+                hd.textContent = d;
+                grid.appendChild(hd);
+            });
+
+            const visitMap = new Set(allVisits.map((v) => v.date));
+            const firstDay = new Date(calYear, calMonth, 1).getDay();
+            const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+            const today = new Date();
+
+            for (let i = 0; i < firstDay; i++) {
+                const blank = document.createElement('div');
+                blank.className = 'cal-day empty';
+                grid.appendChild(blank);
+            }
+            for (let d = 1; d <= daysInMonth; d++) {
+                const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const cell = document.createElement('div');
+                cell.className = 'cal-day';
+                if (visitMap.has(iso)) {
+                    cell.classList.add('visit');
+                    cell.title = allVisits.filter((v) => v.date === iso).map((v) => v.label).join(', ');
+                }
+                if (today.getFullYear() === calYear && today.getMonth() === calMonth && today.getDate() === d) {
+                    cell.classList.add('today');
+                }
+                cell.textContent = String(d);
+                grid.appendChild(cell);
+            }
+
+            const vlist = document.getElementById('visit-list');
+            vlist.innerHTML = '';
+            if (allVisits.length === 0) {
+                const empty = document.createElement('p');
+                empty.style.cssText = 'font-size:0.84rem;color:#6e645c;text-align:center;margin:8px 0 0;';
+                empty.textContent = 'No AMC visits scheduled yet.';
+                vlist.appendChild(empty);
+                return;
+            }
+            allVisits.slice(0, 8).forEach((v) => {
+                const row = document.createElement('div');
+                row.className = 'visit-item';
+                const left = document.createElement('div');
+                const dt = document.createElement('div');
+                dt.className = 'visit-date';
+                dt.textContent = v.date;
+                const lb = document.createElement('div');
+                lb.className = 'visit-label';
+                lb.textContent = `${v.label} (${v.invoiceNumber})`;
+                left.append(dt, lb);
+
+                const icsBtn = document.createElement('button');
+                icsBtn.type = 'button';
+                icsBtn.className = 'btn-outline btn-sm';
+                icsBtn.textContent = '.ICS';
+                icsBtn.title = 'Add to Calendar';
+                icsBtn.addEventListener('click', () => downloadIcs(v.date, v.label, v.invoiceNumber));
+                row.append(left, icsBtn);
+                vlist.appendChild(row);
+            });
+        }
+
+        function renderDashboard() {
+            const list = document.getElementById('invoices-list');
+            list.innerHTML = '';
+            allVisits = [];
+            let activeWarr = 0;
+            const now = Date.now();
+
+            myInvoices.forEach((inv, idx) => {
+                const { start, end } = computeWarrantyWindow(inv.installDate, inv.warrantyMonths);
+                if (end.getTime() > now) activeWarr++;
+                (inv.amcVisits || []).forEach((entry) => {
+                    const [date, label] = String(entry).split('|');
+                    if (date && label) allVisits.push({ date, label, invoiceNumber: inv.invoiceNumber });
+                });
+
+                const card = document.createElement('article');
+                card.className = 'inv-card';
+
+                const top = document.createElement('div');
+                top.className = 'inv-top';
+                const left = document.createElement('div');
+                const h3 = document.createElement('h3');
+                h3.className = 'inv-title';
+                h3.textContent = `${inv.invoiceNumber}${inv.amountLabel ? ` · ${inv.amountLabel}` : ''}`;
+                const meta = document.createElement('div');
+                meta.className = 'inv-meta';
+                meta.textContent = `Installed: ${inv.installDate}${inv.siteAddress ? ` · ${inv.siteAddress}` : ''}`;
+                left.append(h3, meta);
+
+                const pill = document.createElement('span');
+                pill.className = `pill ${inv.status || 'paid'}`;
+                pill.textContent = (inv.status || 'paid').replace('_', ' ');
+                top.append(left, pill);
+
+                const barId = `warr-bar-${idx}`;
+                const timerBox = document.createElement('div');
+                timerBox.className = 'timer-box';
+                const thead = document.createElement('div');
+                thead.className = 'timer-head';
+                thead.innerHTML = `<span><i class="fa-solid fa-shield-halved"></i> Warranty Countdown (${Number(inv.warrantyMonths || 0)} mo)</span><span>Until ${end.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</span>`;
+                const digits = document.createElement('div');
+                digits.className = 'timer-digits';
+                digits.dataset.warrStart = String(start.getTime());
+                digits.dataset.warrEnd = String(end.getTime());
+                digits.dataset.barId = barId;
+                const tbar = document.createElement('div');
+                tbar.className = 'timer-bar';
+                const tfill = document.createElement('div');
+                tfill.id = barId;
+                tfill.className = 'timer-fill';
+                tbar.appendChild(tfill);
+                timerBox.append(thead, digits, tbar);
+
+                const ul = document.createElement('ul');
+                ul.className = 'inv-items';
+                (inv.items || []).forEach((it) => {
+                    const li = document.createElement('li');
+                    li.textContent = it;
+                    ul.appendChild(li);
+                });
+
+                const actions = document.createElement('div');
+                actions.className = 'inv-actions';
+
+                const pdfBtn = document.createElement('button');
+                pdfBtn.type = 'button';
+                pdfBtn.className = 'btn-gold btn-sm';
+                pdfBtn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Download / Print PDF';
+                pdfBtn.addEventListener('click', () => printInvoicePdf(inv));
+
+                const waBtn = document.createElement('a');
+                waBtn.className = 'btn-outline btn-sm';
+                waBtn.target = '_blank';
+                waBtn.rel = 'noopener noreferrer';
+                waBtn.href = `https://wa.me/917019163991?text=${encodeURIComponent(`Hello KR IT SOLUTIONS, I need service support regarding Invoice ${inv.invoiceNumber}.`)}`;
+                waBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> Request Service';
+
+                actions.append(pdfBtn, waBtn);
+                card.append(top, timerBox, ul, actions);
+                list.appendChild(card);
+            });
+
+            if (myInvoices.length === 0) {
+                const empty = document.createElement('div');
+                empty.style.cssText = 'text-align:center;padding:34px 18px;background:#faf7f2;border:1px dashed #d6cab8;border-radius:14px;color:#5c534c;';
+                empty.innerHTML = '<i class="fa-solid fa-folder-open" style="font-size:1.8rem;color:#8f6514;margin-bottom:8px;"></i><p style="margin:0;">No invoices linked to this email yet. Ask KR IT SOLUTIONS to add your invoice under this exact email address in their Admin Panel.</p>';
+                list.appendChild(empty);
+            }
+
+            allVisits.sort((a, b) => a.date.localeCompare(b.date));
+            document.getElementById('kpi-inv-count').textContent = String(myInvoices.length);
+            document.getElementById('kpi-warr-count').textContent = String(activeWarr);
+            document.getElementById('kpi-amc-count').textContent = String(allVisits.length);
+
+            renderCalendar();
+            updateTimers();
+            clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimers, 1000);
+        }
+
+        // Complete email-link sign-in if returning from magic link
+        async function maybeCompleteMagicLink() {
+            if (!isSignInWithEmailLink(auth, window.location.href)) return;
+            let email = localStorage.getItem(MAGIC_EMAIL_KEY);
+            if (!email) {
+                email = window.prompt('Please confirm the email address you requested the magic link for:');
+            }
+            if (!email) return;
+            try {
+                await signInWithEmailLink(auth, email.trim(), window.location.href);
+                localStorage.removeItem(MAGIC_EMAIL_KEY);
+                window.history.replaceState({}, document.title, window.location.pathname);
+            } catch (err) {
+                showView('login');
+                setFeedback('error', err && err.message ? err.message : 'Magic link is invalid or expired.');
+            }
+        }
+
+        document.getElementById('magic-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('magic-email').value.trim();
+            const btn = document.getElementById('btn-send-magic');
+            btn.disabled = true;
+            try {
+                await sendSignInLinkToEmail(auth, email, {
+                    url: `${window.location.origin}/portal.html`,
+                    handleCodeInApp: true
+                });
+                localStorage.setItem(MAGIC_EMAIL_KEY, email);
+                setFeedback('success', `Magic sign-in link sent to ${email}! Open it from your inbox to enter your portal.`);
+            } catch (err) {
+                const code = err && err.code ? err.code : '';
+                if (code === 'auth/operation-not-allowed') {
+                    setFeedback('error', 'Email Magic Links are not enabled yet in Firebase Console. Use "Sign in with Google" below for instant access, or enable Email/Password → Email link (passwordless) in Firebase Console.');
+                } else {
+                    setFeedback('error', err && err.message ? err.message : 'Could not send magic link right now.');
+                }
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        document.getElementById('btn-google-login').addEventListener('click', async () => {
+            try {
+                const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                await signInWithPopup(auth, provider);
+            } catch (err) {
+                setFeedback('error', err && err.message ? err.message : 'Google sign-in failed.');
+            }
+        });
+
+        document.getElementById('btn-portal-signout').addEventListener('click', async () => {
+            clearInterval(timerInterval);
+            await signOut(auth);
+        });
+
+        document.getElementById('cal-prev').addEventListener('click', () => {
+            calMonth--;
+            if (calMonth < 0) { calMonth = 11; calYear--; }
+            renderCalendar();
+        });
+        document.getElementById('cal-next').addEventListener('click', () => {
+            calMonth++;
+            if (calMonth > 11) { calMonth = 0; calYear++; }
+            renderCalendar();
+        });
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                showView('login');
+                return;
+            }
+            document.getElementById('portal-email').textContent = `Signed in as ${user.email}`;
+            showView('dashboard');
+            if (user.emailVerified !== true) {
+                myInvoices = [];
+                renderDashboard();
+                const list = document.getElementById('invoices-list');
+                list.innerHTML = '<div style="text-align:center;padding:30px 18px;background:#fdf2f2;border:1px solid #f5c2c2;border-radius:14px;color:#8c1d18;">Please verify your email address (or sign in via Google / Email Magic Link) to access your invoices.</div>';
+                return;
+            }
+            try {
+                myInvoices = await fetchMyInvoices(user.email);
+            } catch {
+                myInvoices = [];
+            }
+            renderDashboard();
+        });
+
+        updateCartCount();
+        maybeCompleteMagicLink();
+    </script>
+    <script src="/pwa.js" defer></script>
+</body>
+</html>
