@@ -318,5 +318,149 @@ export const BUILTIN_PRODUCTS = [
     "imageUrl": "images/128-nvr.png",
     "bannerUrl": "",
     "legacyUrl": "details/128-nvr.html"
+  },
+  {
+    "id": "1tb-surveillance-hdd",
+    "name": "1TB Surveillance Hard Disk",
+    "category": "nvr",
+    "tag": "1TB HDD",
+    "highlight": "1TB • 24/7 DVR/NVR Ready • Low Power SATA",
+    "specs": [
+      "1TB 3.5\" SATA drive rated for 24/7 CCTV recording",
+      "Compatible with AHD DVRs & IP NVRs (H.265 / H.265+)",
+      "Ideal for 2–4 camera homes & small shops (~7–15 days)",
+      "Low heat, quiet operation & surge-resilient firmware"
+    ],
+    "imageUrl": "images/hdd-1tb.jpg",
+    "bannerUrl": "",
+    "legacyUrl": "details/1tb-hdd.html"
+  },
+  {
+    "id": "2tb-surveillance-hdd",
+    "name": "2TB Surveillance Hard Disk",
+    "category": "nvr",
+    "tag": "2TB HDD",
+    "highlight": "2TB • 24/7 DVR/NVR Ready • Multi-Stream Write",
+    "specs": [
+      "2TB 3.5\" SATA drive for 24/7 continuous recording",
+      "Works seamlessly with AHD DVRs & IP NVRs",
+      "Ideal for 4–8 camera homes & retail stores (~15–30 days)",
+      "Anti-frame-drop firmware for multi-stream playback"
+    ],
+    "imageUrl": "images/hdd-2tb.jpg",
+    "bannerUrl": "",
+    "legacyUrl": "details/2tb-hdd.html"
+  },
+  {
+    "id": "4tb-surveillance-hdd",
+    "name": "4TB Surveillance Hard Disk",
+    "category": "nvr",
+    "tag": "4TB HDD",
+    "highlight": "4TB • High-Capacity 24/7 • 8–16CH Ready",
+    "specs": [
+      "4TB high-capacity 3.5\" SATA surveillance drive",
+      "Supports high-bitrate 5MP/4K AHD DVRs & IP NVRs",
+      "Ideal for 8–16 camera shops, offices & apartments",
+      "Built for 24/7 AI event indexing & long retention"
+    ],
+    "imageUrl": "images/hdd-4tb.jpg",
+    "bannerUrl": "",
+    "legacyUrl": "details/4tb-hdd.html"
+  },
+  {
+    "id": "4ch-poe-switch",
+    "name": "4CH PoE Switch",
+    "category": "nvr",
+    "tag": "4ch PoE",
+    "highlight": "4 PoE + 2 Uplink • Single Cat6 Cable • Plug & Play",
+    "specs": [
+      "4 PoE RJ45 ports + 2 uplink ports for NVR & router",
+      "IEEE 802.3af/at power + data over one Cat6 cable",
+      "Long-range extend mode up to 250m on Cat6",
+      "Fanless metal body with surge protection"
+    ],
+    "imageUrl": "images/poe-4ch.jpg",
+    "bannerUrl": "",
+    "legacyUrl": "details/4ch-poe.html"
+  },
+  {
+    "id": "8ch-poe-switch",
+    "name": "8CH PoE Switch",
+    "category": "nvr",
+    "tag": "8ch PoE",
+    "highlight": "8 PoE + 2 Uplink • SFP Option • Metal Chassis",
+    "specs": [
+      "8 PoE RJ45 ports + 2 uplink ports & SFP slot",
+      "Single Cat6 cable carries power + HD IP video",
+      "IEEE 802.3af/at with up to 250m extend mode",
+      "Ventilated steel housing & VLAN port isolation"
+    ],
+    "imageUrl": "images/poe-8ch.jpg",
+    "bannerUrl": "",
+    "legacyUrl": "details/8ch-poe.html"
+  },
+  {
+    "id": "16ch-poe-switch",
+    "name": "16CH PoE Switch",
+    "category": "nvr",
+    "tag": "16ch PoE",
+    "highlight": "16 PoE + 2 Gigabit + 2 SFP • 1U Rackmount",
+    "specs": [
+      "16 PoE RJ45 ports + 2 gigabit uplinks + 2 SFP slots",
+      "Rackmount 1U steel chassis with mounting ears",
+      "Powers up to 16 IP cameras via Cat6 / RJ45",
+      "AI Watchdog auto-reboot & surge protection"
+    ],
+    "imageUrl": "images/poe-16ch.jpg",
+    "bannerUrl": "",
+    "legacyUrl": "details/16ch-poe.html"
+  },
+  {
+    "id": "4ch-smps-power-supply",
+    "name": "4CH SMPS Power Supply",
+    "category": "nvr",
+    "tag": "4ch SMPS",
+    "highlight": "12V 5A Metal Box • 4 AHD Outputs • Lockable",
+    "specs": [
+      "12V DC 5A regulated output for up to 4 AHD cameras",
+      "Powder-coated metal cabinet with key lock",
+      "Short-circuit, overload & voltage spike protection",
+      "Designed for 3+1 cable + DC/BNC connector kits"
+    ],
+    "imageUrl": "images/smps-4ch.jpg",
+    "bannerUrl": "",
+    "legacyUrl": "details/4ch-smps.html"
+  },
+  {
+    "id": "8ch-smps-power-supply",
+    "name": "8CH SMPS Power Supply",
+    "category": "nvr",
+    "tag": "8ch SMPS",
+    "highlight": "12V 10A Metal Box • 8 LED Channels • Lockable",
+    "specs": [
+      "12V DC 10A regulated power for up to 8 AHD cameras",
+      "8 individual green LED indicators & key-locked door",
+      "Perforated cooling vents for 24/7 stability",
+      "Surge, short-circuit & thermal overload protection"
+    ],
+    "imageUrl": "images/smps-8ch.jpg",
+    "bannerUrl": "",
+    "legacyUrl": "details/8ch-smps.html"
+  },
+  {
+    "id": "16ch-smps-power-supply",
+    "name": "16CH SMPS Power Supply",
+    "category": "nvr",
+    "tag": "16ch SMPS",
+    "highlight": "12V 20A Heavy Duty • 16 Channels • Key Lock",
+    "specs": [
+      "12V DC 20A high-current output for 16 AHD cameras",
+      "16 channel LED status dots & steel lock cylinder",
+      "Heavy-gauge louvered cabinet with mount brackets",
+      "Individual fault protection & voltage regulation"
+    ],
+    "imageUrl": "images/smps-16ch.jpg",
+    "bannerUrl": "",
+    "legacyUrl": "details/16ch-smps.html"
   }
 ];
